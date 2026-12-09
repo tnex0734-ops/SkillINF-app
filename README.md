@@ -25,6 +25,11 @@ npm run lint
 npm run build
 ```
 
+## Vercel Deployment & Preview Workflow
+- [vercel.json](vercel.json) configures Vite (`npm run build` -> `dist`) with SPA fallback rewrites (`/(.*) -> /index.html`) so deep routes refresh cleanly.
+- **Production:** Connect the GitHub repository (`SkillINF-app`) in Vercel with Production Branch set to `main`. Every push to `main` deploys to production automatically.
+- **Previews:** Push any feature branch or open a pull request against `main` to trigger an isolated Vercel Preview deployment automatically, or run `npx vercel login` followed by `npx vercel` / `npx vercel --prod` locally.
+
 ## Official Logo Placeholder Note
 `assets/brand/skillinf-logo.svg` was not included in the source handoff pack. [BrandMark.tsx](src/components/BrandMark.tsx) preserves a clearly labelled official logo slot until the real SVG/PNG is added.
 

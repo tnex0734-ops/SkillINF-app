@@ -20,7 +20,7 @@
 | `--si-ivory-50` | `#F8F7F0` | Elevated card & sheet surfaces |
 | `--si-ink-900` | `#18251E` | Body copy |
 | `--si-ink-700` | `#43564A` | Secondary copy |
-| `--si-ink-500` | `#68766C` | Subtle metadata (check contrast on surface) |
+| `--si-ink-500` | `#55645A` | Subtle metadata (`>=5.5:1` WCAG AA on ivory) |
 
 Never use pure `#FFFFFF` or `#000000` as dominant backgrounds. Always pair semantic status colours with an explicit icon and label.
 
