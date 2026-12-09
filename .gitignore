@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+.vercel
+*.zip
+*.log
+.DS_Store
+Thumbs.db

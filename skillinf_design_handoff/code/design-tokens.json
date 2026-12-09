@@ -1,0 +1,60 @@
+{
+  "name": "Skillinf UI Tokens v1.0 (provisional)",
+  "colors": {
+    "forest950": "#0B241A",
+    "forest900": "#143A2B",
+    "forest800": "#1E4B36",
+    "forest700": "#2F6545",
+    "lime500": "#C9EC50",
+    "lime400": "#D8F36F",
+    "sage500": "#A9BEA1",
+    "sage300": "#C4D3BE",
+    "mint100": "#E3EBDD",
+    "ivory100": "#F3F1E7",
+    "ivory50": "#F8F7F0",
+    "ink900": "#18251E",
+    "ink700": "#43564A",
+    "ink500": "#68766C"
+  },
+  "type": {
+    "display": "Sora",
+    "body": "Inter",
+    "mono": "IBM Plex Mono",
+    "sizes": {
+      "display": 32,
+      "h1": 28,
+      "h2": 22,
+      "h3": 18,
+      "body": 16,
+      "bodySmall": 14,
+      "label": 12
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "common": 8,
+    "pageHorizontal": 20,
+    "cardPadding": 18,
+    "sectionGap": 24
+  },
+  "radius": {
+    "sm": 12,
+    "md": 18,
+    "lg": 24,
+    "xl": 32,
+    "pill": 999
+  },
+  "motionSeconds": {
+    "tap": 0.12,
+    "micro": 0.16,
+    "state": 0.22,
+    "route": 0.26,
+    "sheet": 0.34,
+    "celebration": 0.58
+  },
+  "notes": [
+    "Palette is a moodboard-derived proposal, not an official brand extraction.",
+    "Do not use pure white or pure black as dominant backgrounds.",
+    "Use Lemon Milk only for a licensed occasional display treatment."
+  ]
+}

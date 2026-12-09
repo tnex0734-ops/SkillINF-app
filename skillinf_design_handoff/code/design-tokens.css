@@ -1,0 +1,84 @@
+/* Skillinf visual system v1.0 — tentative tokens pending official logo/brand asset confirmation */
+:root {
+  color-scheme: light;
+  --si-forest-950: #0B241A;
+  --si-forest-900: #143A2B;
+  --si-forest-800: #1E4B36;
+  --si-forest-700: #2F6545;
+  --si-lime-500: #C9EC50;
+  --si-lime-400: #D8F36F;
+  --si-sage-500: #A9BEA1;
+  --si-sage-300: #C4D3BE;
+  --si-mint-100: #E3EBDD;
+  --si-ivory-100: #F3F1E7;
+  --si-ivory-50: #F8F7F0;
+  --si-ink-900: #18251E;
+  --si-ink-700: #43564A;
+  --si-ink-500: #68766C;
+  --si-border: rgba(20, 58, 43, .12);
+  --si-border-strong: rgba(20, 58, 43, .2);
+  --si-surface-shadow: 0 12px 36px rgba(16, 48, 34, .08);
+  --si-floating-shadow: 0 16px 36px rgba(7, 30, 20, .24);
+  --si-radius-sm: 12px;
+  --si-radius-md: 18px;
+  --si-radius-lg: 24px;
+  --si-radius-xl: 32px;
+  --si-radius-pill: 999px;
+  --si-space-1: 4px;
+  --si-space-2: 8px;
+  --si-space-3: 12px;
+  --si-space-4: 16px;
+  --si-space-5: 20px;
+  --si-space-6: 24px;
+  --si-space-8: 32px;
+  --si-space-10: 40px;
+  --si-space-12: 48px;
+  --si-font-display: "Sora", "Geist", system-ui, sans-serif;
+  --si-font-body: "Inter", "Geist", system-ui, sans-serif;
+  --si-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --si-text-primary: var(--si-ink-900);
+  --si-text-secondary: var(--si-ink-700);
+  --si-text-muted: var(--si-ink-500);
+  --si-bg: var(--si-ivory-100);
+  --si-surface: var(--si-ivory-50);
+  --si-surface-muted: var(--si-mint-100);
+  --si-action: var(--si-lime-500);
+  --si-action-text: var(--si-forest-950);
+}
+
+/* Device shell: viewport chrome never scrolls; individual screen content may scroll. */
+html, body, #root { width: 100%; height: 100%; min-height: 100%; margin: 0; overflow: hidden; }
+html { background: var(--si-forest-950); }
+body { background: var(--si-forest-950); color: var(--si-text-primary); font-family: var(--si-font-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+button, input, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+.device-stage {
+  min-height: 100dvh; display: grid; place-items: center; overflow: hidden;
+  padding: 16px; background: radial-gradient(ellipse at 50% 8%, rgba(201,236,80,.12), transparent 54%), var(--si-forest-950);
+}
+.device-shell {
+  position: relative; width: min(390px, calc((100dvh - 32px) * 0.462085), calc(100vw - 32px));
+  aspect-ratio: 390 / 844; max-height: calc(100dvh - 32px); overflow: hidden;
+  background: var(--si-bg); border: 1px solid rgba(255,255,255,.18); border-radius: 34px;
+  box-shadow: 0 24px 84px rgba(0,0,0,.35); isolation: isolate;
+}
+.device-screen { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.device-safe-top { padding-top: env(safe-area-inset-top); }
+.device-safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.device-screen__content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.device-screen__content::-webkit-scrollbar { display: none; }
+.floating-nav { position: absolute; z-index: 30; left: 18px; right: 18px; bottom: calc(12px + env(safe-area-inset-bottom)); min-height: 66px; }
+
+@media (max-width: 600px) {
+  html, body, #root { height: 100%; }
+  .device-stage { min-height: 100dvh; height: 100dvh; padding: 0; background: var(--si-bg); }
+  .device-shell { width: 100vw; height: 100dvh; max-height: none; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; }
+  .device-screen__content { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .floating-nav { left: 14px; right: 14px; bottom: calc(8px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

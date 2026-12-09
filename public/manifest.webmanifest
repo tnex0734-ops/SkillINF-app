@@ -1,0 +1,18 @@
+{
+  "name": "Skillinf — Learn. Build. Grow.",
+  "short_name": "Skillinf",
+  "description": "Project-led virtual internships, practical builds, peer Connect, and Infi Guide learning companion.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F1E7",
+  "theme_color": "#143A2B",
+  "icons": [
+    {
+      "src": "/assets/mascot/poses/infi-idle.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
