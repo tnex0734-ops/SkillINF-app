@@ -128,7 +128,7 @@ export const SupportScreen: React.FC = () => {
         {/* Direct support form */}
         <section className="si-ivory-card mt-5 rounded-[22px] p-4 pb-5" aria-label="Contact support form">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-[16px] font-bold text-[#143A2B]">
+            <h2 className="si-h4 text-[#143A2B]">
               Send an issue or note
             </h2>
             <span className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#43564A]">

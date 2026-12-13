@@ -211,7 +211,7 @@ export const MyWorkScreen: React.FC = () => {
                 <Award className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="font-display text-[15.5px] font-bold">Certificate Wallet</p>
+                <p className="si-h4 text-[#F5F2E8]">Certificate Wallet</p>
                 <p className="text-[12.5px] text-[#C4D3BE]">
                   {earnedCerts} earned (Demo) · {certificates.length - earnedCerts} in progress
                 </p>
@@ -381,7 +381,7 @@ export const LessonDetailScreen: React.FC<{ lessonId?: string }> = ({ lessonId }
         <div className="mt-5 flex flex-col gap-4 border-t border-[#143A2B]/10 pt-4">
           {lesson.sections.map((sec) => (
             <section key={sec.heading}>
-              <h2 className="font-display text-[16px] font-bold text-[#143A2B]">
+              <h2 className="si-h4 text-[#143A2B]">
                 {sec.heading}
               </h2>
               <p className="mt-1.5 text-[15px] leading-[1.6] text-[#18251E]">
@@ -393,7 +393,7 @@ export const LessonDetailScreen: React.FC<{ lessonId?: string }> = ({ lessonId }
 
         {/* Key Takeaways */}
         <section className="si-mint-panel mt-5 rounded-[20px] p-4" aria-label="Key takeaways">
-          <h2 className="font-display text-[15px] font-bold text-[#143A2B]">
+          <h2 className="si-h4 text-[#143A2B]">
             Key takeaways
           </h2>
           <ul className="mt-2 flex flex-col gap-2">
@@ -453,7 +453,7 @@ export const LessonDetailScreen: React.FC<{ lessonId?: string }> = ({ lessonId }
           )}
         </section>
 
-        <div className="mt-5 flex flex-col gap-2.5 pb-2">
+        <div className="mt-5 flex flex-col gap-2.5 pb-12">
           <Button
             variant={isCompleted ? 'secondary' : 'primary'}
             fullWidth
@@ -509,7 +509,7 @@ export const ProjectBriefScreen: React.FC = () => {
         </div>
 
         <section className="si-ivory-card mt-4 rounded-[20px] p-4">
-          <h3 className="font-display text-[15.5px] font-bold text-[#143A2B]">
+          <h3 className="si-h4 text-[#143A2B]">
             Required deliverables
           </h3>
           <ul className="mt-2 flex flex-col gap-2">
@@ -526,7 +526,7 @@ export const ProjectBriefScreen: React.FC = () => {
         </section>
 
         <section className="si-ivory-card mt-3 rounded-[20px] p-4">
-          <h3 className="font-display text-[15.5px] font-bold text-[#143A2B]">
+          <h3 className="si-h4 text-[#143A2B]">
             Review rubric
           </h3>
           <div className="mt-2.5 flex flex-col gap-2.5">
@@ -545,7 +545,7 @@ export const ProjectBriefScreen: React.FC = () => {
           </p>
         </section>
 
-        <div className="mt-5 flex flex-col gap-2.5 pb-2">
+        <div className="mt-5 flex flex-col gap-2.5 pb-12">
           <Button
             variant="primary"
             fullWidth
@@ -812,7 +812,7 @@ export const ReviewFeedbackScreen: React.FC = () => {
 
         <section className="mt-4 flex flex-col gap-3">
           <div className="si-ivory-card rounded-[20px] p-4">
-            <h3 className="font-display text-[15px] font-bold text-[#143A2B]">
+            <h3 className="si-h4 text-[#143A2B]">
               What worked well
             </h3>
             <ul className="mt-2 flex flex-col gap-2">
@@ -829,7 +829,7 @@ export const ReviewFeedbackScreen: React.FC = () => {
           </div>
 
           <div className="si-ivory-card rounded-[20px] p-4">
-            <h3 className="font-display text-[15px] font-bold text-[#143A2B]">
+            <h3 className="si-h4 text-[#143A2B]">
               What to refine
             </h3>
             <ul className="mt-2 flex flex-col gap-2">
@@ -849,7 +849,7 @@ export const ReviewFeedbackScreen: React.FC = () => {
           </div>
         </section>
 
-        <div className="mt-5 flex flex-col gap-2.5 pb-2">
+        <div className="mt-5 flex flex-col gap-2.5 pb-12">
           <Button
             variant="primary"
             fullWidth

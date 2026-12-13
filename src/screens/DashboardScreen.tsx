@@ -58,7 +58,7 @@ export const DashboardScreen: React.FC = () => {
 
         {/* 6-Step Skillinf Path */}
         <section className="mt-5" aria-label="Six-step Skillinf journey">
-          <h2 className="font-display text-[17px] font-bold text-[#143A2B]">
+          <h2 className="si-h3 text-[#143A2B]">
             Explore → Certify path
           </h2>
           <ol className="mt-3 flex flex-col gap-2.5">
@@ -89,7 +89,7 @@ export const DashboardScreen: React.FC = () => {
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-[15px] font-bold text-[#143A2B]">
+                      <span className="si-h4 text-[#143A2B]">
                         {idx + 1}. {stage.label}
                       </span>
                       <span className="text-[11px] font-semibold text-[#43564A]">

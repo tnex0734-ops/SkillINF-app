@@ -67,7 +67,7 @@ const ProgramCard: React.FC<{
     </div>
 
     <button type="button" onClick={onOpen} className="mt-2 block w-full text-left cursor-pointer">
-      <h3 className="font-display text-[17px] font-bold leading-snug text-[#143A2B]">
+      <h3 className="si-h3 leading-snug text-[#143A2B]">
         {program.title}
       </h3>
       <p className="mt-1 text-[13.5px] leading-snug text-[#43564A]">{program.outcome}</p>
@@ -513,7 +513,7 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
         {/* Sections */}
         <section className="mt-4 flex flex-col gap-3">
           <div className="si-ivory-card rounded-[20px] p-4">
-            <h3 className="font-display text-[15px] font-bold text-[#143A2B]">
+            <h3 className="si-h4 text-[#143A2B]">
               Outcome & Practical Project
             </h3>
             <p className="mt-1.5 text-[14px] leading-relaxed text-[#43564A]">
@@ -525,14 +525,14 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
           </div>
 
           <div className="si-ivory-card rounded-[20px] p-4">
-            <h3 className="font-display text-[15px] font-bold text-[#143A2B]">
+            <h3 className="si-h4 text-[#143A2B]">
               Who it is for
             </h3>
             <p className="mt-1 text-[14px] text-[#43564A]">{program.whoIsItFor}</p>
           </div>
 
           <div className="si-ivory-card rounded-[20px] p-4">
-            <h3 className="font-display text-[15px] font-bold text-[#143A2B]">
+            <h3 className="si-h4 text-[#143A2B]">
               Curriculum outline
             </h3>
             <ul className="mt-2 flex flex-col gap-2">
@@ -552,7 +552,7 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
           </div>
 
           <div className="si-mint-panel rounded-[20px] p-4">
-            <h3 className="font-display text-[15px] font-bold text-[#143A2B]">
+            <h3 className="si-h4 text-[#143A2B]">
               Certificate conditions (Sample)
             </h3>
             <ul className="mt-2 flex flex-col gap-1.5">

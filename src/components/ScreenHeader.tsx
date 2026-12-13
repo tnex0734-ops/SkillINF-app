@@ -58,7 +58,7 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
           <div className="min-w-0">
             <h1
               className={cn(
-                'font-editorial truncate text-[25px] leading-[1.06]',
+                'si-h1 truncate',
                 dark ? 'text-[#F5F2E8]' : 'text-[#0B2B1E]',
               )}
             >
@@ -67,7 +67,7 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
             {subtitle && (
               <p
                 className={cn(
-                  'truncate text-[12px] font-medium',
+                  'si-caption truncate',
                   dark ? 'text-[#B9C8B2]' : 'text-[#435247]',
                 )}
               >

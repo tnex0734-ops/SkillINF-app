@@ -101,7 +101,7 @@ export const FilterChip: React.FC<ChipProps> = ({
     {typeof count === 'number' && (
       <span
         className={cn(
-          'font-mono-num rounded-full px-1.5 py-0.5 text-[11px]',
+          'font-mono-num rounded-full px-1.5 py-0.5 text-[12px]',
           selected ? 'bg-[#C9EC50] text-[#0B241A]' : 'bg-[#E3EBDD] text-[#43564A]',
         )}
       >
@@ -261,7 +261,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => (
   <div className="si-mint-panel flex flex-col items-center rounded-[24px] px-5 py-7 text-center">
     <InfiCharacter pose={pose} size="lg" reducedMotion={reducedMotion} decorative />
-    <h3 className="si-editorial-h1 mt-3 text-[#0B2B1E]">{title}</h3>
+    <h3 className="si-h2 mt-3 text-[#0B2B1E]">{title}</h3>
     <p className="mt-1.5 max-w-[260px] text-[14px] leading-relaxed text-[#435247]">
       {body}
     </p>
@@ -346,7 +346,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
             />
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <Dialog.Title className="font-editorial text-[24px] leading-tight text-[#0B2B1E]">
+                <Dialog.Title className="si-h2 text-[#0B2B1E]">
                   {title}
                 </Dialog.Title>
                 {description && (

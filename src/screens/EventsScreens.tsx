@@ -164,7 +164,7 @@ export const EventDetailScreen: React.FC<{ eventId?: string }> = ({ eventId }) =
 
         <section className="mt-4 flex flex-col gap-3">
           <div className="si-ivory-card rounded-[20px] p-4">
-            <h3 className="font-display text-[15px] font-bold text-[#143A2B]">
+            <h3 className="si-h4 text-[#143A2B]">
               Sample timeline
             </h3>
             <ul className="mt-2.5 flex flex-col gap-2.5">
@@ -180,7 +180,7 @@ export const EventDetailScreen: React.FC<{ eventId?: string }> = ({ eventId }) =
           </div>
 
           <div className="si-ivory-card rounded-[20px] p-4">
-            <h3 className="font-display text-[15px] font-bold text-[#143A2B]">
+            <h3 className="si-h4 text-[#143A2B]">
               Eligibility & deliverables
             </h3>
             <p className="mt-1 text-[13.5px] text-[#43564A]">{evt.eligibility}</p>

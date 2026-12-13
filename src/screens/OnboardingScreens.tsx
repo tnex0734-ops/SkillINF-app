@@ -25,7 +25,7 @@ export const WelcomeScreen: React.FC = () => {
           </header>
 
           <div className="px-5 pt-2.5 text-center">
-            <h1 className="font-editorial text-[38px] leading-[0.98] text-[#0B2B1E]">
+            <h1 className="si-display-xl text-[#0B2B1E]">
               Learn. Build. Grow.
             </h1>
             <p className="mx-auto mt-1.5 max-w-[300px] text-[13.5px] leading-snug text-[#435247]">
@@ -407,7 +407,7 @@ export const InterestSetupScreen: React.FC = () => {
           {step === 1 ? (
             <div className="mt-5">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-[18px] font-bold text-[#143A2B]">
+                <h2 className="si-h3 text-[#143A2B]">
                   Choose domains
                 </h2>
                 <span className="font-mono-num text-[12px] font-semibold text-[#43564A]">
@@ -432,7 +432,7 @@ export const InterestSetupScreen: React.FC = () => {
           ) : (
             <div className="mt-5 flex flex-col gap-5">
               <div>
-                <h2 className="font-display text-[17px] font-bold text-[#143A2B]">
+                <h2 className="si-h3 text-[#143A2B]">
                   Current experience level
                 </h2>
                 <div className="mt-2.5 flex flex-col gap-2">

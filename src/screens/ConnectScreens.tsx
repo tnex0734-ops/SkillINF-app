@@ -1,8 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { animate, motion, useMotionValue, useTransform } from 'motion/react';
 import {
-  ArrowLeft,
-  ArrowRight,
   Check,
   ChevronRight,
   Flag,
@@ -40,17 +38,24 @@ const LayeredConnectStage: React.FC<{
   onOpenDetail: (peer: ConnectPeer) => void;
 }> = ({ peers, reducedMotion, onPass, onConnect, onOpenSafety, onOpenDetail }) => {
   const activePeer = peers[0];
-  const rightPeekPeer = peers.length > 1 ? peers[1] : null;
-  const leftPeekPeer = peers.length > 2 ? peers[2] : peers.length > 1 ? peers[1] : null;
+  const backPool = peers.length > 1 ? peers.slice(1) : [];
 
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-160, 0, 160], [-5, 0, 5]);
   const connectOpacity = useTransform(x, [24, 90], [0, 1]);
   const passOpacity = useTransform(x, [-90, -24], [1, 0]);
 
-  const stageCards: { key: string; slot: -1 | 0 | 1; peer: ConnectPeer }[] = [];
-  if (leftPeekPeer) stageCards.push({ key: `left-${leftPeekPeer.id}`, slot: -1, peer: leftPeekPeer });
-  if (rightPeekPeer) stageCards.push({ key: `right-${rightPeekPeer.id}`, slot: 1, peer: rightPeekPeer });
+  const stageCards: { key: string; slot: -2 | -1 | 0 | 1 | 2; peer: ConnectPeer }[] = [];
+  if (backPool.length > 0) {
+    const p1 = backPool[0];
+    const p2 = backPool[1 % backPool.length];
+    const p3 = backPool[2 % backPool.length];
+    const p4 = backPool[3 % backPool.length];
+    stageCards.push({ key: `far-left-${p4.id}`, slot: -2, peer: p4 });
+    stageCards.push({ key: `far-right-${p3.id}`, slot: 2, peer: p3 });
+    stageCards.push({ key: `near-left-${p2.id}`, slot: -1, peer: p2 });
+    stageCards.push({ key: `near-right-${p1.id}`, slot: 1, peer: p1 });
+  }
   if (activePeer) stageCards.push({ key: `active-${activePeer.id}`, slot: 0, peer: activePeer });
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -69,12 +74,20 @@ const LayeredConnectStage: React.FC<{
       tabIndex={0}
       onKeyDown={handleKeyDown}
       aria-label="Intern profile discovery card deck. Use left arrow to pass or right arrow to connect."
-      className="relative flex h-[376px] w-full items-center justify-center overflow-x-clip rounded-[24px] focus-visible:outline-2 focus-visible:outline-[#1D6844]"
+      className="relative flex h-[380px] w-full items-center justify-center overflow-x-clip rounded-[24px] focus-visible:outline-2 focus-visible:outline-[#1D6844]"
     >
       {stageCards.map(({ key, slot, peer }) => {
         const isActive = slot === 0;
-        const targetX = slot === 0 ? 0 : slot < 0 ? '-15.5%' : '15.5%';
-        const targetRotate = reducedMotion ? 0 : slot * 4.5;
+        const absSlot = Math.abs(slot);
+        const targetX =
+          slot === 0
+            ? 0
+            : absSlot === 1
+              ? `${slot * 12}%`
+              : `${Math.sign(slot) * 21.5}%`;
+        const targetY = slot === 0 ? 0 : absSlot === 1 ? 9 : 17;
+        const targetScale = slot === 0 ? 1 : absSlot === 1 ? 0.92 : 0.84;
+        const targetRotate = reducedMotion ? 0 : slot * 3.8;
         const cleanCollege = peer.college.replace(/\s*·\s*Sample Profile/i, '');
 
         return (
@@ -90,7 +103,7 @@ const LayeredConnectStage: React.FC<{
                     zIndex: 30,
                   }
                 : {
-                    zIndex: slot === 1 ? 20 : 15,
+                    zIndex: slot === 1 ? 22 : slot === -1 ? 20 : slot === 2 ? 14 : 12,
                     pointerEvents: 'none',
                   }
             }
@@ -123,10 +136,10 @@ const LayeredConnectStage: React.FC<{
                 ? { opacity: 1, scale: 1, y: 0 }
                 : {
                     x: targetX,
-                    y: 8,
-                    scale: 0.92,
+                    y: targetY,
+                    scale: targetScale,
                     rotate: targetRotate,
-                    opacity: 0.96,
+                    opacity: absSlot === 1 ? 0.96 : 0.88,
                   }
             }
             transition={reducedMotion ? { duration: 0.01 } : siSpring.tactile}
@@ -134,9 +147,16 @@ const LayeredConnectStage: React.FC<{
             className={cn(
               'absolute flex flex-col justify-between overflow-hidden rounded-[22px] select-none',
               isActive
-                ? 'si-elevated-card h-[362px] w-[80%] max-w-[304px] p-3 cursor-grab active:cursor-grabbing'
-                : 'h-[340px] w-[77%] max-w-[292px] border border-[#0B2B1E]/16 p-3.5 shadow-[0_10px_24px_rgba(3,22,14,0.09)]',
-              !isActive && (slot < 0 ? 'bg-[#DCE8D6]' : 'bg-[#E6EFE2]'),
+                ? 'si-elevated-card h-[368px] w-[78%] max-w-[298px] p-3.5 cursor-grab active:cursor-grabbing'
+                : 'h-[346px] w-[75%] max-w-[286px] border border-[#0B2B1E]/15 p-3.5 shadow-[0_10px_24px_rgba(3,22,14,0.08)]',
+              !isActive &&
+                (slot === -2
+                  ? 'bg-[#CFE0C7]'
+                  : slot === 2
+                    ? 'bg-[#D6E5CF]'
+                    : slot < 0
+                      ? 'bg-[#DDE8D7]'
+                      : 'bg-[#E7F0E3]'),
             )}
           >
             {/* Swipe visual badges (active card only) */}
@@ -144,13 +164,13 @@ const LayeredConnectStage: React.FC<{
               <>
                 <motion.span
                   style={{ opacity: connectOpacity }}
-                  className="pointer-events-none absolute top-3.5 right-3.5 z-20 rounded-full border border-[#0B2B1E] bg-[#B9ED49] px-3 py-1 text-[12px] font-bold text-[#071F16]"
+                  className="pointer-events-none absolute top-3.5 right-3.5 z-20 rounded-full border border-[#0B2B1E] bg-[#B9ED49] px-3 py-1 text-[12px] font-semibold text-[#071F16]"
                 >
                   Connect
                 </motion.span>
                 <motion.span
                   style={{ opacity: passOpacity }}
-                  className="pointer-events-none absolute top-3.5 left-3.5 z-20 rounded-full border border-[#7F2F23]/30 bg-[#F4E4DF] px-3 py-1 text-[12px] font-bold text-[#7F2F23]"
+                  className="pointer-events-none absolute top-3.5 left-3.5 z-20 rounded-full border border-[#7F2F23]/30 bg-[#F4E4DF] px-3 py-1 text-[12px] font-semibold text-[#7F2F23]"
                 >
                   Pass
                 </motion.span>
@@ -167,11 +187,13 @@ const LayeredConnectStage: React.FC<{
                         src={MOTIF_ASSETS.petalFrame}
                         alt=""
                         aria-hidden="true"
+                        width={48}
+                        height={48}
                         className="pointer-events-none absolute inset-0 h-full w-full object-contain opacity-85"
                       />
                       <span
                         style={{ backgroundColor: peer.avatarTint }}
-                        className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#0B2B1E]/20 text-[13px] font-bold text-[#0B2B1E]"
+                        className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#0B2B1E]/20 text-[13px] font-semibold text-[#0B2B1E]"
                         aria-hidden="true"
                       >
                         {peer.initials}
@@ -179,13 +201,13 @@ const LayeredConnectStage: React.FC<{
                     </div>
 
                     <div className="min-w-0 pt-0.5">
-                      <h2 className="font-editorial text-[24px] leading-[1.04] text-[#0B2B1E]">
+                      <h2 className="si-h2 text-[#0B2B1E]">
                         {peer.name}
                       </h2>
-                      <p className="mt-0.5 text-[12px] font-semibold leading-tight text-[#1D6844]">
+                      <p className="si-caption mt-0.5 text-[#1D6844]">
                         {peer.domain} · {peer.track.split('·')[1]?.trim() ?? 'Active'}
                       </p>
-                      <p className="mt-0.5 text-[11.5px] leading-tight text-[#536258]">
+                      <p className="si-caption mt-0.5 font-normal text-[#536258]">
                         {cleanCollege}
                       </p>
                     </div>
@@ -202,9 +224,9 @@ const LayeredConnectStage: React.FC<{
                 </div>
 
                 {/* Highlighted Collaboration Goal + View Full Profile */}
-                <div className="mt-2 rounded-[14px] bg-[#E2EBDD]/80 p-2.5">
+                <div className="mt-2 rounded-[14px] bg-[#E2EBDD]/82 p-3">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="whitespace-nowrap text-[12px] font-semibold text-[#1D6844]">
+                    <p className="si-caption whitespace-nowrap text-[#1D6844]">
                       Collaboration goal
                     </p>
                     <button
@@ -213,28 +235,29 @@ const LayeredConnectStage: React.FC<{
                         e.stopPropagation();
                         onOpenDetail(peer);
                       }}
+                      aria-label={`View full profile for ${peer.name}`}
                       className="inline-flex min-h-[28px] shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full px-2 text-[12px] font-semibold text-[#1D6844] hover:bg-[#1D6844]/10 cursor-pointer"
                     >
-                      <span>View full profile</span>
+                      <span>Full profile</span>
                       <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     </button>
                   </div>
-                  <p className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-[1.3] text-[#0B2B1E]">
+                  <p className="mt-1 line-clamp-2 text-[13.5px] font-semibold leading-[1.32] text-[#0B2B1E]">
                     {peer.goal}
                   </p>
-                  <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-[1.32] text-[#435247]">
+                  <p className="mt-1 line-clamp-2 text-[12px] leading-[1.36] text-[#435247]">
                     {peer.bio}
                   </p>
                 </div>
 
                 {/* Strengths & Skills (max 3 chips) */}
                 <div className="mt-2">
-                  <p className="text-[11px] font-semibold text-[#435247]">Strengths & skills</p>
+                  <p className="si-caption text-[#435247]">Strengths & skills</p>
                   <div className="mt-1 flex flex-wrap gap-1.5">
                     {peer.canOffer.slice(0, 3).map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-full bg-[#0B2B1E] px-2.5 py-0.5 text-[11px] font-medium text-[#F5F2E8]"
+                        className="rounded-full bg-[#0B2B1E] px-2.5 py-0.5 text-[12px] font-medium text-[#F5F2E8]"
                       >
                         {skill}
                       </span>
@@ -243,12 +266,12 @@ const LayeredConnectStage: React.FC<{
                 </div>
 
                 {/* Learning Next single compact line */}
-                <p className="mt-auto truncate border-t border-[#0B2B1E]/10 pt-1.5 text-[11.5px] text-[#435247]">
+                <p className="si-caption mt-auto truncate border-t border-[#0B2B1E]/10 pt-2 font-normal text-[#435247]">
                   Learning next: {peer.wantsToLearn.join(' · ')}
                 </p>
               </>
             ) : (
-              /* Exposed Rear Card Silhouette (no occluded text, clear profile stack depth) */
+              /* Exposed Rear Card Silhouette (clearly layered profile stack depth) */
               <div className="flex h-full flex-col justify-between">
                 <div
                   className={cn(
@@ -258,7 +281,7 @@ const LayeredConnectStage: React.FC<{
                 >
                   <span
                     style={{ backgroundColor: peer.avatarTint }}
-                    className="h-9 w-9 rounded-full border border-[#0B2B1E]/18 shadow-xs"
+                    className="h-8 w-8 rounded-full border border-[#0B2B1E]/18 shadow-xs"
                   />
                 </div>
                 <div className="mt-3 flex-1 rounded-[16px] border border-[#0B2B1E]/8 bg-[#F5F2E8]/55 p-3">
@@ -327,9 +350,9 @@ export const ConnectScreen: React.FC = () => {
       />
 
       <main className="device-screen__content px-4 pt-2.5">
-        {/* Discover vs Inbox switch */}
+        {/* Compact Discover vs Inbox segmented control */}
         <div
-          className="grid grid-cols-2 gap-1.5 rounded-full border border-[#0B2B1E]/12 bg-[#E2EBDD] p-1"
+          className="mx-auto grid max-w-[304px] grid-cols-2 gap-1 rounded-full border border-[#0B2B1E]/12 bg-[#E2EBDD] p-0.5"
           role="tablist"
           aria-label="Connect view switch"
         >
@@ -338,7 +361,7 @@ export const ConnectScreen: React.FC = () => {
             role="tab"
             aria-selected={viewMode === 'discover'}
             onClick={() => setViewMode('discover')}
-            className={`min-h-[42px] rounded-full text-[13px] font-semibold transition-colors cursor-pointer ${
+            className={`min-h-[34px] rounded-full px-3 text-[13px] font-semibold transition-colors cursor-pointer ${
               viewMode === 'discover'
                 ? 'bg-[#0B2B1E] text-[#B9ED49]'
                 : 'text-[#435247] hover:text-[#0B2B1E]'
@@ -351,7 +374,7 @@ export const ConnectScreen: React.FC = () => {
             role="tab"
             aria-selected={viewMode === 'inbox'}
             onClick={() => setViewMode('inbox')}
-            className={`min-h-[42px] rounded-full text-[13px] font-semibold transition-colors cursor-pointer ${
+            className={`min-h-[34px] rounded-full px-3 text-[13px] font-semibold transition-colors cursor-pointer ${
               viewMode === 'inbox'
                 ? 'bg-[#0B2B1E] text-[#B9ED49]'
                 : 'text-[#435247] hover:text-[#0B2B1E]'
@@ -363,20 +386,9 @@ export const ConnectScreen: React.FC = () => {
 
         {viewMode === 'discover' ? (
           <div className="mt-2 flex flex-col pb-2">
-            {/* Dedicated Swipe Instruction Strip (never overlapped) */}
-            <div className="mb-2 flex items-center justify-between gap-2 px-0.5 text-[12px] font-medium text-[#435247]">
-              <div className="flex min-w-0 items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 text-[#7F2F23]">
-                  <ArrowLeft className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  <span>Swipe left to pass</span>
-                </span>
-                <span aria-hidden="true" className="text-[#9CAF97]">·</span>
-                <span className="inline-flex items-center gap-1 text-[#1D6844]">
-                  <span>right to connect</span>
-                  <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
-                </span>
-              </div>
-              <span className="font-mono-num shrink-0 rounded-full bg-[#E2EBDD] px-2 py-0.5 text-[12px] font-semibold text-[#1D6844]">
+            {/* Count indicator only */}
+            <div className="mb-1.5 flex justify-end px-1">
+              <span className="font-mono-num rounded-full bg-[#E2EBDD] px-2.5 py-0.5 text-[12px] font-semibold text-[#1D6844]">
                 {remainingPeers.length} left
               </span>
             </div>

@@ -83,17 +83,17 @@ export const NotificationsScreen: React.FC = () => {
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
                       {item.unread && (
-                        <StatusBadge tone="lime" className="px-2 py-0 text-[11px]">
+                        <StatusBadge tone="lime" className="px-2 py-0 text-[12px]">
                           New
                         </StatusBadge>
                       )}
-                      <span className="text-[11px] font-medium text-[#55645A]">
+                      <span className="si-caption font-medium text-[#55645A]">
                         {item.timeAgo}
                       </span>
                     </div>
                     <ChevronRight className="h-4 w-4 text-[#55645A]" aria-hidden="true" />
                   </div>
-                  <p className="font-display mt-1 text-[14.5px] font-bold text-[#143A2B]">
+                  <p className="font-display mt-1 text-[15px] text-[#143A2B]">
                     {item.title}
                   </p>
                   <p className="mt-0.5 text-[13px] leading-snug text-[#43564A]">

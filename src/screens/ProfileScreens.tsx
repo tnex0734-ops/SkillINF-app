@@ -68,7 +68,7 @@ export const ProfileScreen: React.FC = () => {
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <h2 className="font-editorial truncate text-[26px] leading-none text-[#F5F2E8]">
+                  <h2 className="si-h1 truncate leading-none text-[#F5F2E8]">
                     {student.name}
                   </h2>
                   <span className="rounded-full bg-[#F3F1E7]/14 px-2 py-0.5 text-[11px] font-semibold text-[#D8F36F]">
@@ -161,7 +161,7 @@ export const ProfileScreen: React.FC = () => {
                 <Award className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-display text-[15px] font-bold text-[#143A2B]">
+                <p className="si-h4 text-[#143A2B]">
                   Certificates & completed builds
                 </p>
                 <p className="text-[12.5px] text-[#43564A]">
