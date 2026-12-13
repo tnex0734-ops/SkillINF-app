@@ -5,8 +5,8 @@
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F3F1E7",
-  "theme_color": "#143A2B",
+  "background_color": "#F5F2E8",
+  "theme_color": "#0B2B1E",
   "icons": [
     {
       "src": "/assets/mascot/poses/infi-idle.png",

@@ -77,3 +77,51 @@
   - 1:1 pointer-tracked Motion `drag="x"` swipe deck with velocity release thresholds and explicit Pass/Connect buttons.
   - Route-level React `lazy()` + `Suspense` code-splitting to bring down initial JS bundle size well below Vite's 500 KB threshold.
 - **How Adapted for Skillinf:** Styled exclusively via Skillinf's `design-tokens.css` variables and split screen groups into lazy chunks for fast first paint on mobile networks.
+
+---
+
+## 6. v5 Research: Editorial Green Glass, Layered Card Decks & Ambient Companion (Dec 2026)
+
+### A. Editorial Display Serif + Grid Balance (`reference-02-editorial-typography-cards.webp`)
+- **Reference Name:** Grab Editorial Cards & High-Contrast Type Treatment (`skillinf_visual_handoff_v5/assets/references/images/reference-02-editorial-typography-cards.webp`) + Google Fonts `Instrument Serif` (https://fonts.google.com/specimen/Instrument+Serif)
+- **Screen or Interaction Studied:** Welcome hero headline, feature card headings, and selected section/metric callouts.
+- **Design Observation:** Pairing a tight, single-weight editorial serif headline (`Instrument Serif`, 400) against crisp functional sans UI text (`Inter`) and thin rule dividers elevates brand maturity immediately—provided the serif stays restricted to display hierarchy and never shrinks into dense control labels.
+- **What We Adopted:** Dedicated `.font-editorial` (`Instrument Serif`, Regular 400, `-0.02em` tracking) on Welcome display copy, Welcome capability card titles, and selected editorial moments while preserving `Inter` for forms, buttons, nav, and dense reading.
+
+### B. Layered Card Stack & Tactile Specular Depth (`02-premium-layered-card-motion-reference.mp4` + Video Stills)
+- **Reference Name:** Plasma Layered Metallic Card Stack (`skillinf_visual_handoff_v5/assets/references/video-stills/card-stack-*.jpg`) + Mobbin Onboarding Pattern Search (`https://mobbin.com/`)
+- **Screen or Interaction Studied:** Horizontal Welcome capability card deck with adjacent card edges visibly peeking behind the active centered card.
+- **Design Observation:** Showing 78–82% of the focused center card with rear cards scaled (`~0.9`), shifted vertically (`~14px`), and subtly angled (`±3–5deg`) peeking on both edges turns static bullets into a tactile spatial story without causing horizontal document scroll.
+- **What We Adopted:** Built `FeatureDeck` with 5 Skillinf core cards (`Internships`, `Learning Tracks`, `Projects`, `Events & Hackathons`, `Certificates`), touch drag + explicit Previous/Next + dot controls + one-shot subtle sheen sweep on focus entry. *(Honest Limitation: Mobbin paywalled full flows were not opened behind login; visual observations rely on supplied video stills and public Mobbin taxonomy).*
+
+### C. Glass Coins Ambient Backdrop (`pro.reactbits.dev/docs/components/glass-coins`)
+- **Reference Name:** React Bits Pro — Glass Coins & shadcn/ui Vite Tailwind v4 Registry Schema (`https://pro.reactbits.dev/docs/installation`, `https://pro.reactbits.dev/docs/components/glass-coins`, `https://ui.shadcn.com/`)
+- **Screen or Interaction Studied:** Restraint rules for Splash & Auth ambient WebGL layers (`pattern`, `count`, `speed`, `quality`, `paused`, `interactive=false`, minimum `240px` clipped box, static SVG fallback).
+- **What We Adopted:** Prepared `components.json` registry entries + `SkillinfGlassCoinsBackground` wrapper defaulting safely to `/assets/motifs/glass-coins-static-fallback.svg` with reduced-motion and non-blocking pointer guards until the local `REACTBITS_LICENSE_KEY` enables Phase 2 live install.
+
+### D. Organic Portrait Card Framing & Cloud AI Presence (Upcoming Phase 3 Preview)
+- **Reference Name:** User References `reference-01-profile-card-and-mobile-discovery.webp` (inspected in workspace) & `ai-companion-*.jpg` stills (`01-ai-companion-flow-reference.mp4`)
+- **Design Observation:** Offset rear cards + floral/petal portrait mask establish unmistakable peer-profile depth (`Connect`), while a centered translucent cloud companion on a dark near-black emerald stage creates a calm focused prompt canvas (`Infi Guide`). Prepared assets (`petal-frame.svg`, `guide-cloud/*.png`) for Phase 3 rollout.
+
+---
+
+## 7. v6 Research: Global Editorial Scale, Desktop Explorer, 3-Card Connect & Contextual Assistant (Dec 2026)
+
+### A. Motion Primitives (`https://motion-primitives.com/docs/installation`) & 60fps Card Stacks (`https://60fps.design/`)
+- **Source URLs:** `https://motion-primitives.com/docs/installation`, `https://github.com/ibelick/motion-primitives`, `https://60fps.design/`
+- **Screen or Interaction Studied:** Multi-layer 3-card interactive decks (`Welcome` & `Connect`), subtle text/response reveals (`Infi Guide`), and GPU-composited (`transform`/`opacity`) transition timing.
+- **Observation:** Premium card stacks communicate depth immediately before interaction when adjacent left/right rear cards remain partially anchored in view (`scale ~0.88`, vertical stagger, subtle ±4–5deg fan tilt) and transition smoothly forward on swipe/click using low-overshoot springs.
+- **Application to Skillinf:** Upgraded both `FeatureDeck` and `ConnectScreen` to render 3-layer card stages with peeking left/right rear cards plus explicit button/keyboard alternatives, keeping `Infi Guide` speaking feedback subtle via smooth opacity/slide reveals rather than faked audio visualizers.
+- **What Was Deliberately Not Copied:** Avoided installing unneeded full external component packs, kept existing `Motion for React` engine lean, and excluded dating-app scoring mechanics.
+
+### B. Calm Minimal Home & Contextual Assistant Triggers (`https://mobbin.com/`, `https://refero.design/`, Swiggy/Zomato hierarchy)
+- **Source URLs:** `https://mobbin.com/`, `https://refero.design/`, `https://transitions.dev/`
+- **Screen or Interaction Studied:** Mobile home de-crowding (top header removal + compact active track + heading-only quick grid) and context-sensitive floating helper sheet vs. persistent chrome clutter.
+- **Observation:** Moving the greeting inside scrollable/hero breathing space, removing notification bells and assistant chips from crowded headers, and surfacing contextual AI help only on task/learning/submission screens keeps first-viewport cognition calm and focused.
+- **Application to Skillinf:** Refactored `HomeScreen` to a zero-header-chrome single-viewport layout (`"Good morning, Arjun."`), removed persistent `Infi` navbar chip from `ScreenHeader`, and mounted `ContextualInfiFab` + bottom sheet exclusively on track/learning/brief/submission/review screens.
+- **What Was Deliberately Not Copied:** Preserved strict frontend-only demo honesty and avoided paywalled Mobbin deep screens that could not be logged into.
+
+### C. Desktop Prototype Explorer (`Figma` / `Storybook` / Mobile Showcase Stage)
+- **Source URLs:** `https://refero.design/`, `https://ui.shadcn.com/`
+- **Screen or Interaction Studied:** Left searchable categorized screen navigator alongside centered proportional `390:844` device frame.
+- **Observation:** Making prototype review effortless on desktop (`1366×768` / `1440×900`) requires a collapsible grouped Screen Explorer strictly scoped to desktop viewports so narrow/touch mobile devices always launch straight into the edge-to-edge native-feeling app.

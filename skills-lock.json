@@ -98,6 +98,13 @@
       "source": "pbakaus/impeccable",
       "sourceType": "github"
     },
+    "improve-animations": {
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "computedHash": "c26c1da9a2ce23dace16505625bb836dcfff06efcc30c8f8d760d83459a99205",
+      "skillPath": "skills/improve-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "interrupt-ui": {
       "commit": "1251a9da920a3bb161f5210fa812c0d5e3405712",
       "computedHash": "9cc45ce081b24571ca397bc9978c6567827b3ad032b57318c01da187310cd939",

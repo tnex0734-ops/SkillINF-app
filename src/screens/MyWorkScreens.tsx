@@ -52,7 +52,6 @@ export const MyWorkScreen: React.FC = () => {
         subtitle="UI/UX Design Internship · Week 2"
         unreadNotifications={unreadCount}
         onOpenNotifications={() => navigate('notifications')}
-        onOpenGuide={() => navigate('infi-guide')}
       />
 
       <main className="device-screen__content px-4 pt-3">
@@ -62,7 +61,7 @@ export const MyWorkScreen: React.FC = () => {
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <StatusBadge tone="demo">Active workspace</StatusBadge>
-                <h2 className="font-display mt-2 text-[18px] font-bold leading-snug text-[#143A2B]">
+                <h2 className="si-editorial-h1 mt-2 text-[#0B2B1E]">
                   {ACTIVE_MODULES[0].title}
                 </h2>
                 <p className="mt-0.5 text-[13px] text-[#43564A]">
@@ -240,10 +239,9 @@ export const LearningModuleScreen: React.FC = () => {
         onBack={goBack}
         title="Module 2"
         subtitle={ACTIVE_MODULES[0].title}
-        onOpenGuide={() => navigate('infi-guide')}
       />
 
-      <main className="device-screen__content px-4 pt-3">
+      <main className="device-screen__content px-4 pt-3 pb-28">
         <div className="si-mint-panel rounded-[22px] p-4">
           <p className="text-[12px] font-semibold text-[#2F6545]">
             {ACTIVE_MODULES[0].weekLabel}
@@ -359,22 +357,21 @@ export const LessonDetailScreen: React.FC<{ lessonId?: string }> = ({ lessonId }
         onBack={goBack}
         title="Lesson"
         subtitle={`${lesson.durationMinutes} min reading`}
-        onOpenGuide={() => navigate('infi-guide')}
       />
 
-      <main className="device-screen__content px-5 pt-4">
+      <main className="device-screen__content px-5 pt-4 pb-28">
         {/* Clean editorial typography, no distracting mascot loop while reading */}
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge tone={isCompleted ? 'success' : 'lime'}>
             {isCompleted ? 'Completed' : 'Active lesson'}
           </StatusBadge>
-          <span className="font-mono-num inline-flex items-center gap-1 text-[12px] font-medium text-[#43564A]">
+          <span className="font-mono-num inline-flex items-center gap-1 text-[12px] font-medium text-[#435247]">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             {lesson.durationMinutes} min
           </span>
         </div>
 
-        <h1 className="font-display mt-2.5 text-[23px] leading-tight font-bold text-[#143A2B]">
+        <h1 className="si-display-l mt-2.5 text-[#0B2B1E]">
           {lesson.title}
         </h1>
         <p className="mt-2 text-[15px] leading-relaxed text-[#43564A]">
@@ -488,15 +485,14 @@ export const ProjectBriefScreen: React.FC = () => {
         onBack={goBack}
         title="Project Brief"
         subtitle={PROJECT_BRIEF_DATA.programTitle}
-        onOpenGuide={() => navigate('infi-guide')}
       />
 
-      <main className="device-screen__content px-4 pt-3">
-        <div className="si-hero-gloss si-dark-surface rounded-[24px] p-4.5 text-[#F3F1E7]">
+      <main className="device-screen__content px-4 pt-3 pb-28">
+        <div className="si-hero-gloss si-dark-surface rounded-[24px] p-4.5 text-[#F5F2E8]">
           <div className="flex items-start justify-between gap-3">
             <div>
               <StatusBadge tone="lime">{PROJECT_BRIEF_DATA.dueLabel}</StatusBadge>
-              <h2 className="font-display mt-2.5 text-[20px] font-bold leading-snug">
+              <h2 className="si-editorial-h1 mt-2.5 text-[#F5F2E8]">
                 {PROJECT_BRIEF_DATA.title}
               </h2>
             </div>
@@ -617,7 +613,7 @@ export const ProjectSubmissionScreen: React.FC = () => {
         subtitle={submission.title}
       />
 
-      <main className="device-screen__content px-4 pt-3">
+      <main className="device-screen__content px-4 pt-3 pb-28">
         {submittedDone ? (
           <div className="si-ivory-card flex flex-col items-center rounded-[26px] p-5 text-center">
             <InfiCharacter
@@ -629,7 +625,7 @@ export const ProjectSubmissionScreen: React.FC = () => {
             <StatusBadge tone="success" className="mt-3">
               Submitted (Demo)
             </StatusBadge>
-            <h2 className="font-display mt-2.5 text-[20px] font-bold text-[#143A2B]">
+            <h2 className="si-editorial-h1 mt-2.5 text-[#0B2B1E]">
               Project sent for review
             </h2>
             <p className="mt-1.5 text-[14px] text-[#43564A]">
@@ -759,7 +755,7 @@ export const ReviewFeedbackScreen: React.FC = () => {
         subtitle={review.reviewerLabel}
       />
 
-      <main className="device-screen__content px-4 pt-3">
+      <main className="device-screen__content px-4 pt-3 pb-28">
         {/* Outcome card */}
         <div className="si-ivory-card flex items-center gap-3.5 rounded-[24px] p-4">
           <InfiCharacter
@@ -772,7 +768,7 @@ export const ReviewFeedbackScreen: React.FC = () => {
             <StatusBadge tone={isApproved ? 'success' : 'warning'}>
               {isApproved ? 'Approved (Sample)' : '1 update suggested'}
             </StatusBadge>
-            <h2 className="font-display mt-1.5 text-[17px] font-bold text-[#143A2B]">
+            <h2 className="si-editorial-h1 mt-1.5 text-[#0B2B1E]">
               {isApproved
                 ? 'Milestone accepted!'
                 : 'Strong structure — one quick spacing fix'}

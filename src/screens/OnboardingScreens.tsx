@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, Eye, EyeOff, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Eye, EyeOff } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
+import { FeatureDeck } from '@/components/FeatureDeck';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { SkillinfGlassCoinsBackground } from '@/components/SkillinfGlassCoinsBackground';
 import { Button, FilterChip, FormField, StatusBadge } from '@/components/ui/Primitives';
-import { BACKGROUND_TEXTURES } from '@/data/assets';
 import { DOMAIN_OPTIONS } from '@/data/mockData';
 import { siDuration, siEase } from '@/motion/presets';
 import { useAppState } from '@/state/AppStateContext';
@@ -16,60 +17,29 @@ export const WelcomeScreen: React.FC = () => {
   const { navigate, signInDemo, student, reducedMotion } = useAppState();
 
   return (
-    <div className="device-screen flex flex-col bg-[#F3F1E7]">
-      <div className="device-screen__content device-screen__content--no-nav flex flex-col justify-between px-5 pt-4">
+    <div className="device-screen flex flex-col bg-[#F5F2E8]">
+      <SkillinfGlassCoinsBackground variant="welcome" reducedMotion={reducedMotion} />
+
+      <div className="device-screen__content device-screen__content--no-nav device-safe-top relative z-10 flex flex-col justify-between pt-3">
         <div>
-          <div className="flex items-center justify-between">
+          <header className="flex items-center justify-between px-5">
             <BrandMark />
             <StatusBadge tone="demo">Prototype</StatusBadge>
-          </div>
+          </header>
 
-          <div className="si-hero-gloss relative mt-4 overflow-hidden rounded-[30px] p-5 text-[#F3F1E7]">
-            <img
-              src={BACKGROUND_TEXTURES.greenBrush}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-18 mix-blend-screen"
-            />
-            <div className="relative z-10 flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#C9EC50]/18 px-3 py-1 text-[11.5px] font-semibold text-[#D8F36F]">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Project-led internships
-              </span>
-              <InfiCharacter
-                pose="wave"
-                size="md"
-                ambient="idle"
-                reducedMotion={reducedMotion}
-                alt="Infi waving hello"
-              />
-            </div>
-
-            <h1 className="font-display relative z-10 mt-2 text-[26px] leading-[1.15] font-bold tracking-tight">
-              Build skills through real projects.
+          <div className="px-5 pt-2.5 text-center">
+            <h1 className="font-editorial text-[38px] leading-[0.98] text-[#0B2B1E]">
+              Learn. Build. Grow.
             </h1>
-
-            <p className="relative z-10 mt-3 text-[14.5px] leading-relaxed text-[#D7E3D2]">
-              Explore structured internship tracks, ship hands-on builds, receive constructive
-              feedback, and showcase your Skill Passport.
+            <p className="mx-auto mt-1.5 max-w-[300px] text-[13.5px] leading-snug text-[#435247]">
+              Internships, guided learning tracks, and projects to help you build skills that show.
             </p>
-
-            <div className="relative z-10 mt-4 grid grid-cols-3 gap-1.5 text-[11px] font-medium">
-              {['1. Explore', '2. Apply', '3. Learn', '4. Build', '5. Review', '6. Certify'].map(
-                (step) => (
-                  <span
-                    key={step}
-                    className="rounded-full bg-[#F3F1E7]/12 px-2.5 py-1 text-center text-[#F3F1E7]"
-                  >
-                    {step}
-                  </span>
-                ),
-              )}
-            </div>
           </div>
+
+          <FeatureDeck reducedMotion={reducedMotion} className="mt-2.5" />
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 pb-2">
+        <div className="mt-3 flex flex-col gap-2 px-5 pb-2">
           <Button
             variant="primary"
             fullWidth
@@ -88,9 +58,9 @@ export const WelcomeScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => signInDemo(student.email)}
-            className="mt-1 inline-flex min-h-[44px] items-center justify-center rounded-full px-4 text-[13.5px] font-semibold text-[#2F6545] hover:bg-[#E3EBDD] cursor-pointer"
+            className="inline-flex min-h-[42px] items-center justify-center rounded-full px-4 text-[13.5px] font-semibold text-[#1D6844] hover:bg-[#E2EBDD] cursor-pointer"
           >
-            Jump straight into demo as Arjun →
+            Explore demo as Arjun →
           </button>
         </div>
       </div>
@@ -100,7 +70,7 @@ export const WelcomeScreen: React.FC = () => {
 
 /* ----------------------------- 03. Sign In ------------------------------ */
 export const SignInScreen: React.FC = () => {
-  const { goBack, navigate, signInDemo, student } = useAppState();
+  const { goBack, navigate, signInDemo, student, reducedMotion } = useAppState();
   const [identifier, setIdentifier] = useState(student.email);
   const [password, setPassword] = useState('SkillinfDemo#26');
   const [showPassword, setShowPassword] = useState(false);
@@ -122,30 +92,18 @@ export const SignInScreen: React.FC = () => {
   };
 
   return (
-    <div className="device-screen flex flex-col bg-[#F3F1E7]">
-      <ScreenHeader showBack onBack={goBack} title="Sign in" subtitle="Local prototype session" />
-      <div className="device-screen__content device-screen__content--no-nav px-5 pt-5">
-        <div className="si-mint-panel flex items-center justify-between gap-3 rounded-[20px] p-3.5">
-          <div>
-            <p className="text-[13px] font-semibold text-[#143A2B]">Demo preview mode</p>
-            <p className="text-[12px] text-[#43564A]">
-              No real account verification runs in this prototype.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setIdentifier(student.email);
-              setPassword('SkillinfDemo#26');
-              setErrors({});
-            }}
-            className="shrink-0 rounded-full bg-[#F8F7F0] border border-[#143A2B]/15 px-3 py-2 text-[12px] font-semibold text-[#143A2B] hover:bg-[#E3EBDD] cursor-pointer"
-          >
-            Fill demo
-          </button>
+    <div className="device-screen flex flex-col bg-[#F5F2E8]">
+      <SkillinfGlassCoinsBackground variant="auth" reducedMotion={reducedMotion} />
+      <ScreenHeader showBack onBack={goBack} title="Sign in" subtitle="Local prototype session" className="relative z-10" />
+      <div className="device-screen__content device-screen__content--no-nav relative z-10 px-5 pt-4">
+        <div className="mb-4">
+          <h2 className="si-display-l text-[#0B2B1E]">Welcome back.</h2>
+          <p className="mt-1 text-[14px] text-[#435247]">
+            Pick up your active internship modules and mentor review notes.
+          </p>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="mt-5 flex flex-col gap-4">
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 rounded-[24px] border border-[#0B2B1E]/10 bg-[#F9F7F0]/95 p-4 shadow-[0_10px_28px_rgba(3,22,14,0.06)]">
           <FormField
             id="signin-identifier"
             label="Email or mobile number"
@@ -161,7 +119,7 @@ export const SignInScreen: React.FC = () => {
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="student@college.edu"
-              className="min-h-[48px] w-full rounded-[14px] border border-[#143A2B]/18 bg-[#F8F7F0] px-3.5 text-[16px] text-[#18251E] placeholder:text-[#5E6D63]"
+              className="min-h-[48px] w-full rounded-[14px] border border-[#0B2B1E]/18 bg-[#F5F2E8] px-3.5 text-[16px] text-[#1C241E] placeholder:text-[#536258]"
             />
           </FormField>
 
@@ -173,13 +131,13 @@ export const SignInScreen: React.FC = () => {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="min-h-[48px] w-full rounded-[14px] border border-[#143A2B]/18 bg-[#F8F7F0] pr-12 pl-3.5 text-[16px] text-[#18251E]"
+                className="min-h-[48px] w-full rounded-[14px] border border-[#0B2B1E]/18 bg-[#F5F2E8] pr-12 pl-3.5 text-[16px] text-[#1C241E]"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute top-0 right-0 flex h-12 w-12 items-center justify-center rounded-r-[14px] text-[#43564A] hover:text-[#143A2B] cursor-pointer"
+                className="absolute top-0 right-0 flex h-12 w-12 items-center justify-center rounded-r-[14px] text-[#435247] hover:text-[#0B2B1E] cursor-pointer"
               >
                 {showPassword ? (
                   <EyeOff className="h-5 w-5" aria-hidden="true" />
@@ -190,21 +148,34 @@ export const SignInScreen: React.FC = () => {
             </div>
           </FormField>
 
-          <div className="pt-2">
-            <Button type="submit" variant="primary" fullWidth>
-              Continue to Skillinf
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
+          <div className="flex items-center justify-between text-[12.5px]">
+            <button
+              type="button"
+              onClick={() => {
+                setIdentifier(student.email);
+                setPassword('SkillinfDemo#26');
+                setErrors({});
+              }}
+              className="font-semibold text-[#1D6844] hover:underline cursor-pointer"
+            >
+              Fill sample credentials
+            </button>
+            <span className="text-[#536258]">Demo only</span>
           </div>
+
+          <Button type="submit" variant="primary" fullWidth>
+            Continue to Skillinf
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
         </form>
 
-        <div className="mt-6 border-t border-[#143A2B]/10 pt-4 text-center">
-          <p className="text-[14px] text-[#43564A]">
+        <div className="mt-5 border-t border-[#0B2B1E]/10 pt-4 text-center">
+          <p className="text-[14px] text-[#435247]">
             New to Skillinf?{' '}
             <button
               type="button"
               onClick={() => navigate('create-account')}
-              className="font-semibold text-[#143A2B] underline underline-offset-4 cursor-pointer"
+              className="font-semibold text-[#0B2B1E] underline underline-offset-4 cursor-pointer"
             >
               Create account
             </button>
@@ -217,7 +188,7 @@ export const SignInScreen: React.FC = () => {
 
 /* ------------------------- 04. Create Account --------------------------- */
 export const CreateAccountScreen: React.FC = () => {
-  const { goBack, navigate, createAccountDemo } = useAppState();
+  const { goBack, navigate, createAccountDemo, reducedMotion } = useAppState();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [college, setCollege] = useState('');
@@ -246,15 +217,24 @@ export const CreateAccountScreen: React.FC = () => {
   };
 
   return (
-    <div className="device-screen flex flex-col bg-[#F3F1E7]">
+    <div className="device-screen flex flex-col bg-[#F5F2E8]">
+      <SkillinfGlassCoinsBackground variant="auth" reducedMotion={reducedMotion} />
       <ScreenHeader
         showBack
         onBack={goBack}
         title="Create account"
         subtitle="Step 1 of onboarding"
+        className="relative z-10"
       />
-      <div className="device-screen__content device-screen__content--no-nav px-5 pt-4">
-        <form onSubmit={handleCreate} noValidate className="flex flex-col gap-3.5">
+      <div className="device-screen__content device-screen__content--no-nav relative z-10 px-5 pt-4">
+        <div className="mb-3.5">
+          <h2 className="si-display-l text-[#0B2B1E]">Start your track.</h2>
+          <p className="mt-1 text-[13.5px] text-[#435247]">
+            Set up your student Skill Passport for this local preview.
+          </p>
+        </div>
+
+        <form onSubmit={handleCreate} noValidate className="flex flex-col gap-3 rounded-[24px] border border-[#0B2B1E]/10 bg-[#F9F7F0]/95 p-4 shadow-[0_10px_28px_rgba(3,22,14,0.06)]">
           <FormField id="reg-name" label="Full name" error={errors.name}>
             <input
               id="reg-name"

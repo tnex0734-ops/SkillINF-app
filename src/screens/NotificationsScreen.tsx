@@ -109,7 +109,7 @@ export const NotificationsScreen: React.FC = () => {
   };
 
   return (
-    <div className="device-screen flex flex-col bg-[#F3F1E7]">
+    <div className="device-screen flex flex-col bg-[#F5F2E8]">
       <ScreenHeader
         showBack
         onBack={goBack}

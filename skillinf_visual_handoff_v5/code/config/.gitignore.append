@@ -1,0 +1,8 @@
+# Local credentials and generated files
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.vercel/
+*.log

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+<defs>
+ <linearGradient id="bg" x1="70" y1="10" x2="630" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#164D36"/><stop offset=".52" stop-color="#0C3324"/><stop offset="1" stop-color="#061B13"/></linearGradient>
+ <linearGradient id="lime" x1="185" y1="90" x2="520" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#E5FF82"/><stop offset=".48" stop-color="#B7F04B"/><stop offset="1" stop-color="#61B92F"/></linearGradient>
+ <linearGradient id="glass" x1="170" y1="70" x2="510" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#F5FFE8" stop-opacity=".76"/><stop offset=".32" stop-color="#B6F16A" stop-opacity=".30"/><stop offset="1" stop-color="#4BAA6A" stop-opacity=".08"/></linearGradient>
+ <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(280 0 0 230 365 255)" gradientUnits="userSpaceOnUse"><stop stop-color="#B8F75A" stop-opacity=".24"/><stop offset="1" stop-color="#B8F75A" stop-opacity="0"/></radialGradient>
+ <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="24"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="15"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="720" height="520" rx="36" fill="url(#bg)"/><rect width="720" height="520" rx="36" fill="url(#glow)"/>
+<circle cx="570" cy="70" r="100" fill="#9CEB3E" opacity=".10" filter="url(#blur)"/>
+<path d="M0 390C130 310 220 465 360 390S565 285 720 350V520H0V390Z" fill="#1B5B3C" opacity=".24"/>
+<g filter="url(#shadow)" transform="translate(166 85) rotate(6 190 170)"><rect x="28" y="24" width="350" height="320" rx="32" fill="#6DCB69" fill-opacity=".18" stroke="#DFFF9C" stroke-opacity=".3" stroke-width="2"/><rect x="0" y="0" width="350" height="320" rx="32" fill="url(#glass)" stroke="#D9FF9C" stroke-opacity=".65" stroke-width="3"/><rect x="84" y="72" width="182" height="130" rx="18" fill="#0B2B1F" stroke="#B8F16A" stroke-width="5"/><path d="m145 113-26 24 26 24m62-48 26 24-26 24m-23-57-22 66" stroke="#D9FF83" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 235h130M155 206v29" stroke="#E9FFD0" stroke-width="10" stroke-linecap="round"/><circle cx="286" cy="56" r="19" fill="#BAF05A"/><path d="M279 56h14m-7-7v14" stroke="#16452C" stroke-width="4" stroke-linecap="round"/></g>
+</svg>

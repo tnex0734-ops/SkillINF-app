@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Clock, Copy, Download, Share2, ShieldAlert } from 'lucide-react';
+import { BrandMark } from '@/components/BrandMark';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import {
@@ -59,7 +60,7 @@ export const CertificateWalletScreen: React.FC = () => {
                   </span>
                 </div>
 
-                <h2 className="font-display mt-2.5 text-[17px] font-bold text-[#143A2B]">
+                <h2 className="si-editorial-h1 mt-2.5 text-[#0B2B1E]">
                   {cert.programTitle}
                 </h2>
                 <p className="mt-0.5 text-[13px] text-[#43564A]">
@@ -113,11 +114,9 @@ export const CertificateDetailScreen: React.FC<{ certId?: string }> = ({ certId 
           aria-label="Sample certificate preview"
           className="relative overflow-hidden rounded-[26px] border-2 border-[#143A2B]/20 bg-[#F8F7F0] p-5 shadow-[0_14px_34px_rgba(16,48,34,0.1)]"
         >
-          <div className="rounded-[18px] border border-[#143A2B]/14 p-4">
+          <div className="rounded-[18px] border border-[#0B2B1E]/14 p-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-display text-[13px] font-bold tracking-tight text-[#143A2B] whitespace-nowrap">
-                Skillinf Demo
-              </span>
+              <BrandMark className="[&_img]:h-[26px]" />
               <StatusBadge tone={isEarned ? 'success' : 'warning'}>
                 {isEarned ? 'Demo Earned' : 'Preview Only'}
               </StatusBadge>
@@ -125,10 +124,10 @@ export const CertificateDetailScreen: React.FC<{ certId?: string }> = ({ certId 
 
             <div className="mt-4 flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[12px] font-semibold text-[#5E6D63]">
+                <p className="text-[12px] font-semibold text-[#536258]">
                   Presented to (Sample)
                 </p>
-                <h2 className="font-display mt-1 text-[21px] font-bold text-[#143A2B]">
+                <h2 className="si-display-l mt-1 text-[#0B2B1E]">
                   {cert.recipientName}
                 </h2>
               </div>
@@ -144,10 +143,10 @@ export const CertificateDetailScreen: React.FC<{ certId?: string }> = ({ certId 
               )}
             </div>
 
-            <p className="mt-3 text-[13px] text-[#43564A]">
+            <p className="mt-3 text-[13px] text-[#435247]">
               For completing practical deliverables in:
             </p>
-            <p className="font-display mt-0.5 text-[16.5px] font-bold text-[#143A2B]">
+            <p className="si-editorial-h1 mt-1 text-[#0B2B1E]">
               {cert.programTitle}
             </p>
 

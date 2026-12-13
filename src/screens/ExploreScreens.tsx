@@ -112,7 +112,6 @@ export const ExploreHubScreen: React.FC = () => {
         subtitle="Internships, domains & events"
         unreadNotifications={unreadCount}
         onOpenNotifications={() => navigate('notifications')}
-        onOpenGuide={() => navigate('infi-guide')}
       />
 
       <main className="device-screen__content px-4 pt-3">
@@ -188,7 +187,7 @@ export const ExploreHubScreen: React.FC = () => {
                 {featured.durationWeeks} weeks
               </span>
             </div>
-            <h2 className="font-display mt-2.5 text-[19px] font-bold">{featured.title}</h2>
+            <h2 className="si-editorial-h1 mt-2.5 text-[#F5F2E8]">{featured.title}</h2>
             <p className="mt-1 text-[13px] leading-snug text-[#D4E1CD]">{featured.outcome}</p>
             <div className="mt-4 flex items-center gap-2">
               <Button
@@ -478,13 +477,13 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
         }
       />
 
-      <main className="device-screen__content px-4 pt-3">
+      <main className="device-screen__content px-4 pt-3 pb-28">
         {/* Hero */}
-        <div className="si-hero-gloss si-dark-surface rounded-[26px] p-4.5 text-[#F3F1E7]">
+        <div className="si-hero-gloss si-dark-surface rounded-[26px] p-4.5 text-[#F5F2E8]">
           <div className="flex items-start justify-between gap-3">
             <div>
               <StatusBadge tone="lime">{program.durationWeeks} weeks</StatusBadge>
-              <h2 className="font-display mt-2.5 text-[21px] leading-tight font-bold">
+              <h2 className="si-editorial-h1 mt-2.5 text-[#F5F2E8]">
                 {program.title}
               </h2>
               <p className="mt-1.5 text-[13px] text-[#C4D3BE]">
@@ -573,7 +572,7 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
           </div>
         </section>
 
-        <div className="mt-5 flex flex-col gap-2.5 pb-2">
+        <div className="mt-5 flex flex-col gap-2.5 pb-10">
           {appStatus === 'not-applied' ? (
             <Button variant="primary" fullWidth onClick={() => applyToProgram(program.id)}>
               Apply now (Demo)
@@ -588,9 +587,6 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
               View application status ({appStatus})
             </Button>
           )}
-          <Button variant="secondary" fullWidth onClick={() => navigate('infi-guide')}>
-            Ask Infi about this track
-          </Button>
         </div>
       </main>
     </div>
@@ -661,7 +657,7 @@ export const ApplicationStateScreen: React.FC<{ programId?: string }> = ({ progr
               {statusConfig.badge}
             </StatusBadge>
           </div>
-          <h2 className="font-display mt-3 text-[21px] font-bold text-[#143A2B]">
+          <h2 className="si-editorial-h1 mt-3 text-[#0B2B1E]">
             {statusConfig.headline}
           </h2>
           <p className="mt-1.5 text-[14px] leading-relaxed text-[#43564A]">

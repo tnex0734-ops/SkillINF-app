@@ -3,14 +3,14 @@
 A mobile-first frontend design-engineering prototype for **Skillinf** (**Learn. Build. Grow.**), built with React 19, TypeScript, Vite, Tailwind CSS v4, Motion (`motion/react`), Lucide React, and Radix UI primitives.
 
 ## Highlights
-- **Responsive Dual Presentation Shell:**
+- **Responsive Dual Presentation Shell & Desktop Screen Explorer:**
   - **Mobile (`<= 600px` and mobile portrait/landscape):** Opens edge-to-edge as a native-feeling web application (`100dvh × 100vw`, `viewport-fit=cover`, `env(safe-area-inset-*)`, `>= 16px` form inputs).
-  - **Desktop (`> 600px`):** Displays a centered `390:844` Figma-like phone frame scaled cleanly inside a single viewport (`1366×768`, `1440×900`) without outer page scrollbars.
-- **One-Viewport Homepage:** Designed to display greeting/notifications, compact horizontal current-learning card, 4 quick-access destinations, recommended internship track, upcoming demo event, and floating pill nav inside one screen (`360×800` & `390×844`) with zero vertical scrollbar.
-- **28 Core Screens & States:** Splash (official logo placeholder), Welcome, Sign In, Create Account, Interest Setup, Home, Journey Dashboard, Explore Hub, Internship Results, Internship Detail, Application State, Events & Hackathons, Event Detail, My Work, Learning Module, Lesson Detail, Project Brief, Project Submission, Review Feedback, Certificate Wallet, Certificate Detail, Skillinf Connect Discovery, Mutual Match Result, Local Chat, Infi Guide, Profile / Skill Passport, Notifications, and Support.
-- **Two Differentiating Capabilities:**
-  1. **Skillinf Connect** — 1:1 pointer-tracked swipe discovery + explicit Pass/Connect buttons, safety/block/report sheet, mutual match celebration, and local mock chat.
-  2. **Infi Guide** — context-aware learning companion with suggested prompts and simulated local guidance.
+  - **Desktop (`> 600px`):** Displays a searchable, collapsible left **Screen Explorer** beside a centered `390:844` phone preview frame (`1366×768`, `1440×900`) with zero outer scrollbars.
+- **Global Editorial Typography & Brand:** Unified **Instrument Serif** (editorial display/hero/certificate titles) + **Inter** (UI/controls/forms) + **IBM Plex Mono** (tabular IDs) across all 28 screens, using the supplied official Skillinf logo (`public/assets/brand/`).
+- **One-Viewport Homepage:** Displays `"Good morning, Arjun."`, compact active-track card, 4 quick-access destinations, recommended track, upcoming event (`"Prize details to be announced"`), and floating 5-tab nav cleanly inside `360×800` and `390×844` with zero vertical scroll.
+- **28 Core Screens & 2 Differentiating Capabilities:**
+  1. **Skillinf Connect** — 3-layer card discovery stack with organic petal portrait framing, 1:1 swipe + Pass/Connect controls, safety/block/report, mutual match, and local mock chat.
+  2. **Infi Guide** — deep-forest pearlescent cloud companion (`idle`, `thinking`, `speaking`, `celebrating`) plus a contextual floating helper sheet on learning, project brief, submission, and review screens.
 
 ## Development
 ```bash
@@ -30,8 +30,8 @@ npm run build
 - **Production:** Connect the GitHub repository (`SkillINF-app`) in Vercel with Production Branch set to `main`. Every push to `main` deploys to production automatically.
 - **Previews:** Push any feature branch or open a pull request against `main` to trigger an isolated Vercel Preview deployment automatically, or run `npx vercel login` followed by `npx vercel` / `npx vercel --prod` locally.
 
-## Official Logo Placeholder Note
-`assets/brand/skillinf-logo.svg` was not included in the source handoff pack. [BrandMark.tsx](src/components/BrandMark.tsx) preserves a clearly labelled official logo slot until the real SVG/PNG is added.
+## Official Logo Asset
+Uses the supplied official Skillinf artwork in [public/assets/brand/](public/assets/brand/skillinf-original-logo.png) framed in [BrandMark.tsx](src/components/BrandMark.tsx) without alteration.
 
 ## Documentation
 - [DESIGN.md](DESIGN.md) — Visual & motion system

@@ -35,13 +35,13 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const variantClasses = {
     primary:
-      'bg-[#C9EC50] text-[#0B241A] border border-[#143A2B]/15 hover:bg-[#D8F36F]',
+      'bg-[#B9ED49] text-[#071F16] border border-[#0B2B1E]/15 hover:bg-[#CEF378]',
     secondary:
-      'bg-[#F8F7F0] text-[#143A2B] border border-[#143A2B]/18 hover:bg-[#E3EBDD]',
+      'bg-[#F9F7F0] text-[#0B2B1E] border border-[#0B2B1E]/18 hover:bg-[#E2EBDD]',
     dark:
-      'bg-[#143A2B] text-[#F3F1E7] border border-[#143A2B] hover:bg-[#1E4B36]',
+      'bg-[#0B2B1E] text-[#F5F2E8] border border-[#0B2B1E] hover:bg-[#123D2C]',
     ghost:
-      'bg-transparent text-[#143A2B] border border-transparent hover:bg-[#E3EBDD]/70',
+      'bg-transparent text-[#0B2B1E] border border-transparent hover:bg-[#E2EBDD]/70',
     danger:
       'bg-[#F4E4DF] text-[#7F2F23] border border-[#7F2F23]/25 hover:bg-[#eed6cf]',
   }[variant];
@@ -261,8 +261,8 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => (
   <div className="si-mint-panel flex flex-col items-center rounded-[24px] px-5 py-7 text-center">
     <InfiCharacter pose={pose} size="lg" reducedMotion={reducedMotion} decorative />
-    <h3 className="font-display mt-3 text-[18px] font-bold text-[#143A2B]">{title}</h3>
-    <p className="mt-1.5 max-w-[260px] text-[14px] leading-relaxed text-[#43564A]">
+    <h3 className="si-editorial-h1 mt-3 text-[#0B2B1E]">{title}</h3>
+    <p className="mt-1.5 max-w-[260px] text-[14px] leading-relaxed text-[#435247]">
       {body}
     </p>
     {actionLabel && onAction && (
@@ -313,7 +313,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
               duration: reducedMotion ? 0.01 : siDuration.sheetClose,
               ease: siEase.out,
             }}
-            className="pointer-events-auto absolute inset-0 z-50 bg-[#0B241A]/55"
+            className="pointer-events-auto absolute inset-0 z-50 bg-[#071F16]/55"
           />
         </Dialog.Overlay>
         <Dialog.Content asChild>
@@ -338,15 +338,15 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
                 ? { duration: 0.01 }
                 : { duration: siDuration.sheetOpen, ease: siEase.drawer }
             }
-            className="pointer-events-auto absolute right-0 bottom-0 left-0 z-50 rounded-t-[28px] border-t border-[#143A2B]/15 bg-[#F8F7F0] px-5 pt-3 pb-[calc(24px+env(safe-area-inset-bottom,0px))] shadow-[0_-16px_42px_rgba(11,36,26,0.28)] focus:outline-none"
+            className="pointer-events-auto absolute right-0 bottom-0 left-0 z-50 rounded-t-[28px] border-t border-[#0B2B1E]/15 bg-[#F9F7F0] px-5 pt-3 pb-[calc(24px+env(safe-area-inset-bottom,0px))] shadow-[0_-16px_42px_rgba(7,31,22,0.28)] focus:outline-none"
           >
             <div
-              className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#C4D3BE]"
+              className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#B9C8B2]"
               aria-hidden="true"
             />
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <Dialog.Title className="font-display text-[18px] font-bold text-[#143A2B]">
+                <Dialog.Title className="font-editorial text-[24px] leading-tight text-[#0B2B1E]">
                   {title}
                 </Dialog.Title>
                 {description && (

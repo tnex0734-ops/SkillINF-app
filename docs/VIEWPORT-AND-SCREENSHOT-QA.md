@@ -1,25 +1,24 @@
 # Responsive Viewport & Visual QA Report
 
-**Audit Date:** 9 December 2026  
+**Audit Date:** 13 December 2026 (v6)  
 **Build Under Test:** Vite `8.4.2` + React 19 + TypeScript (`tsc -b` clean, ESLint 0 warnings/errors)  
-**Inspection Method:** Real Chromium renders captured via installed `impeccable shot` and DOM anti-pattern scan via `impeccable detect` across all five mandatory viewports (`360×800`, `390×844`, `412×915`, `1366×768`, `1440×900`).
+**Inspection Method:** Real headless Chrome / Playwright DOM checks + rendered PNG inspection + `impeccable detect` across all five mandatory viewports (`360×800`, `390×844`, `412×915`, `1366×768`, `1440×900`).
 
-> **Testing Honesty Note:** Automated Chromium viewport rendering (`impeccable shot` / `impeccable detect`) verified visual layout, typography, contrast, and responsive shell framing across all five target viewports. Interactive pointer/touch testing via `chrome_devtools` MCP was blocked because Chrome remote debugging (`DevToolsActivePort`) was not active on the host, and real physical iOS/Android device testing was not run on hardware.
+> **Testing Honesty Note:** Automated Chrome viewport rendering verified `Instrument Serif` + `Inter` font loading, zero horizontal overflow, Home zero vertical scroll, Screen Explorer desktop/mobile responsiveness, 3-card FeatureDeck & Connect stacks, Contextual Infi Guide bottom sheet, and Cloud Infi Guide states across all five target viewports. Physical Android/iOS hardware testing was not run on real mobile devices.
 
 ---
 
-## 1. Visual Audit & Fixes Applied
+## 1. Visual Audit & Fixes Applied (v6)
 
-| Screen / Element | Severity | Observation Before Fix | Correction Applied & Re-verified |
+| Screen / Element | Severity | Observation Before v6 | Correction Applied & Re-verified |
 |---|---|---|---|
-| **Home (`06`) — `1366×768` & `360×800`** | High | Original Home exceeded 1 viewport on short/narrow screens (`>736px` / `>800px`), Quick Access `grid-cols-4` risked squeezing `"Certificates"`/`"Internships"`, `"6-step path"` inline link wrapped onto 2 lines at `1366×768`, and card descriptions truncated mid-word. | Redesigned Home into a compact horizontal active rectangle + 2×2 Quick Access tiles + concise Recommended Track & Upcoming Event rows; removed wrapped inline path link and tightened subtitle copy. Re-verified zero vertical scrollbar across `360×800`, `390×844`, `412×915`, `1366×768`, and `1440×900`. |
-| **Connect (`20`) — `1366×768`** | High | In `1366×768` desktop scale (`340×736` frame), `Pass` and `Connect` buttons sat partially tucked beneath the floating pill nav prior to scrolling. | Tightened card vertical rhythm (`p-4`, compact goal/skill spacing) so the entire profile card plus both `Pass` and `Connect` buttons sit completely visible above the floating nav at `1366×768` and `390×844`. |
-| **Welcome (`02`) — `390×844`** | Medium | 6-step pill strip wrapped unevenly with a trailing `→` at the end of row 1; hero H1 competed with side-by-side mascot at `340px`. | Moved `Infi` (`wave`) to the badge header row so display H1 spans full width cleanly, and organized the 6 steps into a balanced 3×2 grid (`1. Explore`–`6. Certify`). |
-| **Explore (`08`) & Results (`09`)** | Medium | Search placeholder clipped mid-character (`AI/M`) at `16px` input font size; `input` fields were `14.5px` (risking iOS auto-zoom). | Enforced `16px` minimum across all inputs/textareas/selects (`tokens.css`) and refined placeholder text (`"Search Python, UI/UX, AI..."`). |
-| **My Work (`12`)** | Medium | Checklist task titles truncated on single line (`Finish Mobile Layout & Safe Areas l...`). | Removed single-line `truncate` on checklist labels so full task names wrap cleanly. |
-| **Interest Setup (`05`)** | Medium | Selected domain chips stacked the check icon above the label due to unflexed inner `<span>` inside `FilterChip`. | Added `inline-flex items-center gap-1.5` to `FilterChip`'s inner label wrapper; verified inline alignment in updated screenshot. |
-| **Application State (`11`) & Certificate (`25`)** | Low | `"Under review"` touched adjacent pill border in 3-column previewer; `"Skillinf · Demo Certificate"` wrapped onto 2 lines. | Refined labels (`"In review"`, `"Skillinf Demo"` with `whitespace-nowrap`) and verified cleanly in `shots3/`. |
-| **Contrast, Micro-labels & Hero Surface** | Medium | `impeccable detect` flagged `10px` `"Logo Slot"` text, `4.4:1` `#68766C` muted text on `#F8F7F0`, and radial spotlight glow on `.si-hero-gloss`. | Raised minimum functional text to `11px`, darkened muted text token to `#55645A` (`>=5.5:1` WCAG AA), and replaced radial spotlight haze with crisp directional forest shading (`#184633 → #0E2B1F`). |
+| **Global Typography & Tokens** | High | Screens mixed `Sora` / inline font sizes inconsistently across headers and cards. | Unified `Instrument Serif` (`.font-editorial` / `.si-display-*` / `.si-editorial-h1`) for display/hero/certificate titles + `Inter` for UI/forms/metadata + `IBM Plex Mono` for tabular IDs; verified both font faces load in Chrome. |
+| **Splash & Official Logo (`01`–`02`, `25`)** | High | Used dashed placeholder and ran into a Tailwind v4 `@layer utilities` `relative` conflict shrinking Splash to `297px`. | Integrated supplied `skillinf-original-logo.webp`/`.png` with contrast-safe medallion on dark Splash, fixed CSS `@layer components` specificity, and prepared Glass Coins registry + static fallback. |
+| **Welcome Deck (`02`)** | High | Single static forest card with 6-step grid. | Built 5-card `FeatureDeck` with dominant 78–80% center card, visibly peeking left/right rear cards, drag/swipe + prev/next + dots + `"Swipe or tap arrows to explore"`. |
+| **Home (`06`) & Top Header** | High | Overcrowded header (bell + Infi button + `Journey`/`Explore`/`All events` links) and clipped strings on `360px`. | Moved `"Good morning, Arjun."` inside content, removed navbar clutter & Quick Access subtitles, surfaced untruncated active module, neutral duration pill, and `"Prize details to be announced"`. Zero vertical scroll confirmed on `360×800`, `390×844`, `412×915`, `1366×768`, and `1440×900`. |
+| **Desktop Screen Explorer** | High | Desktop showed only centered phone with no quick-jump directory across all 28 screens. | Added searchable, collapsible grouped `ScreenExplorer` on left (`Onboarding`, `Home and Discovery`, `Learning and Projects`, `Connect`, `Infi Guide`, `Account`) hidden automatically on mobile viewports (`explorerVisible: false` at `360×800`, `390×844`, `412×915`). |
+| **Connect Stack (`20`)** | High | Single isolated active card with square initials box. | Upgraded to a 3-layer card stage with 2 visible angled rear cards + organic `petal-frame.svg` portrait medallion + explicit Pass/Connect controls. |
+| **Infi Guide (`23`) & Contextual FAB** | High | Persistent `Infi` chip in all navbars; light background screen. | Moved contextual `Ask Infi` floating pill exclusively to learning/track/brief/submission/feedback screens + bottom sheet; upgraded `23 Infi Guide` to dark `#071F16` cloud companion states (`idle`, `thinking`, `speaking`, `celebrating`). |
 
 ---
 

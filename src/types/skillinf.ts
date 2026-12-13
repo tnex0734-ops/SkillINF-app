@@ -156,6 +156,7 @@ export interface SkillinfEvent {
   summary: string;
   timeline: { time: string; step: string }[];
   deliverables: string[];
+  prizeLabel?: string;
   isDemoEvent: true;
 }
 

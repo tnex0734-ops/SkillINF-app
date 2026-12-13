@@ -33,7 +33,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
   return (
     <nav
       aria-label="Primary app navigation"
-      className="floating-nav si-dark-surface flex items-center justify-between gap-1 rounded-full bg-[#143A2B] p-1.5 shadow-[0_16px_36px_rgba(7,30,20,0.28)] border border-[#F3F1E7]/12"
+      className="floating-nav si-dark-surface flex items-center justify-between gap-1 rounded-full bg-[#0B2B1E] p-1.5 shadow-[0_16px_36px_rgba(3,22,14,0.3)] border border-[#F5F2E8]/12"
     >
       {NAV_ITEMS.map(({ id, label, Icon }) => {
         const isActive = activeTab === id;
@@ -45,17 +45,17 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
             aria-current={isActive ? 'page' : undefined}
             aria-label={label}
             className={cn(
-              'relative flex min-h-[48px] items-center justify-center rounded-full transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C9EC50]',
+              'relative flex min-h-[48px] items-center justify-center rounded-full transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#B9ED49]',
               isActive
-                ? 'shrink-0 px-3 text-[#0B241A]'
-                : 'min-w-[38px] flex-1 px-1 text-[#C4D3BE] hover:text-[#F3F1E7]',
+                ? 'shrink-0 px-3 text-[#071F16]'
+                : 'min-w-[38px] flex-1 px-1 text-[#B9C8B2] hover:text-[#F5F2E8]',
             )}
           >
             {isActive && (
               <motion.span
                 layoutId="skillinf-active-nav-pill"
                 transition={reducedMotion ? { duration: 0.01 } : siSpring.navigation}
-                className="absolute inset-0 rounded-full bg-[#C9EC50]"
+                className="absolute inset-0 rounded-full bg-[#B9ED49]"
                 aria-hidden="true"
               />
             )}
@@ -69,7 +69,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
             </span>
             {id === 'connect' && connectBadgeCount > 0 && !isActive && (
               <span
-                className="absolute top-2.5 right-2.5 z-10 h-2 w-2 rounded-full bg-[#C9EC50]"
+                className="absolute top-2.5 right-2.5 z-10 h-2 w-2 rounded-full bg-[#B9ED49]"
                 aria-hidden="true"
               />
             )}

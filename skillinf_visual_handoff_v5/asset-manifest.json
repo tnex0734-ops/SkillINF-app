@@ -1,0 +1,386 @@
+{
+  "package": "Skillinf Visual Handoff v5",
+  "asset_count": 96,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3062
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 3511
+    },
+    {
+      "path": "GEMINI.md",
+      "bytes": 704
+    },
+    {
+      "path": "ASSET-PREVIEW.html",
+      "bytes": 2895
+    },
+    {
+      "path": "MASHUP_PROMPT.md",
+      "bytes": 14447
+    },
+    {
+      "path": "MASTER_PROMPT.md",
+      "bytes": 14447
+    },
+    {
+      "path": "QUICKSTART.md",
+      "bytes": 957
+    },
+    {
+      "path": "ASSET-PREVIEW.png",
+      "bytes": 399630
+    },
+    {
+      "path": "DESIGN_RESEARCH.md",
+      "bytes": 1856
+    },
+    {
+      "path": "docs/05-MOTION-AND-PSYCHOLOGY.md",
+      "bytes": 3581
+    },
+    {
+      "path": "docs/10-RESEARCH-REFERENCES.md",
+      "bytes": 3141
+    },
+    {
+      "path": "docs/03-SCREEN-PLAN.md",
+      "bytes": 3961
+    },
+    {
+      "path": "docs/08-INFI-GUIDE.md",
+      "bytes": 1722
+    },
+    {
+      "path": "docs/04-TYPOGRAPHY.md",
+      "bytes": 2094
+    },
+    {
+      "path": "docs/02-ART-DIRECTION.md",
+      "bytes": 3092
+    },
+    {
+      "path": "docs/12-MOCK-COPY.md",
+      "bytes": 1329
+    },
+    {
+      "path": "docs/07-CARD-DECKS.md",
+      "bytes": 2316
+    },
+    {
+      "path": "docs/06-GLASS-COINS-REACTBITS-PRO.md",
+      "bytes": 4361
+    },
+    {
+      "path": "docs/11-ENGINEERING-AND-QA.md",
+      "bytes": 3030
+    },
+    {
+      "path": "docs/13-ASSET-MANIFEST.md",
+      "bytes": 1429
+    },
+    {
+      "path": "docs/01-PRODUCT-AND-BRIEF.md",
+      "bytes": 1556
+    },
+    {
+      "path": "docs/14-SKILL-STATUS-TEMPLATE.md",
+      "bytes": 1635
+    },
+    {
+      "path": "docs/09-SKILLS-AND-TOOLS.md",
+      "bytes": 2784
+    },
+    {
+      "path": "code/design-tokens.css",
+      "bytes": 1440
+    },
+    {
+      "path": "assets/feature-cards/events.svg",
+      "bytes": 2552
+    },
+    {
+      "path": "assets/feature-cards/certificates.svg",
+      "bytes": 2415
+    },
+    {
+      "path": "assets/feature-cards/projects.svg",
+      "bytes": 2575
+    },
+    {
+      "path": "assets/feature-cards/learning-tracks.svg",
+      "bytes": 2557
+    },
+    {
+      "path": "assets/feature-cards/internships.svg",
+      "bytes": 2594
+    },
+    {
+      "path": "assets/references/README.md",
+      "bytes": 266
+    },
+    {
+      "path": "assets/brand/skillinf-original-logo.png",
+      "bytes": 145238
+    },
+    {
+      "path": "assets/brand/skillinf-original-logo.webp",
+      "bytes": 41356
+    },
+    {
+      "path": "assets/motifs/glass-coins-static-fallback.svg",
+      "bytes": 1354
+    },
+    {
+      "path": "assets/motifs/petal-frame.svg",
+      "bytes": 657
+    },
+    {
+      "path": "assets/motifs/infinity-orbit.svg",
+      "bytes": 893
+    },
+    {
+      "path": "assets/illustrations/infi-guide.svg",
+      "bytes": 1276
+    },
+    {
+      "path": "assets/illustrations/illustration-preview-sheet.jpg",
+      "bytes": 143061
+    },
+    {
+      "path": "assets/illustrations/connect-collaboration.svg",
+      "bytes": 2026
+    },
+    {
+      "path": "assets/illustrations/project-build.svg",
+      "bytes": 1282
+    },
+    {
+      "path": "assets/illustrations/certificate-award.svg",
+      "bytes": 1039
+    },
+    {
+      "path": "assets/illustrations/hackathon-event.svg",
+      "bytes": 1324
+    },
+    {
+      "path": "assets/illustrations/internship-opportunity.svg",
+      "bytes": 1125
+    },
+    {
+      "path": "assets/illustrations/learning-path.svg",
+      "bytes": 1278
+    },
+    {
+      "path": "assets/patterns/pixel-sparkle-grid.svg",
+      "bytes": 1525
+    },
+    {
+      "path": "assets/patterns/infinity-ribbon-motif.svg",
+      "bytes": 932
+    },
+    {
+      "path": "assets/mascot/infi-pixel/infi-expression-sheet.jpg",
+      "bytes": 166871
+    },
+    {
+      "path": "assets/mascot/infi-pixel/infi-sprite-sheet-master.png",
+      "bytes": 1699705
+    },
+    {
+      "path": "assets/mascot/infi-pixel/infi-idle-loop-preview.gif",
+      "bytes": 394753
+    },
+    {
+      "path": "assets/mascot/guide-cloud/guide-idle.png",
+      "bytes": 245325
+    },
+    {
+      "path": "assets/mascot/guide-cloud/guide-speaking.png",
+      "bytes": 297033
+    },
+    {
+      "path": "assets/mascot/guide-cloud/guide-celebrating.png",
+      "bytes": 327866
+    },
+    {
+      "path": "assets/mascot/guide-cloud/guide-thinking.png",
+      "bytes": 284015
+    },
+    {
+      "path": "assets/mascot/guide-cloud/guide-cloud-expression-sheet.png",
+      "bytes": 1369525
+    },
+    {
+      "path": "assets/mascot/infi-pixel/poses/infi-wave.png",
+      "bytes": 160914
+    },
+    {
+      "path": "assets/mascot/infi-pixel/poses/infi-connect.png",
+      "bytes": 147776
+    },
+    {
+      "path": "assets/mascot/infi-pixel/poses/infi-sleep.png",
+      "bytes": 150706
+    },
+    {
+      "path": "assets/mascot/infi-pixel/poses/infi-idle.png",
+      "bytes": 152098
+    },
+    {
+      "path": "assets/mascot/infi-pixel/poses/infi-working.png",
+      "bytes": 160835
+    },
+    {
+      "path": "assets/mascot/infi-pixel/poses/infi-idea.png",
+      "bytes": 145685
+    },
+    {
+      "path": "assets/mascot/infi-pixel/poses/infi-thinking.png",
+      "bytes": 160783
+    },
+    {
+      "path": "assets/mascot/infi-pixel/poses/infi-celebrate.png",
+      "bytes": 154117
+    },
+    {
+      "path": "assets/mascot/infi-pixel/poses/infi-encourage.png",
+      "bytes": 164404
+    },
+    {
+      "path": "assets/references/videos/02-premium-layered-card-motion-reference.mp4",
+      "bytes": 538762
+    },
+    {
+      "path": "assets/references/videos/01-ai-companion-flow-reference.mp4",
+      "bytes": 278906
+    },
+    {
+      "path": "assets/references/images/11-blue-cloud-character-reference.webp",
+      "bytes": 21884
+    },
+    {
+      "path": "assets/references/images/02-soft-learning-assistant-ui.webp",
+      "bytes": 53490
+    },
+    {
+      "path": "assets/references/images/01-floating-pill-navigation.webp",
+      "bytes": 2810
+    },
+    {
+      "path": "assets/references/images/README.md",
+      "bytes": 331
+    },
+    {
+      "path": "assets/references/images/09-green-brush-texture.webp",
+      "bytes": 221508
+    },
+    {
+      "path": "assets/references/images/00-user-reference-contact-sheet.jpg",
+      "bytes": 301992
+    },
+    {
+      "path": "assets/references/images/glossy-infinity-form-reference.webp",
+      "bytes": 20094
+    },
+    {
+      "path": "assets/references/images/08-green-motion-blur-texture.webp",
+      "bytes": 15058
+    },
+    {
+      "path": "assets/references/images/green-motion-blur-texture-reference.webp",
+      "bytes": 15058
+    },
+    {
+      "path": "assets/references/images/07-green-geometric-motif-reference.webp",
+      "bytes": 53136
+    },
+    {
+      "path": "assets/references/images/04-lime-mobile-product-mockup.webp",
+      "bytes": 92540
+    },
+    {
+      "path": "assets/references/images/reference-02-editorial-typography-cards.webp",
+      "bytes": 25414
+    },
+    {
+      "path": "assets/references/images/03-lime-loyalty-mobile-ui.webp",
+      "bytes": 36424
+    },
+    {
+      "path": "assets/references/images/06-hand-drawn-character-reference.webp",
+      "bytes": 34622
+    },
+    {
+      "path": "assets/references/images/reference-01-profile-card-and-mobile-discovery.webp",
+      "bytes": 181584
+    },
+    {
+      "path": "assets/references/images/10-glossy-infinity-form-reference.webp",
+      "bytes": 20094
+    },
+    {
+      "path": "assets/references/images/05-dark-learning-app-visual.webp",
+      "bytes": 75156
+    },
+    {
+      "path": "assets/references/images/12-orange-geometric-character-reference.webp",
+      "bytes": 8548
+    },
+    {
+      "path": "assets/references/video-stills/card-stack-4.6s.jpg",
+      "bytes": 41930
+    },
+    {
+      "path": "assets/references/video-stills/card-stack-7.2s.jpg",
+      "bytes": 38481
+    },
+    {
+      "path": "assets/references/video-stills/card-stack-0.8s.jpg",
+      "bytes": 38220
+    },
+    {
+      "path": "assets/references/video-stills/card-stack-2.4s.jpg",
+      "bytes": 40285
+    },
+    {
+      "path": "assets/references/video-stills/ai-companion-2.2s.jpg",
+      "bytes": 24465
+    },
+    {
+      "path": "assets/references/video-stills/ai-companion-0.7s.jpg",
+      "bytes": 16443
+    },
+    {
+      "path": "assets/references/video-stills/ai-companion-7.2s.jpg",
+      "bytes": 36253
+    },
+    {
+      "path": "assets/references/video-stills/ai-companion-4.8s.jpg",
+      "bytes": 34459
+    },
+    {
+      "path": "code/examples/FeatureDeck.example.tsx",
+      "bytes": 4092
+    },
+    {
+      "path": "code/examples/GlassCoinsBackground.example.tsx",
+      "bytes": 1412
+    },
+    {
+      "path": "code/config/.env.local.example",
+      "bytes": 53
+    },
+    {
+      "path": "code/config/components-registries.snippet.json",
+      "bytes": 394
+    },
+    {
+      "path": "code/config/.gitignore.append",
+      "bytes": 101
+    }
+  ]
+}

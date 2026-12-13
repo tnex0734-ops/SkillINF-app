@@ -108,10 +108,17 @@ interface AppStateContextValue {
   isPeerTyping: string | null;
   sendChatMessage: (peerId: string, text: string) => void;
 
-  // Infi Guide
+  // Infi Guide & Desktop Explorer preview state
   guideMessages: GuideMessage[];
   isGuideThinking: boolean;
   sendGuidePrompt: (prompt: string) => void;
+  guidePreviewState: 'auto' | 'home' | 'thinking' | 'speaking' | 'celebrating';
+  setGuidePreviewState: (mode: 'auto' | 'home' | 'thinking' | 'speaking' | 'celebrating') => void;
+  splashPausedForPreview: boolean;
+  previewFromExplorer: (
+    screen: ScreenId,
+    options?: { paramId?: string; guideState?: 'auto' | 'home' | 'thinking' | 'speaking' | 'celebrating' },
+  ) => void;
 
   // Certificates
   certificates: CertificateItem[];
@@ -533,10 +540,35 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // Infi Guide
   const [guideMessages, setGuideMessages] = useState<GuideMessage[]>(INITIAL_GUIDE_MESSAGES);
   const [isGuideThinking, setIsGuideThinking] = useState(false);
+  const [guidePreviewState, setGuidePreviewState] = useState<
+    'auto' | 'home' | 'thinking' | 'speaking' | 'celebrating'
+  >('auto');
+  const [splashPausedForPreview, setSplashPausedForPreview] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('screen') === 'splash';
+  });
+
+  const previewFromExplorer = useCallback(
+    (
+      screen: ScreenId,
+      options?: {
+        paramId?: string;
+        guideState?: 'auto' | 'home' | 'thinking' | 'speaking' | 'celebrating';
+      },
+    ) => {
+      setSplashPausedForPreview(screen === 'splash');
+      setGuidePreviewState(options?.guideState ?? 'auto');
+      const inferredTab = SCREEN_TO_TAB[screen];
+      if (inferredTab) setActiveTab(inferredTab);
+      setHistory([{ screen, paramId: options?.paramId }]);
+    },
+    [],
+  );
 
   const sendGuidePrompt = useCallback((prompt: string) => {
     const trimmed = prompt.trim();
     if (!trimmed) return;
+    setGuidePreviewState('auto');
     const userMsg: GuideMessage = {
       id: `g-u-${Date.now()}`,
       sender: 'user',
@@ -669,6 +701,10 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     guideMessages,
     isGuideThinking,
     sendGuidePrompt,
+    guidePreviewState,
+    setGuidePreviewState,
+    splashPausedForPreview,
+    previewFromExplorer,
     certificates,
     notifications,
     unreadCount,

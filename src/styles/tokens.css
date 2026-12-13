@@ -1,25 +1,27 @@
 @import "tailwindcss";
 
-/* Skillinf Design & Motion System v2.0 — Soft Organic Tech / Pixel Gloss */
+/* Skillinf Design & Motion System v5 — Editorial Green Glass / Soft Organic Tech */
 :root {
   color-scheme: light;
 
-  /* Colour Palette */
-  --si-forest-950: #0B241A;
-  --si-forest-900: #143A2B;
-  --si-forest-800: #1E4B36;
-  --si-forest-700: #2F6545;
-  --si-lime-500: #C9EC50;
-  --si-lime-400: #D8F36F;
-  --si-sage-500: #A9BEA1;
-  --si-sage-300: #C4D3BE;
-  --si-mint-100: #E3EBDD;
-  --si-mint-200: #D4E1CD;
-  --si-ivory-100: #F3F1E7;
-  --si-ivory-50: #F8F7F0;
-  --si-ink-900: #18251E;
-  --si-ink-700: #43564A;
-  --si-ink-500: #55645A;
+  /* Colour Palette (Editorial Green Glass + Soft Organic Tech) */
+  --si-forest-950: #071F16;
+  --si-forest-900: #0B2B1E;
+  --si-forest-800: #123D2C;
+  --si-forest-700: #1D6844;
+  --si-emerald-700: #1D6844;
+  --si-lime-500: #B9ED49;
+  --si-lime-400: #CEF378;
+  --si-lime-300: #DDF69C;
+  --si-sage-500: #9BB094;
+  --si-sage-300: #B9C8B2;
+  --si-mint-100: #E2EBDD;
+  --si-mint-200: #D2DFC9;
+  --si-ivory-100: #F5F2E8;
+  --si-ivory-50: #F9F7F0;
+  --si-ink-900: #1C241E;
+  --si-ink-700: #435247;
+  --si-ink-500: #536258;
 
   /* Semantic Status Colours (always paired with icon + label) */
   --si-amber-soft: #F3EAD2;
@@ -27,11 +29,11 @@
   --si-rose-soft: #F4E4DF;
   --si-rose-ink: #7F2F23;
 
-  /* Borders & Elevation (declare border OR shadow cleanly) */
-  --si-border: rgba(20, 58, 43, 0.12);
-  --si-border-strong: rgba(20, 58, 43, 0.22);
-  --si-surface-shadow: 0 8px 20px rgba(16, 48, 34, 0.06);
-  --si-floating-shadow: 0 16px 36px rgba(7, 30, 20, 0.26);
+  /* Borders & Elevation */
+  --si-border: rgba(11, 43, 30, 0.12);
+  --si-border-strong: rgba(11, 43, 30, 0.22);
+  --si-surface-shadow: 0 14px 36px rgba(3, 22, 14, 0.11);
+  --si-floating-shadow: 0 16px 36px rgba(7, 30, 20, 0.28);
 
   /* Radii */
   --si-radius-sm: 12px;
@@ -50,8 +52,10 @@
   --si-space-8: 32px;
 
   /* Typography */
-  --si-font-display: "Sora", "Geist", system-ui, -apple-system, sans-serif;
-  --si-font-body: "Inter", "Geist", system-ui, -apple-system, sans-serif;
+  --si-font-serif: "Instrument Serif", Georgia, serif;
+  --si-font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --si-font-display: var(--si-font-ui);
+  --si-font-body: var(--si-font-ui);
   --si-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Semantic Surfaces */
@@ -151,9 +155,85 @@ select {
   outline-offset: 2px;
 }
 
+.font-editorial {
+  font-family: var(--si-font-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.si-display-xl {
+  font-family: var(--si-font-serif);
+  font-weight: 400;
+  font-size: clamp(36px, 9.6vw, 42px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.si-display-l {
+  font-family: var(--si-font-serif);
+  font-weight: 400;
+  font-size: clamp(29px, 7.6vw, 34px);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+}
+
+.si-editorial-h1 {
+  font-family: var(--si-font-serif);
+  font-weight: 400;
+  font-size: clamp(24px, 6.4vw, 28px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.si-heading-1 {
+  font-family: var(--si-font-ui);
+  font-weight: 600;
+  font-size: clamp(22px, 5.8vw, 26px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.si-heading-2 {
+  font-family: var(--si-font-ui);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
+.si-heading-3 {
+  font-family: var(--si-font-ui);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.si-body-l {
+  font-family: var(--si-font-ui);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.si-body-m {
+  font-family: var(--si-font-ui);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.si-caption {
+  font-family: var(--si-font-ui);
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
 .font-display {
   font-family: var(--si-font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.018em;
 }
 
 .font-mono-num {
@@ -161,41 +241,79 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
-/* Desktop Centered Figma-Like Device Frame */
+/* Desktop Centered Figma-Like Device Frame + Screen Explorer Stage */
 .device-stage {
   height: 100dvh;
   width: 100%;
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
   overflow: hidden;
-  padding: 16px;
+  padding: 16px 20px;
   background:
-    radial-gradient(ellipse at 50% 6%, rgba(201, 236, 80, 0.1), transparent 54%),
-    radial-gradient(ellipse at 18% 88%, rgba(47, 101, 69, 0.22), transparent 58%),
+    radial-gradient(ellipse at 50% 6%, rgba(185, 237, 73, 0.08), transparent 54%),
+    radial-gradient(ellipse at 18% 88%, rgba(29, 104, 68, 0.2), transparent 58%),
     var(--si-forest-950);
+}
+
+.si-explorer-slot {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  height: 100%;
+  max-height: calc(100dvh - 32px);
+  min-width: 0;
+}
+
+.si-meta-slot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+  max-height: calc(100dvh - 32px);
+  min-width: 0;
+}
+
+@media (max-width: 1120px) {
+  .device-stage {
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+  .si-meta-slot {
+    display: none;
+  }
 }
 
 .device-shell {
   position: relative;
+  justify-self: center;
   width: min(390px, calc((100dvh - 32px) * 0.462085), calc(100vw - 32px));
   aspect-ratio: 390 / 844;
   max-height: calc(100dvh - 32px);
   overflow: hidden;
   background: var(--si-bg);
-  border: 1px solid rgba(196, 211, 190, 0.22);
+  border: 1px solid rgba(185, 200, 178, 0.24);
   border-radius: 36px;
-  box-shadow: 0 28px 86px rgba(0, 0, 0, 0.46), 0 0 0 1px rgba(11, 36, 26, 0.65);
+  box-shadow: 0 28px 86px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(7, 31, 22, 0.72);
   isolation: isolate;
 }
 
-.device-screen {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
-  background: var(--si-bg);
+@layer components {
+  .device-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--si-bg);
+  }
+}
+
+.si-splash-stage {
+  background: linear-gradient(162deg, #103A29 0%, #09271B 52%, #071F16 100%);
 }
 
 .device-safe-top {
@@ -255,8 +373,31 @@ select {
 
 /* Surfaces — restrained border OR tonal separation, never ghost-card overkill */
 .si-hero-gloss {
-  background: linear-gradient(155deg, #184633 0%, #143A2B 58%, #0E2B1F 100%);
-  border: 1px solid rgba(201, 236, 80, 0.16);
+  background: linear-gradient(155deg, #164935 0%, #0E3425 56%, #071F16 100%);
+  border: 1px solid rgba(185, 237, 73, 0.18);
+}
+
+/* Specular light sweep framed around brand container / focused feature card */
+@keyframes si-card-sheen {
+  0% { transform: translateX(-135%) skewX(-18deg); opacity: 0; }
+  20% { opacity: 0.42; }
+  80% { opacity: 0.25; }
+  100% { transform: translateX(185%) skewX(-18deg); opacity: 0; }
+}
+
+.si-sheen-sweep::after {
+  content: "";
+  position: absolute;
+  inset: -12% auto -12% 0;
+  width: 44%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(221, 246, 156, 0.22) 50%,
+    transparent 100%
+  );
+  animation: si-card-sheen 900ms var(--ease-smooth-out) 120ms both;
 }
 
 .si-ivory-card {
@@ -298,10 +439,16 @@ select {
   }
 
   .device-stage {
+    display: block;
     min-height: 100dvh;
     height: 100dvh;
     padding: 0;
     background: var(--si-bg);
+  }
+
+  .si-explorer-slot,
+  .si-meta-slot {
+    display: none !important;
   }
 
   .device-shell {

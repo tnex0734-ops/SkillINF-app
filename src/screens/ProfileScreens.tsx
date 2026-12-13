@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import * as Switch from '@radix-ui/react-switch';
 import {
   Award,
+  Bell,
   ChevronRight,
   Copy,
   ExternalLink,
@@ -10,7 +10,6 @@ import {
   Pencil,
   RotateCcw,
   Share2,
-  Sliders,
 } from 'lucide-react';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import {
@@ -30,8 +29,6 @@ export const ProfileScreen: React.FC = () => {
     navigate,
     updateStudentBio,
     certificates,
-    manualReducedMotion,
-    setManualReducedMotion,
     reducedMotion,
     resetAllDemoData,
     signOutDemo,
@@ -59,20 +56,19 @@ export const ProfileScreen: React.FC = () => {
         subtitle="Skill Passport (Sample)"
         unreadNotifications={unreadCount}
         onOpenNotifications={() => navigate('notifications')}
-        onOpenGuide={() => navigate('infi-guide')}
       />
 
       <main className="device-screen__content px-4 pt-3">
         {/* Identity Hero Card */}
-        <section className="si-hero-gloss si-dark-surface rounded-[26px] p-4.5 text-[#F3F1E7]">
+        <section className="si-hero-gloss si-dark-surface rounded-[26px] p-4.5 text-[#F5F2E8]">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#C9EC50] font-display text-[19px] font-bold text-[#0B241A]">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#B9ED49] text-[19px] font-bold text-[#071F16]">
                 {initials}
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <h2 className="font-display truncate text-[19px] font-bold">
+                  <h2 className="font-editorial truncate text-[26px] leading-none text-[#F5F2E8]">
                     {student.name}
                   </h2>
                   <span className="rounded-full bg-[#F3F1E7]/14 px-2 py-0.5 text-[11px] font-semibold text-[#D8F36F]">
@@ -176,6 +172,28 @@ export const ProfileScreen: React.FC = () => {
             <ChevronRight className="h-4 w-4 text-[#55645A]" aria-hidden="true" />
           </button>
 
+          {/* Notifications accessible directly in Profile */}
+          <button
+            type="button"
+            onClick={() => navigate('notifications')}
+            className="si-ivory-card si-hover-lift flex items-center justify-between gap-3 rounded-[20px] p-4 text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E2EBDD] text-[#0B2B1E]">
+                <Bell className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[15px] font-semibold text-[#0B2B1E]">
+                  Notifications
+                </p>
+                <p className="text-[12.5px] text-[#435247]">
+                  {unreadCount > 0 ? `${unreadCount} unread updates` : 'All caught up'}
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="h-4 w-4 text-[#536258]" aria-hidden="true" />
+          </button>
+
           {/* Support lives inside Profile */}
           <button
             type="button"
@@ -183,52 +201,25 @@ export const ProfileScreen: React.FC = () => {
             className="si-ivory-card si-hover-lift flex items-center justify-between gap-3 rounded-[20px] p-4 text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E3EBDD] text-[#143A2B]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E2EBDD] text-[#0B2B1E]">
                 <LifeBuoy className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-display text-[15px] font-bold text-[#143A2B]">
+                <p className="text-[15px] font-semibold text-[#0B2B1E]">
                   Help & Support
                 </p>
-                <p className="text-[12.5px] text-[#43564A]">
+                <p className="text-[12.5px] text-[#435247]">
                   FAQs, safety info, and issue form
                 </p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-[#55645A]" aria-hidden="true" />
+            <ChevronRight className="h-4 w-4 text-[#536258]" aria-hidden="true" />
           </button>
         </section>
 
-        {/* Accessibility & Prototype Controls */}
-        <section className="si-mint-panel mt-4 rounded-[22px] p-4 pb-4" aria-label="Prototype preferences">
-          <div className="flex items-center gap-2 text-[13px] font-bold text-[#143A2B]">
-            <Sliders className="h-4 w-4 text-[#2F6545]" aria-hidden="true" />
-            <span>Accessibility & Demo Controls</span>
-          </div>
-
-          <div className="mt-3 flex items-center justify-between gap-3 rounded-[16px] bg-[#F8F7F0] px-3.5 py-2.5">
-            <div className="min-w-0">
-              <label
-                htmlFor="reduced-motion-switch"
-                className="block text-[13.5px] font-semibold text-[#143A2B]"
-              >
-                Reduced motion preview
-              </label>
-              <p className="text-[11.5px] text-[#43564A]">
-                Also honors OS prefers-reduced-motion
-              </p>
-            </div>
-            <Switch.Root
-              id="reduced-motion-switch"
-              checked={manualReducedMotion}
-              onCheckedChange={setManualReducedMotion}
-              className="relative h-7 w-12 shrink-0 rounded-full border border-[#143A2B]/20 bg-[#D4E1CD] transition-colors data-[state=checked]:bg-[#143A2B] cursor-pointer"
-            >
-              <Switch.Thumb className="block h-5 w-5 translate-x-1 rounded-full bg-[#F8F7F0] shadow transition-transform data-[state=checked]:translate-x-6 data-[state=checked]:bg-[#C9EC50]" />
-            </Switch.Root>
-          </div>
-
-          <div className="mt-3 grid grid-cols-2 gap-2">
+        {/* Prototype Session Actions (standalone Accessibility menu removed per v6 spec) */}
+        <section className="si-mint-panel mt-4 rounded-[22px] p-3.5 pb-4" aria-label="Session controls">
+          <div className="grid grid-cols-2 gap-2">
             <Button variant="secondary" size="sm" onClick={resetAllDemoData}>
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset demo
@@ -291,7 +282,7 @@ export const ProfileScreen: React.FC = () => {
       >
         <div className="rounded-[20px] border border-[#143A2B]/16 bg-[#F3F1E7] p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-display text-[16px] font-bold text-[#143A2B]">
+            <span className="font-editorial text-[22px] leading-none text-[#0B2B1E]">
               {student.name}
             </span>
             <StatusBadge tone="demo">Sample Passport</StatusBadge>

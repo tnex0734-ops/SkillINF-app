@@ -443,6 +443,7 @@ export const SAMPLE_EVENTS: SkillinfEvent[] = [
       'Working clickable prototype or live web link',
       '3-minute walkthrough summary & team credits',
     ],
+    prizeLabel: 'Prize details to be announced',
     isDemoEvent: true,
   },
   {
@@ -462,6 +463,7 @@ export const SAMPLE_EVENTS: SkillinfEvent[] = [
       { time: '01:10', step: 'Summary takeaways & next-step pledges' },
     ],
     deliverables: ['1 Figma frame or preview URL to discuss'],
+    prizeLabel: 'Prize details to be announced',
     isDemoEvent: true,
   },
   {
@@ -481,6 +483,7 @@ export const SAMPLE_EVENTS: SkillinfEvent[] = [
       { time: 'Hour 3', step: 'Writing a crisp model summary card' },
     ],
     deliverables: ['Shared notebook with 1 documented error analysis'],
+    prizeLabel: 'Prize details to be announced',
     isDemoEvent: true,
   },
 ];

@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+:root {
+  --si-forest-950:#071F16; --si-forest-900:#0B2B1E; --si-forest-800:#123D2C;
+  --si-emerald-700:#1D6844; --si-lime-500:#B9ED49; --si-lime-300:#DDF69C;
+  --si-mint-100:#E2EBDD; --si-ivory-50:#F5F2E8; --si-sage-300:#B9C8B2;
+  --si-ink-900:#1C241E; --si-muted-600:#67746A;
+  --si-font-display:'Instrument Serif', Georgia, serif;
+  --si-font-ui:'Inter', system-ui, sans-serif;
+  --si-space-1:4px; --si-space-2:8px; --si-space-3:12px; --si-space-4:16px;
+  --si-space-5:20px; --si-space-6:24px; --si-space-8:32px; --si-space-10:40px;
+  --si-radius-sm:10px; --si-radius-md:16px; --si-radius-lg:22px; --si-radius-xl:30px;
+  --si-shadow-card:0 14px 36px rgba(3,22,14,.13);
+  --si-shadow-glow:0 0 34px rgba(185,237,73,.17);
+  --si-motion-fast:140ms; --si-motion-base:220ms; --si-motion-enter:320ms;
+}
+html,body { font-family:var(--si-font-ui); background:var(--si-ivory-50); color:var(--si-ink-900); }
+.si-display { font-family:var(--si-font-display); font-weight:400; letter-spacing:-.025em; line-height:1.02; }
+.si-card { border-radius:var(--si-radius-lg); box-shadow:var(--si-shadow-card); }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }

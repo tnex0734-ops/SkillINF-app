@@ -1,59 +1,49 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { BRAND_ASSETS } from '@/data/assets';
 import { cn } from '@/utils/cn';
 
 interface BrandMarkProps {
   variant?: 'splash' | 'compact';
   dark?: boolean;
+  sheen?: boolean;
   className?: string;
 }
 
 /**
- * Official Skillinf logo placeholder.
- * Intentionally avoids fabricating or approximating an official logo mark
- * until assets/brand/skillinf-logo.svg is supplied.
+ * Official Skillinf wordmark + infinity emblem.
+ * Preserves the exact supplied artwork proportions (592x237) without tracing,
+ * stretching, or recolouring. On dark forest surfaces, frames the transparent
+ * mark on a warm ivory backdrop card so dark-emerald lettering stays legible.
  */
 export const BrandMark: React.FC<BrandMarkProps> = ({
   variant = 'compact',
   dark = false,
+  sheen = false,
   className,
 }) => {
   if (variant === 'splash') {
     return (
       <div
         className={cn(
-          'inline-flex flex-col items-center gap-1.5 rounded-[20px] border border-dashed px-5 py-3.5 text-center',
+          'relative inline-flex items-center justify-center overflow-hidden rounded-[26px] border px-6 py-4 shadow-[0_22px_52px_rgba(3,18,12,0.44)]',
           dark
-            ? 'border-[#C9EC50]/45 bg-[#143A2B]/85 text-[#F3F1E7]'
-            : 'border-[#143A2B]/25 bg-[#F8F7F0]/90 text-[#143A2B]',
+            ? 'border-[#DDF69C]/45 bg-[#F5F2E8]/96'
+            : 'border-[#0B2B1E]/14 bg-[#F9F7F0]',
+          sheen && 'si-sheen-sweep',
           className,
         )}
-        aria-label="Official Skillinf logo placeholder area"
       >
-        <div className="flex items-center gap-2">
-          <span
-            className={cn(
-              'inline-flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold',
-              dark ? 'bg-[#C9EC50] text-[#0B241A]' : 'bg-[#143A2B] text-[#C9EC50]',
-            )}
-            aria-hidden="true"
-          >
-            S
-          </span>
-          <span className="font-display text-xl font-bold tracking-tight">Skillinf</span>
-        </div>
-        <span
-          className={cn(
-            'text-[11.5px] font-medium leading-snug',
-            dark ? 'text-[#D4E1CD]' : 'text-[#43564A]',
-          )}
-        >
-          Official Logo Placeholder
-          <br />
-          <span className="font-mono-num text-[11px] opacity-90">
-            assets/brand/skillinf-logo.svg
-          </span>
-        </span>
+        <picture className="relative z-10 block">
+          <source srcSet={BRAND_ASSETS.logoWebp} type="image/webp" />
+          <img
+            src={BRAND_ASSETS.logoPng}
+            alt="Skillinf — Learn. Build. Grow."
+            width={592}
+            height={237}
+            className="h-[74px] w-auto max-w-[216px] object-contain select-none"
+            draggable={false}
+          />
+        </picture>
       </div>
     );
   }
@@ -61,17 +51,26 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border border-dashed px-3 py-1.5',
-        dark
-          ? 'border-[#C9EC50]/40 bg-[#143A2B]/85 text-[#F3F1E7]'
-          : 'border-[#143A2B]/22 bg-[#F8F7F0] text-[#143A2B]',
+        'inline-flex shrink-0 items-center',
+        dark &&
+          'rounded-2xl border border-[#DDF69C]/35 bg-[#F5F2E8]/94 px-3 py-1.5 shadow-sm',
         className,
       )}
-      title="Official Skillinf logo placeholder"
     >
-      <Sparkles className="h-3.5 w-3.5 text-[#2F6545]" aria-hidden="true" />
-      <span className="font-display text-xs font-bold tracking-tight">Skillinf</span>
-      <span className="text-[11px] font-medium text-[#55645A]">Logo Slot</span>
+      <picture className="block">
+        <source srcSet={BRAND_ASSETS.logoWebp} type="image/webp" />
+        <img
+          src={BRAND_ASSETS.logoPng}
+          alt="Skillinf"
+          width={592}
+          height={237}
+          className={cn(
+            'w-auto object-contain select-none',
+            dark ? 'h-[30px]' : 'h-[34px]',
+          )}
+          draggable={false}
+        />
+      </picture>
     </div>
   );
 };

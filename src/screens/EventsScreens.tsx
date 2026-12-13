@@ -97,10 +97,13 @@ export const EventsScreen: React.FC = () => {
                     {evt.teamSize}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Globe2 className="h-3.5 w-3.5 text-[#2F6545]" aria-hidden="true" />
+                    <Globe2 className="h-3.5 w-3.5 text-[#1D6844]" aria-hidden="true" />
                     {evt.mode}
                   </span>
                 </div>
+                <p className="mt-2 text-[12px] font-medium text-[#1D6844]">
+                  {evt.prizeLabel ?? 'Prize details to be announced'}
+                </p>
               </button>
             );
           })}
@@ -133,26 +136,28 @@ export const EventDetailScreen: React.FC<{ eventId?: string }> = ({ eventId }) =
               <StatusBadge tone="success">Spot reserved (Demo)</StatusBadge>
             )}
           </div>
-          <h2 className="font-display mt-2.5 text-[21px] font-bold">{evt.title}</h2>
-          <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#D4E1CD]">
+          <h2 className="si-editorial-h1 mt-2.5 text-[#F5F2E8]">{evt.title}</h2>
+          <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#DDF69C]/90">
             {evt.summary}
           </p>
-          <div className="mt-3.5 grid grid-cols-2 gap-2 rounded-[16px] bg-[#F3F1E7]/10 p-3 text-[12px]">
+          <div className="mt-3.5 grid grid-cols-2 gap-2 rounded-[16px] bg-[#F5F2E8]/10 p-3 text-[12px]">
             <div>
-              <p className="text-[#A9BEA1]">Schedule</p>
-              <p className="font-semibold text-[#F3F1E7]">{evt.dateLabel}</p>
+              <p className="text-[#B9C8B2]">Schedule</p>
+              <p className="font-semibold text-[#F5F2E8]">{evt.dateLabel}</p>
             </div>
             <div>
-              <p className="text-[#A9BEA1]">Team size</p>
-              <p className="font-semibold text-[#F3F1E7]">{evt.teamSize}</p>
+              <p className="text-[#B9C8B2]">Team size</p>
+              <p className="font-semibold text-[#F5F2E8]">{evt.teamSize}</p>
             </div>
             <div>
-              <p className="text-[#A9BEA1]">Format</p>
-              <p className="font-semibold text-[#F3F1E7]">{evt.mode}</p>
+              <p className="text-[#B9C8B2]">Format</p>
+              <p className="font-semibold text-[#F5F2E8]">{evt.mode}</p>
             </div>
             <div>
-              <p className="text-[#A9BEA1]">Deadline</p>
-              <p className="font-semibold text-[#F3F1E7]">{evt.deadlineLabel}</p>
+              <p className="text-[#B9C8B2]">Prize pool</p>
+              <p className="font-semibold text-[#DDF69C]">
+                {evt.prizeLabel ?? 'Prize details to be announced'}
+              </p>
             </div>
           </div>
         </div>

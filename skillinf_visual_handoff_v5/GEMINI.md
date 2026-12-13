@@ -1,0 +1,3 @@
+# Gemini / Antigravity Bootstrap
+
+Read `AGENTS.md`, `MASTER_PROMPT.md` and all `docs/*.md` before implementation. Work in the existing Skillinf repository; do not create a new app. Research relevant real mobile references before every major screen redesign and document them in `DESIGN_RESEARCH.md`. Implement the user-approved scope only: existing brief features plus Skillinf Connect and Infi Guide. Prioritise mobile-first UI quality, one-viewport home, desktop phone presentation, React Bits Pro Glass Coins, layered card deck, editorial typography and motion polish. Never commit `REACTBITS_LICENSE_KEY` or fabricate the official logo. Verify the result in a real browser at the required viewports.

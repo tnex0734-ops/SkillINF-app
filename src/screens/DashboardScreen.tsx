@@ -30,14 +30,13 @@ export const DashboardScreen: React.FC = () => {
         onBack={goBack}
         title="Journey Overview"
         subtitle="UI/UX Design Internship (Demo)"
-        onOpenGuide={() => navigate('infi-guide')}
       />
 
       <main className="device-screen__content px-4 pt-4">
         <div className="si-mint-panel flex items-center justify-between gap-3 rounded-[22px] p-4">
           <div className="min-w-0 flex-1">
             <StatusBadge tone="demo">Sample Progress</StatusBadge>
-            <h2 className="font-display mt-2 text-[18px] font-bold text-[#143A2B]">
+            <h2 className="si-editorial-h1 mt-2 text-[#0B2B1E]">
               You are building Week 2
             </h2>
             <p className="mt-0.5 text-[13px] text-[#43564A]">

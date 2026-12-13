@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+<defs>
+ <linearGradient id="bg" x1="70" y1="10" x2="630" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#164D36"/><stop offset=".52" stop-color="#0C3324"/><stop offset="1" stop-color="#061B13"/></linearGradient>
+ <linearGradient id="lime" x1="185" y1="90" x2="520" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#E5FF82"/><stop offset=".48" stop-color="#B7F04B"/><stop offset="1" stop-color="#61B92F"/></linearGradient>
+ <linearGradient id="glass" x1="170" y1="70" x2="510" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#F5FFE8" stop-opacity=".76"/><stop offset=".32" stop-color="#B6F16A" stop-opacity=".30"/><stop offset="1" stop-color="#4BAA6A" stop-opacity=".08"/></linearGradient>
+ <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(280 0 0 230 365 255)" gradientUnits="userSpaceOnUse"><stop stop-color="#B8F75A" stop-opacity=".24"/><stop offset="1" stop-color="#B8F75A" stop-opacity="0"/></radialGradient>
+ <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="24"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="15"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="720" height="520" rx="36" fill="url(#bg)"/><rect width="720" height="520" rx="36" fill="url(#glow)"/>
+<circle cx="570" cy="70" r="100" fill="#9CEB3E" opacity=".10" filter="url(#blur)"/>
+<path d="M0 390C130 310 220 465 360 390S565 285 720 350V520H0V390Z" fill="#1B5B3C" opacity=".24"/>
+<g filter="url(#shadow)" transform="translate(177 76) rotate(-5 170 180)"><rect x="0" y="0" width="340" height="340" rx="28" fill="url(#glass)" stroke="#D9FF9C" stroke-opacity=".65" stroke-width="3"/><rect x="52" y="45" width="235" height="230" rx="13" fill="#F0F2D9"/><rect x="70" y="64" width="199" height="193" rx="8" stroke="#5C8B4A" stroke-width="3"/><path d="M105 105h130M125 130h90M125 150h90" stroke="#28593A" stroke-width="7" stroke-linecap="round"/><circle cx="170" cy="205" r="31" fill="url(#lime)"/><path d="m170 184 8 13 15 3-10 11 2 15-15-7-14 7 2-15-10-11 15-3 7-13Z" fill="#1C5134"/><path d="m150 232-5 44 25-13 25 13-5-44" fill="#75BE3A"/></g>
+</svg>

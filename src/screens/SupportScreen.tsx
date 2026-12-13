@@ -60,7 +60,7 @@ export const SupportScreen: React.FC = () => {
         <div className="si-mint-panel flex items-center justify-between gap-3 rounded-[22px] p-4">
           <div className="min-w-0">
             <StatusBadge tone="demo">Prototype channel</StatusBadge>
-            <h2 className="font-display mt-2 text-[17px] font-bold text-[#143A2B]">
+            <h2 className="si-editorial-h1 mt-2 text-[#0B2B1E]">
               Need a hand with Skillinf?
             </h2>
             <p className="mt-0.5 text-[13px] text-[#43564A]">
