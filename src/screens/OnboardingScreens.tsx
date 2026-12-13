@@ -20,7 +20,7 @@ export const WelcomeScreen: React.FC = () => {
     <div className="device-screen flex flex-col bg-gradient-to-b from-[#E8EFE2]/55 via-[#F5F2E8] to-[#F5F2E8]">
       <div className="device-screen__content device-screen__content--no-nav device-safe-top relative z-10 flex flex-col justify-between pt-3">
         <div>
-          <header className="flex items-center justify-center px-5">
+          <header className="mt-2 flex items-center justify-center px-5">
             <BrandMark />
           </header>
 

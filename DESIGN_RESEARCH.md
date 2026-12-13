@@ -152,3 +152,14 @@
 - **Observation:** Minimalist fintech and contemporary EdTech launch flows keep center-stage logos completely unobstructed inside serene dark negative space (`#071F16`), using subtle upper-edge aurora light and perimeter glass objects rather than center-overlapping flat shapes. Splitting GPU shaders intentionally—Aurora (`layers: 2`, muted lime/emerald) + perimeter Glass Coins on Splash, Grainient (`type: radial`, `clickSwirl: false`) on Sign In / Create Account, and zero heavy WebGL on Welcome—prevents GPU contention while uniting onboarding visually.
 - **Application to Skillinf:** Integrated the official WebGL2 React Bits `Aurora` (`SkillinfAurora.tsx`) and `Grainient` (`SkillinfGrainient.tsx`) components tuned to Skillinf's forest/emerald/lime stops with mobile `dpr: 1`, disabled pointer swirl/drag on touch viewports, reduced-motion pausing, and CSS radial fallbacks. Replaced the flat oval fallback SVG with 3D bevelled perimeter infinity coins (`SkillinfGlassCoinsBackground.tsx`), refined `BrandMark` to a compact translucent ivory plate, and cleaned Welcome / `FeatureDeck` badges per user feedback.
 - **What Was Deliberately Not Copied:** Excluded default purple/blue shader palettes, multiple stacked WebGL contexts on the same screen, and fake Glass Coins Pro registry stubs.
+
+---
+
+## 10. iPhone Dynamic Island Status Bar & Shell Framing (Dec 2026)
+
+### A. Apple Human Interface Guidelines & `390×844` Status Bar Conventions
+- **Source URLs:** `https://developer.apple.com/design/human-interface-guidelines/`, `https://mobbin.com/`, `https://refero.design/`
+- **Screen or Interaction Studied:** `390×844` Dynamic Island iPhone status bar metrics (`9:41`, full signal bars, Wi-Fi arcs, 100% battery pill), dark vs. light status bar polarity across full-bleed dark headers (`Splash`, `Sign In`, `Infi Guide`) vs. ivory surfaces, and real-device hiding vs. desktop presentation framing.
+- **Observation:** Production mobile showcases use `9:41` without carrier clutter, balanced around a sleek centered Dynamic Island capsule (`~22–24px` tall in scaled frame) and adaptive foreground polarity (warm ivory on dark green screens, deep forest charcoal on light ivory screens). Crucially, on real mobile browsers (`<= 600px` or coarse-pointer phones/tablets), the OS renders its own native status bar above `env(safe-area-inset-top)`, so a simulated status bar must only render inside the desktop presentation shell and yield automatically on mobile viewports.
+- **Application to Skillinf:** Created `src/components/IPhoneStatusBar.tsx` mounted inside `DeviceShell.tsx` above all 28 screens (`--si-statusbar-reserve` pushing `.device-safe-top` cleanly downward on desktop while collapsing to `0px` and hiding on mobile/touch viewports so native status bars never double up).
+- **What Was Deliberately Not Copied:** Avoided fake carrier names, low-battery icons, non-standard status clocks, or forcing a simulated bar on physical phone viewports.

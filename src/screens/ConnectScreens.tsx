@@ -631,7 +631,7 @@ export const ConnectionResultScreen: React.FC<{ peerId?: string }> = ({ peerId }
     CONNECT_PEERS.find((p) => p.id === peerId) ?? lastMatchedPeer ?? CONNECT_PEERS[0];
 
   return (
-    <div className="device-screen si-dark-surface si-splash-stage flex flex-col justify-between px-5 py-8 text-[#F5F2E8]">
+    <div className="device-screen si-dark-surface si-splash-stage flex flex-col justify-between px-5 pt-1 pb-8 text-[#F5F2E8]">
       <div className="device-safe-top flex justify-end">
         <button
           type="button"

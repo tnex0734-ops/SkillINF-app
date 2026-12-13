@@ -3,11 +3,20 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { AlertTriangle, CheckCircle2, Info, RotateCcw, X } from 'lucide-react';
 import { ContextualInfiFab } from '@/components/ContextualInfiFab';
 import { FloatingNav } from '@/components/FloatingNav';
+import { IPhoneStatusBar } from '@/components/IPhoneStatusBar';
 import { ScreenExplorer } from '@/components/ScreenExplorer';
 import { EXPLORER_CATEGORIES } from '@/data/explorerScreens';
 import { siEase } from '@/motion/presets';
 import { useAppState } from '@/state/AppStateContext';
 import { cn } from '@/utils/cn';
+
+const DARK_TOP_SCREENS = new Set([
+  'splash',
+  'sign-in',
+  'create-account',
+  'connection-result',
+  'infi-guide',
+]);
 
 interface DeviceShellProps {
   children: React.ReactNode;
@@ -53,6 +62,10 @@ export const DeviceShell: React.FC<DeviceShellProps> = ({ children }) => {
           aria-label="Skillinf mobile prototype"
         >
           <div className="device-screen">
+            <IPhoneStatusBar
+              tone={DARK_TOP_SCREENS.has(currentRoute.screen) ? 'dark' : 'light'}
+            />
+
             {children}
 
             {/* Context-sensitive floating Infi Guide trigger (learning/project screens only) */}

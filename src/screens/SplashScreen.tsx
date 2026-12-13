@@ -20,7 +20,7 @@ export const SplashScreen: React.FC = () => {
   }, [navigate, reducedMotion, splashPausedForPreview]);
 
   return (
-    <div className="device-screen si-dark-surface si-splash-stage flex flex-col items-center justify-between bg-[#071F16] px-6 py-8 text-[#F5F2E8]">
+    <div className="device-screen si-dark-surface si-splash-stage flex flex-col items-center justify-between bg-[#071F16] px-6 pt-1 pb-8 text-[#F5F2E8]">
       {/* Scene 1: Deep forest + React Bits Aurora curtains */}
       <SkillinfAurora reducedMotion={reducedMotion} />
 
