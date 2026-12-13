@@ -1,0 +1,30 @@
+<svg width="1024" height="728" viewBox="0 0 1024 728" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="frontBase" x1="0" y1="0" x2="1024" y2="728" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F3"/>
+      <stop offset="56%" stop-color="#F5F2E8"/>
+      <stop offset="100%" stop-color="#EAEFE5"/>
+    </linearGradient>
+    <radialGradient id="frontGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(860 120) rotate(140) scale(520 360)">
+      <stop offset="0%" stop-color="#B9ED49" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#1D6844" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#F5F2E8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbonAccent" x1="650" y1="430" x2="1024" y2="728" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D6844" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B2B1E" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="728" fill="url(#frontBase)"/>
+  <rect width="1024" height="728" fill="url(#frontGlow)"/>
+
+  <!-- Subtle organic contour ribbons -->
+  <path d="M560 728C635 585 785 510 1024 470V728H560Z" fill="url(#ribbonAccent)"/>
+  <path d="M680 728C740 622 868 574 1024 552" stroke="#1D6844" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M-20 568C125 602 252 652 332 728" stroke="#A9BEA1" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Delicate double editorial card hairline -->
+  <rect x="28" y="28" width="968" height="672" rx="44" stroke="#123D2C" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="40" y="40" width="944" height="648" rx="34" stroke="#1D6844" stroke-opacity="0.08" stroke-width="1"/>
+</svg>

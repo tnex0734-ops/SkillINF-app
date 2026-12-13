@@ -1,0 +1,25 @@
+<svg width="1024" height="728" viewBox="0 0 1024 728" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="backBase" x1="0" y1="0" x2="1024" y2="728" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#123D2C"/>
+      <stop offset="55%" stop-color="#0B2B1E"/>
+      <stop offset="100%" stop-color="#071F16"/>
+    </linearGradient>
+    <radialGradient id="backHalo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(860 580) rotate(-145) scale(560 360)">
+      <stop offset="0%" stop-color="#B9ED49" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#1D6844" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#071F16" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1024" height="728" fill="url(#backBase)"/>
+  <rect width="1024" height="728" fill="url(#backHalo)"/>
+
+  <!-- Fine dark-editorial infinity contours -->
+  <path d="M-20 480C180 410 340 530 530 660C670 755 830 700 1044 610" stroke="#DDF69C" stroke-opacity="0.1" stroke-width="2"/>
+  <path d="M620 -10C710 120 845 190 1044 210" stroke="#B9ED49" stroke-opacity="0.1" stroke-width="1.5"/>
+
+  <!-- Subtle dark card inset frame -->
+  <rect x="28" y="28" width="968" height="672" rx="44" stroke="#DDF69C" stroke-opacity="0.18" stroke-width="2"/>
+  <rect x="40" y="40" width="944" height="648" rx="34" stroke="#F5F2E8" stroke-opacity="0.07" stroke-width="1"/>
+</svg>

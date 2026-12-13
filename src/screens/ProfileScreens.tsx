@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Award,
   Bell,
+  CheckCircle2,
   ChevronRight,
   Copy,
   ExternalLink,
@@ -11,20 +12,25 @@ import {
   RotateCcw,
   Share2,
 } from 'lucide-react';
+import { MiniSkillPassportCard } from '@/components/MiniSkillPassportCard';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import {
   BottomSheet,
   Button,
   FormField,
+  ProgressBar,
   SectionHeader,
   StatusBadge,
 } from '@/components/ui/Primitives';
 import { useAppState } from '@/state/AppStateContext';
+import type { MiniPassportFaceData } from '@/utils/miniPassportFaces';
 
 /* ---------------------- 26. Profile / Skill Passport -------------------- */
 export const ProfileScreen: React.FC = () => {
   const {
     student,
+    lessons,
+    submission,
     unreadCount,
     navigate,
     updateStudentBio,
@@ -37,6 +43,8 @@ export const ProfileScreen: React.FC = () => {
 
   const [editOpen, setEditOpen] = useState(false);
   const [passportOpen, setPassportOpen] = useState(false);
+  const [passportFlipped, setPassportFlipped] = useState(false);
+  const [detailsConfirmed, setDetailsConfirmed] = useState(false);
   const [bioDraft, setBioDraft] = useState(student.bio);
   const [availDraft, setAvailDraft] = useState(student.availability);
 
@@ -48,6 +56,60 @@ export const ProfileScreen: React.FC = () => {
     .toUpperCase();
 
   const earnedCount = certificates.filter((c) => c.status === 'earned-demo').length;
+  const completedLessons = lessons.filter((l) => l.status === 'completed').length;
+
+  const completenessItems = [
+    Boolean(student.name.trim()),
+    Boolean(student.college.trim()),
+    Boolean(student.bio.trim()),
+    student.skills.length >= 2,
+    student.portfolioLinks.length >= 1,
+  ];
+  const completenessPct = Math.round(
+    (completenessItems.filter(Boolean).length / completenessItems.length) * 100,
+  );
+
+  const primaryDomain = student.interests[0]
+    ? `${student.interests[0]} · Week 2`
+    : 'UI/UX Design · Week 2';
+
+  const completedProjectsText =
+    submission.submittedAt
+      ? `${completedLessons}/${lessons.length} modules · 1 build submitted`
+      : `${completedLessons}/${lessons.length} modules · Active build`;
+
+  const earnedCertificatesText =
+    earnedCount > 0
+      ? `${earnedCount} Demo Certificate${earnedCount > 1 ? 's' : ''}`
+      : 'In progress (Demo)';
+
+  const primaryPortfolio =
+    student.portfolioLinks[0]?.url ?? 'Local demo portfolio';
+
+  const passportFaceData = useMemo<MiniPassportFaceData>(
+    () => ({
+      name: student.name,
+      initials,
+      domain: primaryDomain,
+      skills: student.skills.slice(0, 3),
+      college: student.college,
+      completedProjectsText,
+      earnedCertificatesText,
+      portfolioDestination: primaryPortfolio,
+      statusLabel: detailsConfirmed ? 'Confirmed' : 'Sample',
+    }),
+    [
+      student.name,
+      initials,
+      primaryDomain,
+      student.skills,
+      student.college,
+      completedProjectsText,
+      earnedCertificatesText,
+      primaryPortfolio,
+      detailsConfirmed,
+    ],
+  );
 
   return (
     <div className="device-screen flex flex-col bg-[#F3F1E7]">
@@ -59,55 +121,111 @@ export const ProfileScreen: React.FC = () => {
       />
 
       <main className="device-screen__content px-4 pt-3">
-        {/* Identity Hero Card */}
-        <section className="si-hero-gloss si-dark-surface rounded-[26px] p-4.5 text-[#F5F2E8]">
+        {/* 1 & 2. Skill Passport Review Header + Description */}
+        <section aria-label="Skill Passport review">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h2 className="si-h2 text-[#0B2B1E]">Your Skill Passport</h2>
+              <p className="mt-0.5 text-[13px] leading-snug text-[#435247]">
+                Compact interactive credential from your local demo profile.
+              </p>
+            </div>
+            <StatusBadge tone={detailsConfirmed ? 'lime' : 'demo'}>
+              {detailsConfirmed ? 'Reviewed' : 'Sample'}
+            </StatusBadge>
+          </div>
+
+          {/* 3. Compact Landscape Lanyard Preview */}
+          <div className="mt-3">
+            <MiniSkillPassportCard
+              data={passportFaceData}
+              reducedMotion={reducedMotion}
+              flipped={passportFlipped}
+              onFlipChange={setPassportFlipped}
+            />
+          </div>
+        </section>
+
+        {/* 4. Profile Completeness Indicator */}
+        <section
+          aria-label="Profile completeness"
+          className="si-ivory-card mt-3.5 rounded-[20px] px-4 py-3"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[13px] font-semibold text-[#0B2B1E]">
+              Profile completeness
+            </span>
+            <span className="font-mono-num text-[12.5px] font-semibold text-[#1D6844]">
+              {completenessPct}%
+            </span>
+          </div>
+          <ProgressBar
+            value={completenessPct}
+            label="Skill Passport profile completeness"
+            className="mt-2"
+          />
+          <p className="mt-1.5 text-[12px] text-[#536258]">
+            {earnedCertificatesText} · {completedProjectsText}
+          </p>
+        </section>
+
+        {/* 5 & 6. Important Profile Details + Edit / Confirm Actions */}
+        <section
+          aria-label="Important profile details"
+          className="si-hero-gloss si-dark-surface mt-3.5 rounded-[24px] p-4 text-[#F5F2E8]"
+        >
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#B9ED49] text-[19px] font-bold text-[#071F16]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#B9ED49] text-[16px] font-bold text-[#071F16]">
                 {initials}
               </div>
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <h2 className="si-h1 truncate leading-none text-[#F5F2E8]">
-                    {student.name}
-                  </h2>
-                  <span className="rounded-full bg-[#F3F1E7]/14 px-2 py-0.5 text-[11px] font-semibold text-[#D8F36F]">
-                    Sample
-                  </span>
-                </div>
-                <p className="mt-0.5 text-[12.5px] text-[#D4E1CD]">{student.college}</p>
+                <h3 className="si-h3 truncate text-[#F5F2E8]">{student.name}</h3>
+                <p className="mt-0.5 truncate text-[12.5px] text-[#D4E1CD]">
+                  {student.college}
+                </p>
               </div>
             </div>
             <button
               type="button"
+              onClick={() => setPassportOpen(true)}
+              aria-label="Share Skill Passport link"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F3F1E7]/14 text-[#F3F1E7] hover:bg-[#F3F1E7]/22 cursor-pointer"
+            >
+              <Share2 className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <p className="mt-2.5 text-[13px] leading-relaxed text-[#D4E1CD]">
+            {student.bio}
+          </p>
+          <p className="mt-1.5 text-[12px] font-medium text-[#A9BEA1]">
+            Availability: {student.availability}
+          </p>
+
+          <div className="mt-3.5 grid grid-cols-2 gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
               onClick={() => {
                 setBioDraft(student.bio);
                 setAvailDraft(student.availability);
                 setEditOpen(true);
               }}
-              aria-label="Edit profile bio and availability"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F3F1E7]/14 text-[#F3F1E7] hover:bg-[#F3F1E7]/22 cursor-pointer"
             >
-              <Pencil className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <p className="mt-3 text-[13.5px] leading-relaxed text-[#D4E1CD]">
-            {student.bio}
-          </p>
-          <p className="mt-2 text-[12px] font-medium text-[#A9BEA1]">
-            Availability: {student.availability}
-          </p>
-
-          <div className="mt-4 flex gap-2">
+              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+              Edit profile
+            </Button>
             <Button
               variant="primary"
               size="sm"
-              className="flex-1"
-              onClick={() => setPassportOpen(true)}
+              onClick={() => {
+                setDetailsConfirmed(true);
+                showToast('Skill Passport details confirmed locally', 'success');
+              }}
             >
-              <Share2 className="h-4 w-4" aria-hidden="true" />
-              Share Skill Passport
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+              {detailsConfirmed ? 'Confirmed' : 'Confirm details'}
             </Button>
           </div>
         </section>

@@ -53,6 +53,11 @@ export const PATTERN_ASSETS = {
   pixelSparkleGrid: '/assets/patterns/pixel-sparkle-grid.svg',
 } as const;
 
+export const PASSPORT_ASSETS = {
+  frontBg: '/assets/passport/mini-passport-front-bg.svg',
+  backBg: '/assets/passport/mini-passport-back-bg.svg',
+} as const;
+
 export interface GlassCoinsPresetConfig {
   colors: [string, string];
   backgroundColor: 'transparent';

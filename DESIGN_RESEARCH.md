@@ -163,3 +163,14 @@
 - **Observation:** Production mobile showcases use `9:41` without carrier clutter, balanced around a sleek centered Dynamic Island capsule (`~22–24px` tall in scaled frame) and adaptive foreground polarity (warm ivory on dark green screens, deep forest charcoal on light ivory screens). Crucially, on real mobile browsers (`<= 600px` or coarse-pointer phones/tablets), the OS renders its own native status bar above `env(safe-area-inset-top)`, so a simulated status bar must only render inside the desktop presentation shell and yield automatically on mobile viewports.
 - **Application to Skillinf:** Created `src/components/IPhoneStatusBar.tsx` mounted inside `DeviceShell.tsx` above all 28 screens (`--si-statusbar-reserve` pushing `.device-safe-top` cleanly downward on desktop while collapsing to `0px` and hiding on mobile/touch viewports so native status bars never double up).
 - **What Was Deliberately Not Copied:** Avoided fake carrier names, low-battery icons, non-standard status clocks, or forcing a simulated bar on physical phone viewports.
+
+---
+
+## 11. Mini Skill Passport & Landscape Lanyard Integration (Dec 2026)
+
+### A. Apple Wallet Membership Passes & React Bits 3D Lanyard
+- **Source URLs:** `https://reactbits.dev/components/lanyard`, `https://mobbin.com/`, `https://60fps.design/`
+- **Screen or Interaction Studied:** Landscape membership/identity passes (3-tier hierarchy: brand/tier header, primary identity, concise skill/status metadata + back institution/portfolio summary) and React Bits' Three.js standalone Lanyard physics simulation (`orientation: "landscape"`, short woven strap, subtle breeze, interactive drag + tap-to-flip).
+- **Observation:** Digital membership credentials feel premium when landscape-proportioned, framed inside a calm bounded showcase (`<= 320px × 240px`), and stripped of noisy badges or fake QR/verification IDs. Three.js standalone physics (from React Bits `Lanyard-JS-CSS`) avoids R3F/Rapier/MeshLine bloat, can be lazy-loaded specifically for the Profile / Skill Passport screen, and pairs naturally with a CSS 3D flip fallback when WebGL is unavailable or reduced motion is active.
+- **Application to Skillinf:** Integrated the standalone Three.js `Lanyard` inside `src/components/MiniSkillPassportCard.tsx` and `ProfileScreens.tsx` (`orientation="landscape"`, `cardColor="#F5F2E8"`, `strapColor="#123D2C"`, `metal="graphite"`, short `strapLength=0.20`), backed by bespoke front/back card artwork (`public/assets/passport/mini-passport-{front,back}-bg.svg`), official Skillinf logo compositing (`miniPassportFaces.ts`), accessible Flip button synchronization, and an editorial Profile completeness + Confirm details review hierarchy.
+- **What Was Deliberately Not Copied:** Avoided tall employee ID cards, holographic rainbow foil overload, invented certificate IDs/URLs, or unverified QR codes.
