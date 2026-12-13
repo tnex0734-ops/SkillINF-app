@@ -23,6 +23,14 @@ const SIZE_CLASSES: Record<NonNullable<InfiCharacterProps['size']>, string> = {
   xl: 'h-36 w-36',
 };
 
+const SIZE_PX: Record<NonNullable<InfiCharacterProps['size']>, number> = {
+  xs: 36,
+  sm: 56,
+  md: 80,
+  lg: 112,
+  xl: 144,
+};
+
 export const InfiCharacter: React.FC<InfiCharacterProps> = ({
   pose,
   size = 'md',
@@ -61,6 +69,8 @@ export const InfiCharacter: React.FC<InfiCharacterProps> = ({
         src={INFI_POSE_ASSETS[pose]}
         alt={decorative ? '' : alt ?? `Infi mascot in ${pose} pose`}
         aria-hidden={decorative ? true : undefined}
+        width={SIZE_PX[size]}
+        height={SIZE_PX[size]}
         className="h-full w-full object-contain drop-shadow-[0_6px_12px_rgba(11,36,26,0.16)]"
         draggable={false}
       />

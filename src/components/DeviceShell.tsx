@@ -5,7 +5,7 @@ import { ContextualInfiFab } from '@/components/ContextualInfiFab';
 import { FloatingNav } from '@/components/FloatingNav';
 import { ScreenExplorer } from '@/components/ScreenExplorer';
 import { EXPLORER_CATEGORIES } from '@/data/explorerScreens';
-import { siDuration, siEase } from '@/motion/presets';
+import { siEase } from '@/motion/presets';
 import { useAppState } from '@/state/AppStateContext';
 import { cn } from '@/utils/cn';
 
@@ -66,9 +66,22 @@ export const DeviceShell: React.FC<DeviceShellProps> = ({ children }) => {
                   role="status"
                   aria-live="polite"
                   initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
-                  transition={{ duration: reducedMotion ? 0.01 : siDuration.micro, ease: siEase.smoothOut }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    transition: { duration: reducedMotion ? 0.01 : 0.35, ease: siEase.smoothOut },
+                  }}
+                  exit={
+                    reducedMotion
+                      ? { opacity: 0 }
+                      : {
+                          opacity: 0,
+                          y: 8,
+                          scale: 0.96,
+                          transition: { duration: 0.25, ease: siEase.smoothOut },
+                        }
+                  }
                   className={cn(
                     'absolute left-4 right-4 z-40 flex items-center justify-between gap-2.5 rounded-2xl border px-3.5 py-2.5 text-[13px] font-medium shadow-[0_12px_28px_rgba(3,22,14,0.22)]',
                     showFloatingNav

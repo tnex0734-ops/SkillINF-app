@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Info, Send } from 'lucide-react';
 import { BottomSheet, Button } from '@/components/ui/Primitives';
 import { GUIDE_CLOUD_ASSETS } from '@/data/assets';
@@ -76,8 +76,6 @@ export const ContextualInfiFab: React.FC = () => {
   const shouldShow = CONTEXTUAL_SCREENS.has(currentRoute.screen);
   const ctx = useMemo(() => getContextMeta(currentRoute.screen), [currentRoute.screen]);
 
-  if (!shouldShow) return null;
-
   const askInSheet = (question: string) => {
     const trimmed = question.trim();
     if (!trimmed || thinking) return;
@@ -93,42 +91,55 @@ export const ContextualInfiFab: React.FC = () => {
 
   return (
     <>
-      <motion.button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open contextual Infi Guide"
-        initial={reducedMotion ? false : { opacity: 0, scale: 0.9 }}
-        animate={
-          reducedMotion
-            ? { opacity: 1, scale: 1 }
-            : { opacity: 1, scale: 1, y: [0, -3, 0] }
-        }
-        transition={
-          reducedMotion
-            ? { duration: 0.01 }
-            : {
-                opacity: { duration: 0.2 },
-                scale: { duration: 0.2 },
-                y: { duration: 3.8, repeat: Infinity, ease: siEase.inOut },
-              }
-        }
-        whileTap={reducedMotion ? undefined : { scale: 0.94 }}
-        className={cn(
-          'si-dark-surface absolute right-4 z-35 inline-flex h-12 items-center gap-2 rounded-full border border-[#DDF69C]/35 bg-[#0B2B1E] pr-3.5 pl-2 text-[#F5F2E8] shadow-[0_14px_30px_rgba(3,18,12,0.32)] hover:bg-[#123D2C] cursor-pointer',
-          showFloatingNav
-            ? 'bottom-[calc(86px+env(safe-area-inset-bottom,0px))]'
-            : 'bottom-[calc(18px+env(safe-area-inset-bottom,0px))]',
+      <AnimatePresence>
+        {shouldShow && (
+          <motion.button
+            key="contextual-infi-fab"
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open contextual Infi Guide"
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97, y: 6 }}
+            animate={
+              reducedMotion
+                ? { opacity: 1, scale: 1, y: 0 }
+                : { opacity: 1, scale: 1, y: [0, -3, 0] }
+            }
+            exit={
+              reducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.97, y: 6, transition: { duration: 0.25, ease: siEase.smoothOut } }
+            }
+            transition={
+              reducedMotion
+                ? { duration: 0.01 }
+                : {
+                    opacity: { duration: 0.35, ease: siEase.smoothOut },
+                    scale: { duration: 0.35, ease: siEase.smoothOut },
+                    y: { duration: 3.8, repeat: Infinity, ease: siEase.inOut },
+                  }
+            }
+            whileTap={reducedMotion ? undefined : { scale: 0.97 }}
+            className={cn(
+              'si-dark-surface absolute right-4 z-35 inline-flex h-12 items-center gap-2 rounded-full border border-[#DDF69C]/35 bg-[#0B2B1E] pr-3.5 pl-2 text-[#F5F2E8] shadow-[0_14px_30px_rgba(3,18,12,0.32)] hover:bg-[#123D2C] cursor-pointer',
+              showFloatingNav
+                ? 'bottom-[calc(86px+env(safe-area-inset-bottom,0px))]'
+                : 'bottom-[calc(18px+env(safe-area-inset-bottom,0px))]',
+            )}
+          >
+            <img
+              src={GUIDE_CLOUD_ASSETS.idle}
+              alt=""
+              aria-hidden="true"
+              width={32}
+              height={32}
+              className="h-8 w-8 shrink-0 object-contain"
+            />
+            <span className="text-[12.5px] font-semibold text-[#DDF69C]">Ask Infi</span>
+          </motion.button>
         )}
-      >
-        <img
-          src={GUIDE_CLOUD_ASSETS.idle}
-          alt=""
-          aria-hidden="true"
-          className="h-8 w-8 shrink-0 object-contain"
-        />
-        <span className="text-[12.5px] font-semibold text-[#DDF69C]">Ask Infi</span>
-      </motion.button>
+      </AnimatePresence>
 
+      {shouldShow && (
       <BottomSheet
         open={open}
         onOpenChange={setOpen}
@@ -141,6 +152,8 @@ export const ContextualInfiFab: React.FC = () => {
             <img
               src={thinking ? GUIDE_CLOUD_ASSETS.thinking : replyText ? GUIDE_CLOUD_ASSETS.speaking : GUIDE_CLOUD_ASSETS.idle}
               alt="Infi Guide cloud companion"
+              width={48}
+              height={48}
               className="h-12 w-12 shrink-0 object-contain"
             />
             <div className="min-w-0">
@@ -225,6 +238,7 @@ export const ContextualInfiFab: React.FC = () => {
           </Button>
         </div>
       </BottomSheet>
+      )}
     </>
   );
 };

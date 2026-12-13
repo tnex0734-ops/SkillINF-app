@@ -204,7 +204,7 @@ const LayeredConnectStage: React.FC<{
                 {/* Highlighted Collaboration Goal + View Full Profile */}
                 <div className="mt-2 rounded-[14px] bg-[#E2EBDD]/80 p-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="whitespace-nowrap text-[11px] font-semibold text-[#1D6844]">
+                    <p className="whitespace-nowrap text-[12px] font-semibold text-[#1D6844]">
                       Collaboration goal
                     </p>
                     <button
@@ -213,11 +213,10 @@ const LayeredConnectStage: React.FC<{
                         e.stopPropagation();
                         onOpenDetail(peer);
                       }}
-                      style={{ fontSize: '11.5px', lineHeight: '14px' }}
-                      className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-md px-1 py-0.5 font-semibold text-[#1D6844] hover:underline cursor-pointer"
+                      className="inline-flex min-h-[28px] shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full px-2 text-[12px] font-semibold text-[#1D6844] hover:bg-[#1D6844]/10 cursor-pointer"
                     >
                       <span>View full profile</span>
-                      <ChevronRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     </button>
                   </div>
                   <p className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-[1.3] text-[#0B2B1E]">
@@ -365,7 +364,7 @@ export const ConnectScreen: React.FC = () => {
         {viewMode === 'discover' ? (
           <div className="mt-2 flex flex-col pb-2">
             {/* Dedicated Swipe Instruction Strip (never overlapped) */}
-            <div className="mb-2 flex items-center justify-between gap-2 px-0.5 text-[11px] font-medium text-[#435247]">
+            <div className="mb-2 flex items-center justify-between gap-2 px-0.5 text-[12px] font-medium text-[#435247]">
               <div className="flex min-w-0 items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 text-[#7F2F23]">
                   <ArrowLeft className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -377,7 +376,7 @@ export const ConnectScreen: React.FC = () => {
                   <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
                 </span>
               </div>
-              <span className="font-mono-num shrink-0 rounded-full bg-[#E2EBDD] px-2 py-0.5 text-[11px] font-semibold text-[#1D6844]">
+              <span className="font-mono-num shrink-0 rounded-full bg-[#E2EBDD] px-2 py-0.5 text-[12px] font-semibold text-[#1D6844]">
                 {remainingPeers.length} left
               </span>
             </div>

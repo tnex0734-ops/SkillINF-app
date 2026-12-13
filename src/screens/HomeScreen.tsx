@@ -71,7 +71,7 @@ export const HomeScreen: React.FC = () => {
           <div className="si-hero-gloss si-dark-surface rounded-[20px] px-4 py-3 text-[#F5F2E8]">
             <div className="flex items-start justify-between gap-2.5">
               <div className="min-w-0 flex-1">
-                <p className="text-[11.5px] font-semibold text-[#DDF69C]">
+                <p className="text-[12px] font-semibold text-[#DDF69C]">
                   UI/UX Design Internship · Module 2
                 </p>
                 <h2 className="mt-1 text-[15px] font-semibold leading-snug text-[#F5F2E8]">
@@ -89,7 +89,7 @@ export const HomeScreen: React.FC = () => {
 
             <div className="mt-2.5 flex items-center gap-3">
               <div className="min-w-0 flex-1">
-                <div className="mb-1 flex items-center justify-between text-[11px] text-[#B9C8B2]">
+                <div className="mb-1 flex items-center justify-between text-[12px] text-[#B9C8B2]">
                   <span>Module progress</span>
                   <span className="font-mono-num font-semibold text-[#DDF69C]">
                     {progressPct}%
@@ -106,7 +106,7 @@ export const HomeScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('lesson-detail', currentLesson?.id)}
-                className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full bg-[#B9ED49] px-3.5 text-[13px] font-semibold text-[#071F16] transition-transform duration-150 active:scale-[0.98] hover:bg-[#CEF378] cursor-pointer"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[#B9ED49] px-3.5 text-[13px] font-semibold text-[#071F16] transition-transform duration-150 active:scale-[0.98] hover:bg-[#CEF378] cursor-pointer"
               >
                 <span>Continue</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -147,12 +147,12 @@ export const HomeScreen: React.FC = () => {
                 key={label}
                 type="button"
                 onClick={onClick}
-                className="si-ivory-card si-hover-lift flex min-h-[48px] items-center gap-2.5 rounded-[16px] px-3 py-2 text-left active:scale-[0.98] cursor-pointer"
+                className="si-ivory-card si-hover-lift flex min-h-[48px] items-center gap-2.5 max-[359px]:gap-2 rounded-[16px] px-3 max-[359px]:px-2.5 py-2 text-left active:scale-[0.98] cursor-pointer"
               >
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E2EBDD] text-[#0B2B1E]">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span className="truncate text-[13.5px] font-semibold text-[#0B2B1E]">
+                <span className="truncate text-[13.5px] max-[359px]:text-[12.5px] font-semibold text-[#0B2B1E]">
                   {label}
                 </span>
               </button>
@@ -175,7 +175,7 @@ export const HomeScreen: React.FC = () => {
                 <h3 className="truncate text-[14px] font-semibold text-[#0B2B1E]">
                   {recommendedTrack.title}
                 </h3>
-                <span className="font-mono-num shrink-0 rounded-full bg-[#E2EBDD] px-2 py-0.5 text-[11px] font-medium text-[#1C241E]">
+                <span className="font-mono-num shrink-0 rounded-full bg-[#E2EBDD] px-2 py-0.5 text-[12px] font-medium text-[#1C241E]">
                   {recommendedTrack.durationWeeks} wks
                 </span>
               </div>
@@ -207,7 +207,7 @@ export const HomeScreen: React.FC = () => {
               <p className="mt-0.5 truncate text-[12px] text-[#435247]">
                 Weekend Sprint (24 hrs) · {featuredEvent.mode}
               </p>
-              <p className="mt-0.5 truncate text-[11.5px] font-medium text-[#1D6844]">
+              <p className="mt-0.5 truncate text-[12px] font-medium text-[#1D6844]">
                 {featuredEvent.prizeLabel ?? 'Prize details to be announced'}
               </p>
             </div>

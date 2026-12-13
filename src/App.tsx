@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Agentation } from 'agentation';
 import { AnimatePresence, motion } from 'motion/react';
 import { DeviceShell } from '@/components/DeviceShell';
@@ -180,13 +180,33 @@ const ScreenRouter: React.FC = () => {
   );
 };
 
+function useDesktopAgentationEnabled(): boolean {
+  const [enabled, setEnabled] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(min-width: 901px) and (pointer: fine)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 901px) and (pointer: fine)');
+    const sync = () => setEnabled(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  return enabled;
+}
+
 export function App() {
+  const desktopAgentation = useDesktopAgentationEnabled();
+
   return (
     <AppStateProvider>
       <DeviceShell>
         <ScreenRouter />
       </DeviceShell>
-      {import.meta.env.DEV && <Agentation />}
+      {import.meta.env.DEV && desktopAgentation && <Agentation />}
     </AppStateProvider>
   );
 }
