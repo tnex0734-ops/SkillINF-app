@@ -147,8 +147,8 @@ const LayeredConnectStage: React.FC<{
             className={cn(
               'absolute flex flex-col justify-between overflow-hidden rounded-[22px] select-none',
               isActive
-                ? 'si-elevated-card h-[368px] w-[78%] max-w-[298px] p-3.5 cursor-grab active:cursor-grabbing'
-                : 'h-[346px] w-[75%] max-w-[286px] border border-[#0B2B1E]/15 p-3.5 shadow-[0_10px_24px_rgba(3,22,14,0.08)]',
+                ? 'si-elevated-card h-[368px] w-[82%] max-w-[298px] p-3.5 cursor-grab active:cursor-grabbing'
+                : 'h-[346px] w-[78%] max-w-[286px] border border-[#0B2B1E]/15 p-3.5 shadow-[0_10px_24px_rgba(3,22,14,0.08)]',
               !isActive &&
                 (slot === -2
                   ? 'bg-[#CFE0C7]'
@@ -180,34 +180,34 @@ const LayeredConnectStage: React.FC<{
             {isActive ? (
               <>
                 {/* Profile Header */}
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex min-w-0 items-start gap-2.5">
-                    <div className="relative mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center">
+                <div className="flex items-start justify-between gap-1.5">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="relative flex h-11 w-11 shrink-0 items-center justify-center">
                       <img
                         src={MOTIF_ASSETS.petalFrame}
                         alt=""
                         aria-hidden="true"
-                        width={48}
-                        height={48}
+                        width={44}
+                        height={44}
                         className="pointer-events-none absolute inset-0 h-full w-full object-contain opacity-85"
                       />
                       <span
                         style={{ backgroundColor: peer.avatarTint }}
-                        className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#0B2B1E]/20 text-[13px] font-semibold text-[#0B2B1E]"
+                        className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#0B2B1E]/20 text-[12px] font-semibold text-[#0B2B1E]"
                         aria-hidden="true"
                       >
                         {peer.initials}
                       </span>
                     </div>
 
-                    <div className="min-w-0 pt-0.5">
-                      <h2 className="si-h2 text-[#0B2B1E]">
+                    <div className="min-w-0">
+                      <h2 className="si-h2 text-[#0B2B1E] truncate">
                         {peer.name}
                       </h2>
-                      <p className="si-caption mt-0.5 text-[#1D6844]">
+                      <p className="si-caption text-[#1D6844] leading-tight">
                         {peer.domain} · {peer.track.split('·')[1]?.trim() ?? 'Active'}
                       </p>
-                      <p className="si-caption mt-0.5 font-normal text-[#536258]">
+                      <p className="si-caption font-normal text-[#536258] leading-tight">
                         {cleanCollege}
                       </p>
                     </div>
@@ -217,16 +217,16 @@ const LayeredConnectStage: React.FC<{
                     type="button"
                     onClick={() => onOpenSafety(peer)}
                     aria-label={`Safety and report options for ${peer.name}`}
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F5F2E8] text-[#435247] hover:bg-[#E2EBDD] cursor-pointer"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F2E8] text-[#435247] hover:bg-[#E2EBDD] cursor-pointer"
                   >
                     <Shield className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
 
-                {/* Highlighted Collaboration Goal + View Full Profile */}
-                <div className="mt-2 rounded-[14px] bg-[#E2EBDD]/82 p-3">
+                {/* Highlighted Collaboration Goal + Full Profile */}
+                <div className="mt-2 rounded-[14px] bg-[#E2EBDD]/82 p-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="si-caption whitespace-nowrap text-[#1D6844]">
+                    <p className="si-caption min-w-0 truncate text-[#1D6844]">
                       Collaboration goal
                     </p>
                     <button
@@ -236,7 +236,7 @@ const LayeredConnectStage: React.FC<{
                         onOpenDetail(peer);
                       }}
                       aria-label={`View full profile for ${peer.name}`}
-                      className="inline-flex min-h-[28px] shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full px-2 text-[12px] font-semibold text-[#1D6844] hover:bg-[#1D6844]/10 cursor-pointer"
+                      className="inline-flex min-h-[26px] shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full px-1 text-[12px] font-semibold text-[#1D6844] hover:bg-[#1D6844]/10 cursor-pointer"
                     >
                       <span>Full profile</span>
                       <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
