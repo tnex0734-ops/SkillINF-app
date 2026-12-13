@@ -18,42 +18,61 @@ interface CoinPlacement {
   depthBlur?: boolean;
   delay: number;
   floatDuration: number;
+  driftX: [number, number, number];
+  driftY: [number, number, number];
+  rockRange: [number, number];
+  opacityRange: [number, number, number];
 }
 
 const SPLASH_COIN_PLACEMENTS: CoinPlacement[] = [
   {
-    id: 'coin-top-left',
-    positionClass: 'top-[10%] left-[4%]',
-    size: 76,
-    baseRotate: -16,
-    delay: 0.22,
-    floatDuration: 7.2,
+    id: 'coin-upper-left',
+    positionClass: 'top-[9%] left-[5%]',
+    size: 44,
+    baseRotate: -19,
+    delay: 0.16,
+    floatDuration: 6.8,
+    driftX: [-3, 3, -3],
+    driftY: [-5, 5, -5],
+    rockRange: [-3, 3.5],
+    opacityRange: [0.74, 0.9, 0.74],
   },
   {
-    id: 'coin-top-right',
-    positionClass: 'top-[15%] right-[5%]',
-    size: 58,
-    baseRotate: 20,
-    depthBlur: true,
-    delay: 0.36,
-    floatDuration: 8.4,
+    id: 'coin-upper-right',
+    positionClass: 'top-[18%] right-[4%]',
+    size: 60,
+    baseRotate: 22,
+    delay: 0.34,
+    floatDuration: 8.6,
+    driftX: [3, -4, 3],
+    driftY: [-4, 6, -4],
+    rockRange: [-3.5, 2.5],
+    opacityRange: [0.82, 0.96, 0.82],
   },
   {
-    id: 'coin-bottom-left',
-    positionClass: 'bottom-[15%] left-[6%]',
-    size: 54,
-    baseRotate: 18,
+    id: 'coin-mid-left',
+    positionClass: 'top-[58%] left-[3%]',
+    size: 50,
+    baseRotate: 14,
     depthBlur: true,
     delay: 0.48,
-    floatDuration: 8.8,
+    floatDuration: 9.8,
+    driftX: [-2, 3, -2],
+    driftY: [-4, 4, -4],
+    rockRange: [-2, 2.5],
+    opacityRange: [0.44, 0.58, 0.44],
   },
   {
-    id: 'coin-bottom-right',
-    positionClass: 'bottom-[11%] right-[4%]',
-    size: 80,
-    baseRotate: -13,
-    delay: 0.56,
-    floatDuration: 7.6,
+    id: 'coin-lower-right',
+    positionClass: 'bottom-[1.5%] right-[2.5%]',
+    size: 56,
+    baseRotate: -14,
+    delay: 0.52,
+    floatDuration: 7.5,
+    driftX: [-3, 3, -3],
+    driftY: [3, -4, 3],
+    rockRange: [-2.5, 3.5],
+    opacityRange: [0.86, 0.98, 0.86],
   },
 ];
 
@@ -215,21 +234,33 @@ export const SkillinfGlassCoinsBackground: React.FC<SkillinfGlassCoinsBackground
           key={coin.id}
           initial={
             paused
-              ? { opacity: coin.depthBlur ? 0.62 : 0.86, y: 0, rotate: coin.baseRotate }
+              ? { opacity: coin.opacityRange[1], x: 0, y: 0, rotate: coin.baseRotate }
               : {
                   opacity: 0,
-                  y: 12,
+                  x: coin.driftX[0],
+                  y: 10,
                   scale: 0.9,
                   rotate: coin.baseRotate - 4,
                 }
           }
           animate={
             paused
-              ? { opacity: coin.depthBlur ? 0.62 : 0.86, y: 0, scale: 1, rotate: coin.baseRotate }
+              ? {
+                  opacity: coin.opacityRange[1],
+                  x: 0,
+                  y: 0,
+                  scale: 1,
+                  rotate: coin.baseRotate,
+                }
               : {
-                  opacity: coin.depthBlur ? [0.56, 0.72, 0.56] : [0.84, 0.96, 0.84],
-                  y: [-5, 6, -5],
-                  rotate: [coin.baseRotate - 2.5, coin.baseRotate + 2.5, coin.baseRotate - 2.5],
+                  opacity: coin.opacityRange,
+                  x: coin.driftX,
+                  y: coin.driftY,
+                  rotate: [
+                    coin.baseRotate + coin.rockRange[0],
+                    coin.baseRotate + coin.rockRange[1],
+                    coin.baseRotate + coin.rockRange[0],
+                  ],
                   scale: 1,
                 }
           }
@@ -244,6 +275,12 @@ export const SkillinfGlassCoinsBackground: React.FC<SkillinfGlassCoinsBackground
                     ease: siEase.inOut,
                   },
                   scale: { delay: coin.delay, duration: 0.65, ease: siEase.smoothOut },
+                  x: {
+                    delay: coin.delay,
+                    duration: coin.floatDuration * 1.25,
+                    repeat: Infinity,
+                    ease: siEase.inOut,
+                  },
                   y: {
                     delay: coin.delay,
                     duration: coin.floatDuration,
@@ -259,9 +296,9 @@ export const SkillinfGlassCoinsBackground: React.FC<SkillinfGlassCoinsBackground
                 }
           }
           className={cn(
-            'absolute',
+            'absolute scale-[0.86] min-[380px]:scale-100',
             coin.positionClass,
-            coin.depthBlur && 'blur-[1.2px]',
+            coin.depthBlur && 'blur-[1.6px]',
           )}
         >
           <BevelledGlassInfinityCoin size={coin.size} uid={`${uid}-${index}`} />

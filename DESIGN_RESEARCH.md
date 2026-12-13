@@ -174,3 +174,14 @@
 - **Observation:** Digital membership credentials feel premium when landscape-proportioned, framed inside a calm bounded showcase (`<= 320px × 240px`), and stripped of noisy badges or fake QR/verification IDs. Three.js standalone physics (from React Bits `Lanyard-JS-CSS`) avoids R3F/Rapier/MeshLine bloat, can be lazy-loaded specifically for the Profile / Skill Passport screen, and pairs naturally with a CSS 3D flip fallback when WebGL is unavailable or reduced motion is active.
 - **Application to Skillinf:** Integrated the standalone Three.js `Lanyard` inside `src/components/MiniSkillPassportCard.tsx` and `ProfileScreens.tsx` (`orientation="landscape"`, `cardColor="#F5F2E8"`, `strapColor="#123D2C"`, `metal="graphite"`, short `strapLength=0.20`), backed by bespoke front/back card artwork (`public/assets/passport/mini-passport-{front,back}-bg.svg`), official Skillinf logo compositing (`miniPassportFaces.ts`), accessible Flip button synchronization, and an editorial Profile completeness + Confirm details review hierarchy.
 - **What Was Deliberately Not Copied:** Avoided tall employee ID cards, holographic rainbow foil overload, invented certificate IDs/URLs, or unverified QR codes.
+
+---
+
+## 12. V8 Living Brand Splash — Asymmetric Coins & Emerald Glass Card Deck (Dec 2026)
+
+### A. Layered Glass Card Stack Choreography (`https://60fps.design/`, `https://transitions.dev/`, `https://mobbin.com/`)
+- **Source URLs:** `https://60fps.design/`, `https://transitions.dev/`, `https://mobbin.com/`
+- **Screen or Interaction Studied:** Mobile dark-mode launch showcases combining a calm central brand anchor with asymmetric peripheral depth objects and a compact 3-layer translucent glass offering deck.
+- **Observation:** Corner-mirrored floating icons look artificial and static, whereas deliberate asymmetry (varied sizes, vertical offsets, selective depth blur, and non-synchronous gentle drift) guides the eye naturally around the center emblem. Below the tagline, keeping 3 glass cards visibly stacked (active card lifted with subtle top-specular highlight and rear 2 offset edges visibly peeking behind) lets users grasp multi-step value at a glance without cluttering the brand mark—while a clean Skip pill guarantees instant entry.
+- **Application to Skillinf:** Refined `SkillinfGlassCoinsBackground.tsx` into 4 asymmetric coins (small upper-left, medium upper-right at a distinct vertical level, softer blurred mid-left, and prominent lower-right), added `SplashFeatureDeck.tsx` cycling smoothly through the 5 verified Skillinf capabilities (`Project-led internships`, `Structured learning`, `Build real projects`, `Build together`, `Show what you've achieved`) via GPU-composited `transform`/`opacity` Motion choreography paused on `document.hidden` and `reducedMotion`.
+- **What Was Deliberately Not Copied:** Excluded multi-shader backgrounds per tile, placement/mentorship guarantees, and blocking splash delays that trap the user.
