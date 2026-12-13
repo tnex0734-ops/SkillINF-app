@@ -1,4 +1,5 @@
 import React, { Suspense, lazy } from 'react';
+import { Agentation } from 'agentation';
 import { AnimatePresence, motion } from 'motion/react';
 import { DeviceShell } from '@/components/DeviceShell';
 import { siDuration, siEase } from '@/motion/presets';
@@ -185,6 +186,7 @@ export function App() {
       <DeviceShell>
         <ScreenRouter />
       </DeviceShell>
+      {import.meta.env.DEV && <Agentation />}
     </AppStateProvider>
   );
 }

@@ -125,3 +125,19 @@
 - **Source URLs:** `https://refero.design/`, `https://ui.shadcn.com/`
 - **Screen or Interaction Studied:** Left searchable categorized screen navigator alongside centered proportional `390:844` device frame.
 - **Observation:** Making prototype review effortless on desktop (`1366×768` / `1440×900`) requires a collapsible grouped Screen Explorer strictly scoped to desktop viewports so narrow/touch mobile devices always launch straight into the edge-to-edge native-feeling app.
+
+---
+
+## 8. Connect Card-Stack Geometry & Splash Editorial Polish (Dec 2026)
+
+### A. Non-Overlapping 3-Card Discovery Deck (`https://60fps.design/`, `https://mobbin.com/`, `https://motion-primitives.com/docs`)
+- **Source URLs:** `https://60fps.design/`, `https://mobbin.com/`, `https://transitions.dev/`, `https://motion-primitives.com/docs`
+- **Screen or Interaction Studied:** Mobile swipeable discovery stacks paired with top segmented controls, non-occluded swipe hints, and Morphing/Sheet profile detail expansion.
+- **Observation:** When a card container uses a compressed fixed height with vertically centered `position: absolute` cards whose natural content is taller than the stage, the active card spills upward over swipe hints and downward into Pass/Connect controls. Keeping the active card within an exact bounded height (`~332px` on compact phones), reserving dedicated document-flow space above for the `"Swipe left to pass · right to connect"` strip, showing two clearly angled/offset side cards (`±5deg`, peeking ~36px horizontally with tinted top accent & avatar silhouette), and moving overflowing bio metadata into a `"View full profile"` sheet eliminates clipping and overlap cleanly.
+- **Application to Skillinf:** Rebuilt `ConnectScreen` and `LayeredConnectStage` in `src/screens/ConnectScreens.tsx` with a dedicated non-overlapping instruction strip above the stage, compact zero-truncation header/goal/skills hierarchy (`<= 3` skill pills), explicit `View full profile` bottom sheet, and cleanly separated `Pass` / `Connect` actions below the deck.
+- **What Was Deliberately Not Copied:** Avoided dating-app match meters, dark full-bleed photo overlays, and login-gated Mobbin deep flows.
+
+### B. Calm Editorial Splash (`https://mobbin.com/`, Duolingo / Premium FinTech Splash)
+- **Source URLs:** `https://mobbin.com/`, `https://transitions.dev/`
+- **Observation:** High-craft app launches focus exclusively on the centered emblem, crisp serif promise (`Learn. Build. Grow.`), and a quiet path indicator or instant skip without distracting developer/prototype footer labels.
+- **Application to Skillinf:** Removed `"Frontend Prototype · Local Demo Session"` from `SplashScreen.tsx` and refined the launch layout with an elevated warm-ivory medallion, crisp serif tagline, subtle six-step path line (`Explore · Learn · Build · Get Certified`), and quiet top-right skip control.

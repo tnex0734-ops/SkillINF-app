@@ -1,7 +1,10 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { animate, motion, useMotionValue, useTransform } from 'motion/react';
 import {
+  ArrowLeft,
+  ArrowRight,
   Check,
+  ChevronRight,
   Flag,
   MessageCircle,
   MoreVertical,
@@ -34,15 +37,16 @@ const LayeredConnectStage: React.FC<{
   onPass: (peer: ConnectPeer) => void;
   onConnect: (peer: ConnectPeer) => void;
   onOpenSafety: (peer: ConnectPeer) => void;
-}> = ({ peers, reducedMotion, onPass, onConnect, onOpenSafety }) => {
+  onOpenDetail: (peer: ConnectPeer) => void;
+}> = ({ peers, reducedMotion, onPass, onConnect, onOpenSafety, onOpenDetail }) => {
   const activePeer = peers[0];
   const rightPeekPeer = peers.length > 1 ? peers[1] : null;
   const leftPeekPeer = peers.length > 2 ? peers[2] : peers.length > 1 ? peers[1] : null;
 
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-160, 0, 160], [-5, 0, 5]);
-  const connectOpacity = useTransform(x, [25, 95], [0, 1]);
-  const passOpacity = useTransform(x, [-95, -25], [1, 0]);
+  const connectOpacity = useTransform(x, [24, 90], [0, 1]);
+  const passOpacity = useTransform(x, [-90, -24], [1, 0]);
 
   const stageCards: { key: string; slot: -1 | 0 | 1; peer: ConnectPeer }[] = [];
   if (leftPeekPeer) stageCards.push({ key: `left-${leftPeekPeer.id}`, slot: -1, peer: leftPeekPeer });
@@ -65,12 +69,13 @@ const LayeredConnectStage: React.FC<{
       tabIndex={0}
       onKeyDown={handleKeyDown}
       aria-label="Intern profile discovery card deck. Use left arrow to pass or right arrow to connect."
-      className="relative flex h-[346px] w-full items-center justify-center overflow-x-clip focus-visible:outline-2 focus-visible:outline-[#1D6844] rounded-[24px]"
+      className="relative flex h-[376px] w-full items-center justify-center overflow-x-clip rounded-[24px] focus-visible:outline-2 focus-visible:outline-[#1D6844]"
     >
       {stageCards.map(({ key, slot, peer }) => {
         const isActive = slot === 0;
-        const targetX = slot === 0 ? undefined : slot < 0 ? '-42%' : '42%';
+        const targetX = slot === 0 ? 0 : slot < 0 ? '-15.5%' : '15.5%';
         const targetRotate = reducedMotion ? 0 : slot * 4.5;
+        const cleanCollege = peer.college.replace(/\s*·\s*Sample Profile/i, '');
 
         return (
           <motion.article
@@ -96,8 +101,8 @@ const LayeredConnectStage: React.FC<{
             onDragEnd={
               isActive
                 ? (_, info) => {
-                    const hitConnect = info.offset.x > 88 || info.velocity.x > 400;
-                    const hitPass = info.offset.x < -88 || info.velocity.x < -400;
+                    const hitConnect = info.offset.x > 84 || info.velocity.x > 380;
+                    const hitPass = info.offset.x < -84 || info.velocity.x < -380;
                     if (hitConnect) {
                       onConnect(peer);
                     } else if (hitPass) {
@@ -110,7 +115,7 @@ const LayeredConnectStage: React.FC<{
             }
             initial={
               isActive && !reducedMotion
-                ? { opacity: 0.7, scale: 0.94, y: 10 }
+                ? { opacity: 0.72, scale: 0.94, y: 8 }
                 : false
             }
             animate={
@@ -118,19 +123,20 @@ const LayeredConnectStage: React.FC<{
                 ? { opacity: 1, scale: 1, y: 0 }
                 : {
                     x: targetX,
-                    y: 12,
-                    scale: 0.9,
+                    y: 8,
+                    scale: 0.92,
                     rotate: targetRotate,
-                    opacity: 0.85,
+                    opacity: 0.96,
                   }
             }
             transition={reducedMotion ? { duration: 0.01 } : siSpring.tactile}
             aria-label={isActive ? `Intern profile card for ${peer.name}` : undefined}
             className={cn(
-              'absolute w-[84%] max-w-[314px] rounded-[24px] p-4 select-none',
+              'absolute flex flex-col justify-between overflow-hidden rounded-[22px] select-none',
               isActive
-                ? 'si-elevated-card cursor-grab active:cursor-grabbing'
-                : 'border border-[#0B2B1E]/14 bg-[#E2EBDD] shadow-[0_10px_24px_rgba(3,22,14,0.08)]',
+                ? 'si-elevated-card h-[362px] w-[80%] max-w-[304px] p-3 cursor-grab active:cursor-grabbing'
+                : 'h-[340px] w-[77%] max-w-[292px] border border-[#0B2B1E]/16 p-3.5 shadow-[0_10px_24px_rgba(3,22,14,0.09)]',
+              !isActive && (slot < 0 ? 'bg-[#DCE8D6]' : 'bg-[#E6EFE2]'),
             )}
           >
             {/* Swipe visual badges (active card only) */}
@@ -138,84 +144,98 @@ const LayeredConnectStage: React.FC<{
               <>
                 <motion.span
                   style={{ opacity: connectOpacity }}
-                  className="pointer-events-none absolute top-4 right-4 z-20 rounded-full border border-[#0B2B1E] bg-[#B9ED49] px-3 py-1 text-[12px] font-bold text-[#071F16]"
+                  className="pointer-events-none absolute top-3.5 right-3.5 z-20 rounded-full border border-[#0B2B1E] bg-[#B9ED49] px-3 py-1 text-[12px] font-bold text-[#071F16]"
                 >
                   Connect
                 </motion.span>
                 <motion.span
                   style={{ opacity: passOpacity }}
-                  className="pointer-events-none absolute top-4 left-4 z-20 rounded-full border border-[#7F2F23]/30 bg-[#F4E4DF] px-3 py-1 text-[12px] font-bold text-[#7F2F23]"
+                  className="pointer-events-none absolute top-3.5 left-3.5 z-20 rounded-full border border-[#7F2F23]/30 bg-[#F4E4DF] px-3 py-1 text-[12px] font-bold text-[#7F2F23]"
                 >
                   Pass
                 </motion.span>
               </>
             )}
 
-            {/* Header with Organic Petal Portrait Frame */}
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
-                  <img
-                    src={MOTIF_ASSETS.petalFrame}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full object-contain opacity-85"
-                  />
-                  <span
-                    style={{ backgroundColor: peer.avatarTint }}
-                    className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#0B2B1E]/20 text-[14px] font-bold text-[#0B2B1E]"
-                    aria-hidden="true"
-                  >
-                    {peer.initials}
-                  </span>
-                </div>
-
-                {isActive && (
-                  <div className="min-w-0">
-                    <h2 className="font-editorial truncate text-[25px] leading-[1.04] text-[#0B2B1E]">
-                      {peer.name}
-                    </h2>
-                    <p className="mt-0.5 truncate text-[12.5px] font-medium text-[#435247]">
-                      {peer.track}
-                    </p>
-                    <p className="truncate text-[11.5px] text-[#536258]">{peer.college}</p>
-                  </div>
-                )}
-              </div>
-
-              {isActive && (
-                <button
-                  type="button"
-                  onClick={() => onOpenSafety(peer)}
-                  aria-label={`Safety and report options for ${peer.name}`}
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F5F2E8] text-[#435247] hover:bg-[#E2EBDD] cursor-pointer"
-                >
-                  <Shield className="h-4 w-4" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-
             {isActive ? (
               <>
-                <div className="mt-2.5 rounded-[16px] bg-[#E2EBDD]/75 p-3">
-                  <p className="text-[11px] font-semibold text-[#1D6844]">
-                    Collaboration goal
-                  </p>
-                  <p className="mt-0.5 text-[13.5px] font-semibold leading-snug text-[#0B2B1E]">
+                {/* Profile Header */}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex min-w-0 items-start gap-2.5">
+                    <div className="relative mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center">
+                      <img
+                        src={MOTIF_ASSETS.petalFrame}
+                        alt=""
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 h-full w-full object-contain opacity-85"
+                      />
+                      <span
+                        style={{ backgroundColor: peer.avatarTint }}
+                        className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#0B2B1E]/20 text-[13px] font-bold text-[#0B2B1E]"
+                        aria-hidden="true"
+                      >
+                        {peer.initials}
+                      </span>
+                    </div>
+
+                    <div className="min-w-0 pt-0.5">
+                      <h2 className="font-editorial text-[24px] leading-[1.04] text-[#0B2B1E]">
+                        {peer.name}
+                      </h2>
+                      <p className="mt-0.5 text-[12px] font-semibold leading-tight text-[#1D6844]">
+                        {peer.domain} · {peer.track.split('·')[1]?.trim() ?? 'Active'}
+                      </p>
+                      <p className="mt-0.5 text-[11.5px] leading-tight text-[#536258]">
+                        {cleanCollege}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenSafety(peer)}
+                    aria-label={`Safety and report options for ${peer.name}`}
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F5F2E8] text-[#435247] hover:bg-[#E2EBDD] cursor-pointer"
+                  >
+                    <Shield className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                {/* Highlighted Collaboration Goal + View Full Profile */}
+                <div className="mt-2 rounded-[14px] bg-[#E2EBDD]/80 p-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="whitespace-nowrap text-[11px] font-semibold text-[#1D6844]">
+                      Collaboration goal
+                    </p>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenDetail(peer);
+                      }}
+                      style={{ fontSize: '11.5px', lineHeight: '14px' }}
+                      className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-md px-1 py-0.5 font-semibold text-[#1D6844] hover:underline cursor-pointer"
+                    >
+                      <span>View full profile</span>
+                      <ChevronRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <p className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-[1.3] text-[#0B2B1E]">
                     {peer.goal}
                   </p>
-                  <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-[#435247]">
+                  <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-[1.32] text-[#435247]">
                     {peer.bio}
                   </p>
                 </div>
 
-                <div className="mt-2.5">
-                  <p className="text-[11.5px] font-semibold text-[#435247]">Strengths & skills</p>
+                {/* Strengths & Skills (max 3 chips) */}
+                <div className="mt-2">
+                  <p className="text-[11px] font-semibold text-[#435247]">Strengths & skills</p>
                   <div className="mt-1 flex flex-wrap gap-1.5">
                     {peer.canOffer.slice(0, 3).map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-full bg-[#0B2B1E] px-2.5 py-0.5 text-[11.5px] font-medium text-[#F5F2E8]"
+                        className="rounded-full bg-[#0B2B1E] px-2.5 py-0.5 text-[11px] font-medium text-[#F5F2E8]"
                       >
                         {skill}
                       </span>
@@ -223,17 +243,35 @@ const LayeredConnectStage: React.FC<{
                   </div>
                 </div>
 
-                <p className="mt-2 text-[12px] text-[#435247] truncate">
+                {/* Learning Next single compact line */}
+                <p className="mt-auto truncate border-t border-[#0B2B1E]/10 pt-1.5 text-[11.5px] text-[#435247]">
                   Learning next: {peer.wantsToLearn.join(' · ')}
-                </p>
-
-                <p className="mt-2 border-t border-[#0B2B1E]/8 pt-2 text-[11.5px] text-[#536258]">
-                  {peer.availability} · Sample profile
                 </p>
               </>
             ) : (
-              /* Height-matched rear card preview without occluded text nodes */
-              <div className="mt-2.5 h-[222px] rounded-[16px] border border-[#0B2B1E]/6 bg-[#F5F2E8]/45" />
+              /* Exposed Rear Card Silhouette (no occluded text, clear profile stack depth) */
+              <div className="flex h-full flex-col justify-between">
+                <div
+                  className={cn(
+                    'flex items-center gap-2',
+                    slot > 0 ? 'justify-end' : 'justify-start',
+                  )}
+                >
+                  <span
+                    style={{ backgroundColor: peer.avatarTint }}
+                    className="h-9 w-9 rounded-full border border-[#0B2B1E]/18 shadow-xs"
+                  />
+                </div>
+                <div className="mt-3 flex-1 rounded-[16px] border border-[#0B2B1E]/8 bg-[#F5F2E8]/55 p-3">
+                  <div className="h-2.5 w-20 rounded-full bg-[#0B2B1E]/12" />
+                  <div className="mt-2.5 h-2 w-full rounded-full bg-[#0B2B1E]/8" />
+                  <div className="mt-1.5 h-2 w-4/5 rounded-full bg-[#0B2B1E]/8" />
+                </div>
+                <div className="mt-3 flex gap-1.5">
+                  <span className="h-5 w-16 rounded-full bg-[#0B2B1E]/14" />
+                  <span className="h-5 w-14 rounded-full bg-[#0B2B1E]/10" />
+                </div>
+              </div>
             )}
           </motion.article>
         );
@@ -260,6 +298,7 @@ export const ConnectScreen: React.FC = () => {
 
   const [viewMode, setViewMode] = useState<'discover' | 'inbox'>('discover');
   const [safetyPeer, setSafetyPeer] = useState<ConnectPeer | null>(null);
+  const [detailPeer, setDetailPeer] = useState<ConnectPeer | null>(null);
 
   const visiblePeers = useMemo(
     () => CONNECT_PEERS.filter((p) => !blockedPeerIds.includes(p.id)),
@@ -324,10 +363,21 @@ export const ConnectScreen: React.FC = () => {
         </div>
 
         {viewMode === 'discover' ? (
-          <div className="mt-2.5 pb-2">
-            <div className="mb-1.5 flex items-center justify-between gap-2 px-1 text-[12px] text-[#435247]">
-              <span>Swipe card or tap Pass / Connect</span>
-              <span className="font-mono-num text-[11px] font-semibold text-[#536258]">
+          <div className="mt-2 flex flex-col pb-2">
+            {/* Dedicated Swipe Instruction Strip (never overlapped) */}
+            <div className="mb-2 flex items-center justify-between gap-2 px-0.5 text-[11px] font-medium text-[#435247]">
+              <div className="flex min-w-0 items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 text-[#7F2F23]">
+                  <ArrowLeft className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <span>Swipe left to pass</span>
+                </span>
+                <span aria-hidden="true" className="text-[#9CAF97]">·</span>
+                <span className="inline-flex items-center gap-1 text-[#1D6844]">
+                  <span>right to connect</span>
+                  <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </span>
+              </div>
+              <span className="font-mono-num shrink-0 rounded-full bg-[#E2EBDD] px-2 py-0.5 text-[11px] font-semibold text-[#1D6844]">
                 {remainingPeers.length} left
               </span>
             </div>
@@ -340,6 +390,7 @@ export const ConnectScreen: React.FC = () => {
                   onPass={(peer) => handlePeerDecision(peer, 'pass')}
                   onConnect={(peer) => handlePeerDecision(peer, 'connect')}
                   onOpenSafety={(peer) => setSafetyPeer(peer)}
+                  onOpenDetail={(peer) => setDetailPeer(peer)}
                 />
 
                 {/* Explicit Accessible Action Bar (Swipe Alternative) */}
@@ -427,6 +478,97 @@ export const ConnectScreen: React.FC = () => {
           </div>
         )}
       </main>
+
+      {/* Full Profile Detail Bottom Sheet */}
+      <BottomSheet
+        open={Boolean(detailPeer)}
+        onOpenChange={(open) => !open && setDetailPeer(null)}
+        title={detailPeer?.name ?? 'Intern profile'}
+        description={
+          detailPeer
+            ? `${detailPeer.track} · ${detailPeer.college.replace(/\s*·\s*Sample Profile/i, '')}`
+            : undefined
+        }
+        reducedMotion={reducedMotion}
+      >
+        {detailPeer && (
+          <div className="flex flex-col gap-3">
+            <div className="rounded-[16px] bg-[#E2EBDD]/75 p-3.5">
+              <p className="text-[11px] font-semibold text-[#1D6844]">Collaboration goal</p>
+              <p className="mt-1 text-[14px] font-semibold leading-snug text-[#0B2B1E]">
+                {detailPeer.goal}
+              </p>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-[#435247]">
+                {detailPeer.bio}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-[12px] font-semibold text-[#435247]">Strengths & skills</p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {detailPeer.canOffer.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full bg-[#0B2B1E] px-2.5 py-1 text-[12px] font-medium text-[#F5F2E8]"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-[12px] font-semibold text-[#435247]">Learning next</p>
+              <p className="mt-1 text-[13px] text-[#1C241E]">
+                {detailPeer.wantsToLearn.join(' · ')}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-[#0B2B1E]/10 pt-2.5 text-[12px] text-[#536258]">
+              <span>{detailPeer.availability} · Sample profile</span>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = detailPeer;
+                  setDetailPeer(null);
+                  setSafetyPeer(target);
+                }}
+                className="inline-flex items-center gap-1 font-semibold text-[#435247] hover:text-[#0B2B1E] cursor-pointer"
+              >
+                <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Safety options</span>
+              </button>
+            </div>
+
+            <div className="mt-1 flex items-center gap-2.5">
+              <Button
+                variant="secondary"
+                className="flex-1"
+                onClick={() => {
+                  const target = detailPeer;
+                  setDetailPeer(null);
+                  handlePeerDecision(target, 'pass');
+                }}
+              >
+                <X className="h-4 w-4 text-[#7F2F23]" aria-hidden="true" />
+                Pass
+              </Button>
+              <Button
+                variant="primary"
+                className="flex-1"
+                onClick={() => {
+                  const target = detailPeer;
+                  setDetailPeer(null);
+                  handlePeerDecision(target, 'connect');
+                }}
+              >
+                <UserPlus className="h-4 w-4" aria-hidden="true" />
+                Connect
+              </Button>
+            </div>
+          </div>
+        )}
+      </BottomSheet>
 
       {/* Safety, Block & Report Bottom Sheet */}
       <BottomSheet
