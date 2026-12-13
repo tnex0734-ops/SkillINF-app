@@ -141,3 +141,14 @@
 - **Source URLs:** `https://mobbin.com/`, `https://transitions.dev/`
 - **Observation:** High-craft app launches focus exclusively on the centered emblem, crisp serif promise (`Learn. Build. Grow.`), and a quiet path indicator or instant skip without distracting developer/prototype footer labels.
 - **Application to Skillinf:** Removed `"Frontend Prototype · Local Demo Session"` from `SplashScreen.tsx` and refined the launch layout with an elevated warm-ivory medallion, crisp serif tagline, subtle six-step path line (`Explore · Learn · Build · Get Certified`), and quiet top-right skip control.
+
+---
+
+## 9. v7 Cinematic Splash & WebGL Background Architecture (Dec 2026)
+
+### A. Official React Bits Aurora & Grainient (`https://reactbits.dev/backgrounds/aurora`, `https://reactbits.dev/backgrounds/grainient`)
+- **Source URLs:** `https://reactbits.dev/backgrounds/aurora`, `https://reactbits.dev/backgrounds/grainient`, `https://60fps.design/`, `https://mobbin.com/`
+- **Screen or Interaction Studied:** Single-context atmospheric WebGL2 gradient shaders paired with restrained brand choreography and crisp foreground authentication surfaces.
+- **Observation:** Minimalist fintech and contemporary EdTech launch flows keep center-stage logos completely unobstructed inside serene dark negative space (`#071F16`), using subtle upper-edge aurora light and perimeter glass objects rather than center-overlapping flat shapes. Splitting GPU shaders intentionally—Aurora (`layers: 2`, muted lime/emerald) + perimeter Glass Coins on Splash, Grainient (`type: radial`, `clickSwirl: false`) on Sign In / Create Account, and zero heavy WebGL on Welcome—prevents GPU contention while uniting onboarding visually.
+- **Application to Skillinf:** Integrated the official WebGL2 React Bits `Aurora` (`SkillinfAurora.tsx`) and `Grainient` (`SkillinfGrainient.tsx`) components tuned to Skillinf's forest/emerald/lime stops with mobile `dpr: 1`, disabled pointer swirl/drag on touch viewports, reduced-motion pausing, and CSS radial fallbacks. Replaced the flat oval fallback SVG with 3D bevelled perimeter infinity coins (`SkillinfGlassCoinsBackground.tsx`), refined `BrandMark` to a compact translucent ivory plate, and cleaned Welcome / `FeatureDeck` badges per user feedback.
+- **What Was Deliberately Not Copied:** Excluded default purple/blue shader palettes, multiple stacked WebGL contexts on the same screen, and fake Glass Coins Pro registry stubs.

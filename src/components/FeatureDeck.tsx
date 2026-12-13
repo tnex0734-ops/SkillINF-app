@@ -7,52 +7,42 @@ import { cn } from '@/utils/cn';
 
 export interface FeatureDeckItem {
   id: string;
-  indexLabel: string;
+  indexLabel?: string;
   title: string;
   description: string;
-  meta: string;
+  meta?: string;
   image: string;
 }
 
 const FEATURE_CARDS: FeatureDeckItem[] = [
   {
     id: 'internships',
-    indexLabel: '01 / 05',
     title: 'Internships',
     description: 'Structured programs. Real-world briefs.',
-    meta: 'Explore a track that fits your goals.',
     image: FEATURE_CARD_ASSETS.internships,
   },
   {
     id: 'learning-tracks',
-    indexLabel: '02 / 05',
     title: 'Learning Tracks',
     description: 'Build skills with a clear path.',
-    meta: 'Learn through focused modules and practice.',
     image: FEATURE_CARD_ASSETS.learningTracks,
   },
   {
     id: 'projects',
-    indexLabel: '03 / 05',
     title: 'Projects',
     description: 'Turn learning into something real.',
-    meta: 'Build, submit and improve your work.',
     image: FEATURE_CARD_ASSETS.projects,
   },
   {
     id: 'events',
-    indexLabel: '04 / 05',
     title: 'Events & Hackathons',
     description: 'Meet challenges. Build with others.',
-    meta: 'Discover workshops, events and team challenges.',
     image: FEATURE_CARD_ASSETS.events,
   },
   {
     id: 'certificates',
-    indexLabel: '05 / 05',
     title: 'Certificates',
     description: 'Make your progress visible.',
-    meta: 'Show completed learning and project outcomes.',
     image: FEATURE_CARD_ASSETS.certificates,
   },
 ];
@@ -106,7 +96,7 @@ export const FeatureDeck: React.FC<FeatureDeckProps> = ({
       )}
     >
       {/* Deck Stage */}
-      <div className="relative flex h-[284px] w-full items-center justify-center overflow-x-clip">
+      <div className="relative flex h-[266px] w-full items-center justify-center overflow-x-clip">
         {FEATURE_CARDS.map((card, index) => {
           const offset = getCircularOffset(index, active, count);
           const isFocused = offset === 0;
@@ -169,25 +159,17 @@ export const FeatureDeck: React.FC<FeatureDeckProps> = ({
                   className="aspect-[16/9] w-full object-cover select-none"
                   draggable={false}
                 />
-                {isFocused && (
-                  <span className="font-mono-num absolute top-2 right-2 rounded-full border border-[#DDF69C]/25 bg-[#071F16]/85 px-2 py-0.5 text-[11px] font-medium text-[#DDF69C]">
-                    {card.indexLabel}
-                  </span>
-                )}
               </div>
 
               {/* Card Editorial Copy (mounted on centered focused card; height reserved on side peeks) */}
-              <div className="mt-3 min-h-[78px] px-0.5" aria-hidden={!isFocused}>
+              <div className="mt-3 min-h-[54px] px-0.5" aria-hidden={!isFocused}>
                 {isFocused && (
                   <>
                     <h2 className="font-editorial text-[26px] leading-[1.04] tracking-tight text-[#F5F2E8]">
                       {card.title}
                     </h2>
-                    <p className="mt-1 text-[13px] font-semibold leading-snug text-[#DDF69C] text-pretty">
+                    <p className="mt-1 text-[13.5px] font-medium leading-snug text-[#DDF69C] text-pretty">
                       {card.description}
-                    </p>
-                    <p className="mt-0.5 text-[12px] leading-snug text-[#C7D8C0] text-pretty">
-                      {card.meta}
                     </p>
                   </>
                 )}

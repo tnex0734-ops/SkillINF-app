@@ -11,6 +11,7 @@ interface ScreenHeaderProps {
   onOpenNotifications?: () => void;
   rightSlot?: React.ReactNode;
   leftSlot?: React.ReactNode;
+  dark?: boolean;
   className?: string;
 }
 
@@ -23,12 +24,16 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
   onOpenNotifications,
   rightSlot,
   leftSlot,
+  dark = false,
   className,
 }) => {
   return (
     <header
       className={cn(
-        'device-safe-top flex min-h-[60px] shrink-0 items-center justify-between gap-2 bg-[#F5F2E8]/95 px-4 pt-2 pb-2 border-b border-[#0B2B1E]/8',
+        'device-safe-top flex min-h-[60px] shrink-0 items-center justify-between gap-2 px-4 pt-2 pb-2 border-b',
+        dark
+          ? 'border-[#DDF69C]/12 bg-[#071F16]/45 backdrop-blur-sm'
+          : 'border-[#0B2B1E]/8 bg-[#F5F2E8]/95',
         className,
       )}
     >
@@ -38,7 +43,12 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
             type="button"
             onClick={onBack}
             aria-label="Go back"
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F9F7F0] border border-[#0B2B1E]/14 text-[#0B2B1E] hover:bg-[#E2EBDD] cursor-pointer"
+            className={cn(
+              'inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border cursor-pointer',
+              dark
+                ? 'border-[#DDF69C]/22 bg-[#0B2B1E]/75 text-[#F5F2E8] hover:bg-[#123D2C]'
+                : 'border-[#0B2B1E]/14 bg-[#F9F7F0] text-[#0B2B1E] hover:bg-[#E2EBDD]',
+            )}
           >
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -46,11 +56,21 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
         {leftSlot}
         {title && (
           <div className="min-w-0">
-            <h1 className="font-editorial truncate text-[25px] leading-[1.06] text-[#0B2B1E]">
+            <h1
+              className={cn(
+                'font-editorial truncate text-[25px] leading-[1.06]',
+                dark ? 'text-[#F5F2E8]' : 'text-[#0B2B1E]',
+              )}
+            >
               {title}
             </h1>
             {subtitle && (
-              <p className="truncate text-[12px] font-medium text-[#435247]">
+              <p
+                className={cn(
+                  'truncate text-[12px] font-medium',
+                  dark ? 'text-[#B9C8B2]' : 'text-[#435247]',
+                )}
+              >
                 {subtitle}
               </p>
             )}

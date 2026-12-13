@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { GLASS_COINS_PRESETS, MOTIF_ASSETS } from '@/data/assets';
+import { GLASS_COINS_PRESETS } from '@/data/assets';
 import { siEase } from '@/motion/presets';
 import { cn } from '@/utils/cn';
 
@@ -10,34 +10,165 @@ interface SkillinfGlassCoinsBackgroundProps {
   className?: string;
 }
 
-function detectWebGLSupport(): boolean {
+interface CoinPlacement {
+  id: string;
+  positionClass: string;
+  size: number;
+  baseRotate: number;
+  depthBlur?: boolean;
+  delay: number;
+  floatDuration: number;
+}
+
+const SPLASH_COIN_PLACEMENTS: CoinPlacement[] = [
+  {
+    id: 'coin-top-left',
+    positionClass: 'top-[10%] left-[4%]',
+    size: 76,
+    baseRotate: -16,
+    delay: 0.22,
+    floatDuration: 7.2,
+  },
+  {
+    id: 'coin-top-right',
+    positionClass: 'top-[15%] right-[5%]',
+    size: 58,
+    baseRotate: 20,
+    depthBlur: true,
+    delay: 0.36,
+    floatDuration: 8.4,
+  },
+  {
+    id: 'coin-bottom-left',
+    positionClass: 'bottom-[15%] left-[6%]',
+    size: 54,
+    baseRotate: 18,
+    depthBlur: true,
+    delay: 0.48,
+    floatDuration: 8.8,
+  },
+  {
+    id: 'coin-bottom-right',
+    positionClass: 'bottom-[11%] right-[4%]',
+    size: 80,
+    baseRotate: -13,
+    delay: 0.56,
+    floatDuration: 7.6,
+  },
+];
+
+function detectWebGL2(): boolean {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   try {
     const canvas = document.createElement('canvas');
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext('webgl2') || canvas.getContext('webgl')),
-    );
+    return Boolean(window.WebGL2RenderingContext && canvas.getContext('webgl2'));
   } catch {
     return false;
   }
 }
 
+const BevelledGlassInfinityCoin: React.FC<{ size: number; uid: string }> = ({ size, uid }) => {
+  const rimId = `${uid}-rim`;
+  const faceId = `${uid}-face`;
+  const edgeId = `${uid}-edge`;
+  const sheenId = `${uid}-sheen`;
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 96 96"
+      fill="none"
+      aria-hidden="true"
+      className="drop-shadow-[0_14px_26px_rgba(3,20,13,0.45)]"
+    >
+      <defs>
+        <linearGradient id={edgeId} x1="12" y1="16" x2="84" y2="86" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#318A5E" stopOpacity="0.88" />
+          <stop offset="52%" stopColor="#092419" stopOpacity="0.96" />
+          <stop offset="100%" stopColor="#B9ED49" stopOpacity="0.58" />
+        </linearGradient>
+        <linearGradient id={rimId} x1="10" y1="10" x2="86" y2="82" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#F8FFE5" stopOpacity="0.95" />
+          <stop offset="32%" stopColor="#DDF69C" stopOpacity="0.82" />
+          <stop offset="68%" stopColor="#1D6844" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#B9ED49" stopOpacity="0.85" />
+        </linearGradient>
+        <radialGradient id={faceId} cx="32%" cy="28%" r="72%">
+          <stop offset="0%" stopColor="#F5FFE4" stopOpacity="0.44" />
+          <stop offset="36%" stopColor="#B9ED49" stopOpacity="0.22" />
+          <stop offset="76%" stopColor="#123D2C" stopOpacity="0.54" />
+          <stop offset="100%" stopColor="#071F16" stopOpacity="0.78" />
+        </radialGradient>
+        <linearGradient id={sheenId} x1="20" y1="12" x2="64" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      {/* Extruded 3D thickness edge */}
+      <ellipse cx="48" cy="53" rx="39" ry="33" fill={`url(#${edgeId})`} />
+      {/* Main bevelled glass body */}
+      <ellipse
+        cx="46"
+        cy="46"
+        rx="39"
+        ry="33"
+        fill={`url(#${faceId})`}
+        stroke={`url(#${rimId})`}
+        strokeWidth="2.1"
+      />
+      {/* Inner refraction ring */}
+      <ellipse
+        cx="46"
+        cy="46"
+        rx="32"
+        ry="26.5"
+        stroke="#DDF69C"
+        strokeOpacity="0.34"
+        strokeWidth="1"
+      />
+      {/* Top specular crescent */}
+      <path
+        d="M17 37C21 24 35 17 51 18.5"
+        stroke={`url(#${sheenId})`}
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      {/* Engraved infinity motif: dark recess + bright lime face */}
+      <path
+        d="M27.5 47.2c0-7.2 7.8-11.5 14.2-6.8l4.3 3.3 4.3-3.3c6.4-4.7 14.2-.4 14.2 6.8s-7.8 11.5-14.2 6.8L46 50.7l-4.3 3.3c-6.4 4.7-14.2.4-14.2-6.8Z"
+        stroke="#071F16"
+        strokeOpacity="0.55"
+        strokeWidth="4.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M27.5 46c0-7.2 7.8-11.5 14.2-6.8l4.3 3.3 4.3-3.3c6.4-4.7 14.2-.4 14.2 6.8s-7.8 11.5-14.2 6.8L46 49.5l-4.3 3.3c-6.4 4.7-14.2.4-14.2-6.8Z"
+        stroke="#DDF69C"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+};
+
 /**
- * Prepared Glass Coins ambient background container.
- * Uses the supplied static vector fallback cleanly until the licensed
- * @reactbits-starter/glass-coins-tw WebGL component is installed in Phase 2
- * (or when WebGL is unavailable / reduced-motion is enabled).
+ * Perimeter Glass Coins decorative layer for Splash.
+ * Configured with the @reactbits-pro/glass-coins-tw registry & preset structure; renders
+ * perimeter 3D bevelled translucent infinity glass coins cleanly until REACTBITS_LICENSE_KEY
+ * is supplied locally in .env.local (or when WebGL2 / reduced-motion requires fallback).
  */
 export const SkillinfGlassCoinsBackground: React.FC<SkillinfGlassCoinsBackgroundProps> = ({
   variant = 'splash',
   reducedMotion = false,
   className,
 }) => {
+  const uid = useId().replace(/:/g, '');
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [inView, setInView] = useState(true);
   const [docHidden, setDocHidden] = useState(false);
-  const [webglReady] = useState<boolean>(() => detectWebGLSupport());
+  const [webglReady] = useState<boolean>(() => detectWebGL2());
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -62,63 +193,80 @@ export const SkillinfGlassCoinsBackground: React.FC<SkillinfGlassCoinsBackground
 
   const paused = Boolean(reducedMotion || docHidden || !inView);
   const preset = GLASS_COINS_PRESETS[variant];
-  const isSplash = variant === 'splash';
+  const placements =
+    variant === 'splash' ? SPLASH_COIN_PLACEMENTS : SPLASH_COIN_PLACEMENTS.slice(0, 3);
 
   return (
     <div
       ref={hostRef}
       aria-hidden="true"
       data-glass-coins-variant={variant}
-      data-glass-coins-mode={webglReady ? 'fallback-prepared' : 'static-no-webgl'}
+      data-glass-coins-mode={webglReady ? 'bevelled-svg-fallback' : 'static-no-webgl'}
       data-glass-coins-paused={paused ? 'true' : 'false'}
-      data-glass-coins-count={preset.count}
+      data-glass-coins-count={placements.length}
+      data-glass-coins-preset-count={preset.count}
       className={cn(
         'pointer-events-none absolute inset-0 min-h-[240px] overflow-hidden select-none',
         className,
       )}
     >
-      {/* Subtle infinity coin fallback motif synced to preset framing */}
-      <motion.img
-        src={MOTIF_ASSETS.glassCoinsStaticFallback}
-        alt=""
-        initial={false}
-        animate={
-          paused
-            ? { opacity: isSplash ? 0.58 : 0.16, y: 0 }
-            : {
-                opacity: isSplash ? [0.5, 0.68, 0.5] : [0.14, 0.22, 0.14],
-                y: isSplash ? [-4, 5, -4] : [-3, 3, -3],
-              }
-        }
-        transition={
-          paused
-            ? { duration: 0.01 }
-            : {
-                duration: 6.5,
-                repeat: Infinity,
-                ease: siEase.inOut,
-              }
-        }
-        className={cn(
-          'absolute left-1/2 w-[124%] max-w-none -translate-x-1/2 object-contain',
-          isSplash ? 'top-[10%]' : '-top-[6%] opacity-35',
-        )}
-      />
-
-      {isSplash && (
-        <motion.img
-          src={MOTIF_ASSETS.infinityOrbit}
-          alt=""
-          initial={false}
-          animate={paused ? { opacity: 0.22 } : { opacity: [0.16, 0.28, 0.16] }}
+      {placements.map((coin, index) => (
+        <motion.div
+          key={coin.id}
+          initial={
+            paused
+              ? { opacity: coin.depthBlur ? 0.62 : 0.86, y: 0, rotate: coin.baseRotate }
+              : {
+                  opacity: 0,
+                  y: 12,
+                  scale: 0.9,
+                  rotate: coin.baseRotate - 4,
+                }
+          }
+          animate={
+            paused
+              ? { opacity: coin.depthBlur ? 0.62 : 0.86, y: 0, scale: 1, rotate: coin.baseRotate }
+              : {
+                  opacity: coin.depthBlur ? [0.56, 0.72, 0.56] : [0.84, 0.96, 0.84],
+                  y: [-5, 6, -5],
+                  rotate: [coin.baseRotate - 2.5, coin.baseRotate + 2.5, coin.baseRotate - 2.5],
+                  scale: 1,
+                }
+          }
           transition={
             paused
               ? { duration: 0.01 }
-              : { duration: 5.2, repeat: Infinity, ease: siEase.inOut }
+              : {
+                  opacity: {
+                    delay: coin.delay,
+                    duration: coin.floatDuration,
+                    repeat: Infinity,
+                    ease: siEase.inOut,
+                  },
+                  scale: { delay: coin.delay, duration: 0.65, ease: siEase.smoothOut },
+                  y: {
+                    delay: coin.delay,
+                    duration: coin.floatDuration,
+                    repeat: Infinity,
+                    ease: siEase.inOut,
+                  },
+                  rotate: {
+                    delay: coin.delay,
+                    duration: coin.floatDuration * 1.15,
+                    repeat: Infinity,
+                    ease: siEase.inOut,
+                  },
+                }
           }
-          className="absolute bottom-[13%] left-1/2 w-[110%] max-w-none -translate-x-1/2 object-contain"
-        />
-      )}
+          className={cn(
+            'absolute',
+            coin.positionClass,
+            coin.depthBlur && 'blur-[1.2px]',
+          )}
+        >
+          <BevelledGlassInfinityCoin size={coin.size} uid={`${uid}-${index}`} />
+        </motion.div>
+      ))}
     </div>
   );
 };

@@ -5,8 +5,8 @@ import { BrandMark } from '@/components/BrandMark';
 import { FeatureDeck } from '@/components/FeatureDeck';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { SkillinfGlassCoinsBackground } from '@/components/SkillinfGlassCoinsBackground';
-import { Button, FilterChip, FormField, StatusBadge } from '@/components/ui/Primitives';
+import { SkillinfGrainient } from '@/components/backgrounds/SkillinfGrainient';
+import { Button, FilterChip, FormField } from '@/components/ui/Primitives';
 import { DOMAIN_OPTIONS } from '@/data/mockData';
 import { siDuration, siEase } from '@/motion/presets';
 import { useAppState } from '@/state/AppStateContext';
@@ -17,14 +17,11 @@ export const WelcomeScreen: React.FC = () => {
   const { navigate, signInDemo, student, reducedMotion } = useAppState();
 
   return (
-    <div className="device-screen flex flex-col bg-[#F5F2E8]">
-      <SkillinfGlassCoinsBackground variant="welcome" reducedMotion={reducedMotion} />
-
+    <div className="device-screen flex flex-col bg-gradient-to-b from-[#E8EFE2]/55 via-[#F5F2E8] to-[#F5F2E8]">
       <div className="device-screen__content device-screen__content--no-nav device-safe-top relative z-10 flex flex-col justify-between pt-3">
         <div>
-          <header className="flex items-center justify-between px-5">
+          <header className="flex items-center justify-center px-5">
             <BrandMark />
-            <StatusBadge tone="demo">Prototype</StatusBadge>
           </header>
 
           <div className="px-5 pt-2.5 text-center">
@@ -92,18 +89,25 @@ export const SignInScreen: React.FC = () => {
   };
 
   return (
-    <div className="device-screen flex flex-col bg-[#F5F2E8]">
-      <SkillinfGlassCoinsBackground variant="auth" reducedMotion={reducedMotion} />
-      <ScreenHeader showBack onBack={goBack} title="Sign in" subtitle="Local prototype session" className="relative z-10" />
+    <div className="device-screen si-dark-surface flex flex-col bg-[#071F16]">
+      <SkillinfGrainient reducedMotion={reducedMotion} />
+      <ScreenHeader
+        showBack
+        dark
+        onBack={goBack}
+        title="Sign in"
+        subtitle="Local prototype session"
+        className="relative z-10"
+      />
       <div className="device-screen__content device-screen__content--no-nav relative z-10 px-5 pt-4">
         <div className="mb-4">
-          <h2 className="si-display-l text-[#0B2B1E]">Welcome back.</h2>
-          <p className="mt-1 text-[14px] text-[#435247]">
+          <h2 className="si-display-l text-[#F5F2E8]">Welcome back.</h2>
+          <p className="mt-1 text-[14px] text-[#C7D8C0]">
             Pick up your active internship modules and mentor review notes.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 rounded-[24px] border border-[#0B2B1E]/10 bg-[#F9F7F0]/95 p-4 shadow-[0_10px_28px_rgba(3,22,14,0.06)]">
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 rounded-[24px] border border-[#DDF69C]/25 bg-[#F9F7F0]/96 p-4 shadow-[0_24px_56px_rgba(3,18,12,0.45)]">
           <FormField
             id="signin-identifier"
             label="Email or mobile number"
@@ -169,13 +173,13 @@ export const SignInScreen: React.FC = () => {
           </Button>
         </form>
 
-        <div className="mt-5 border-t border-[#0B2B1E]/10 pt-4 text-center">
-          <p className="text-[14px] text-[#435247]">
+        <div className="mt-5 border-t border-[#DDF69C]/15 pt-4 text-center">
+          <p className="text-[14px] text-[#C7D8C0]">
             New to Skillinf?{' '}
             <button
               type="button"
               onClick={() => navigate('create-account')}
-              className="font-semibold text-[#0B2B1E] underline underline-offset-4 cursor-pointer"
+              className="font-semibold text-[#DDF69C] underline underline-offset-4 cursor-pointer"
             >
               Create account
             </button>
@@ -217,10 +221,11 @@ export const CreateAccountScreen: React.FC = () => {
   };
 
   return (
-    <div className="device-screen flex flex-col bg-[#F5F2E8]">
-      <SkillinfGlassCoinsBackground variant="auth" reducedMotion={reducedMotion} />
+    <div className="device-screen si-dark-surface flex flex-col bg-[#071F16]">
+      <SkillinfGrainient reducedMotion={reducedMotion} />
       <ScreenHeader
         showBack
+        dark
         onBack={goBack}
         title="Create account"
         subtitle="Step 1 of onboarding"
@@ -228,13 +233,13 @@ export const CreateAccountScreen: React.FC = () => {
       />
       <div className="device-screen__content device-screen__content--no-nav relative z-10 px-5 pt-4">
         <div className="mb-3.5">
-          <h2 className="si-display-l text-[#0B2B1E]">Start your track.</h2>
-          <p className="mt-1 text-[13.5px] text-[#435247]">
+          <h2 className="si-display-l text-[#F5F2E8]">Start your track.</h2>
+          <p className="mt-1 text-[13.5px] text-[#C7D8C0]">
             Set up your student Skill Passport for this local preview.
           </p>
         </div>
 
-        <form onSubmit={handleCreate} noValidate className="flex flex-col gap-3 rounded-[24px] border border-[#0B2B1E]/10 bg-[#F9F7F0]/95 p-4 shadow-[0_10px_28px_rgba(3,22,14,0.06)]">
+        <form onSubmit={handleCreate} noValidate className="flex flex-col gap-3 rounded-[24px] border border-[#DDF69C]/25 bg-[#F9F7F0]/96 p-4 shadow-[0_24px_56px_rgba(3,18,12,0.45)]">
           <FormField id="reg-name" label="Full name" error={errors.name}>
             <input
               id="reg-name"
@@ -339,7 +344,7 @@ export const CreateAccountScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('sign-in')}
-            className="min-h-[44px] px-3 text-[13.5px] font-semibold text-[#2F6545] cursor-pointer"
+            className="min-h-[44px] px-3 text-[13.5px] font-semibold text-[#DDF69C] hover:underline cursor-pointer"
           >
             Already have an account? Sign in
           </button>
