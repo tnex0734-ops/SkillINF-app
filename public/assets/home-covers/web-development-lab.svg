@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8F6EE"/><stop offset="1" stop-color="#E8EDDF"/>
+  </linearGradient>
+  <linearGradient id="forest" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#236748"/><stop offset=".55" stop-color="#0F4B31"/><stop offset="1" stop-color="#092D20"/>
+  </linearGradient>
+  <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E3F69D"/><stop offset=".45" stop-color="#B9E84C"/><stop offset="1" stop-color="#6FAF36"/>
+  </linearGradient>
+  <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFDF3"/><stop offset="1" stop-color="#DCE5D1"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8F9EE"/><stop offset=".45" stop-color="#B7C7B5"/><stop offset="1" stop-color="#667D6C"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFE8A3"/><stop offset=".45" stop-color="#E6B94C"/><stop offset="1" stop-color="#A87920"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#C9EF72" stop-opacity=".5"/><stop offset="1" stop-color="#B9E84C" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="24"/>
+    <feOffset dy="24"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".20"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softshadow" x="-40%" y="-40%" width="180%" height="200%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+    <feOffset dy="12"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="2" fill="#6D9C69" opacity=".20"/>
+  </pattern>
+</defs>
+<rect width="1200" height="720" rx="46" fill="url(#bg)"/>
+<circle cx="970" cy="130" r="300" fill="url(#glow)"/>
+<circle cx="170" cy="620" r="230" fill="url(#glow)" opacity=".55"/>
+
+<ellipse cx="650" cy="550" rx="340" ry="70" fill="#153C2A" opacity=".12" filter="url(#shadow)"/>
+<g filter="url(#shadow)">
+ <!-- browser body -->
+ <path d="M270 170Q270 130 310 130H870Q910 130 910 170V485Q910 525 870 525H310Q270 525 270 485Z" fill="#0D3927"/>
+ <path d="M288 177Q288 148 318 148H862Q892 148 892 177V477Q892 507 862 507H318Q288 507 288 477Z" fill="url(#cream)"/>
+ <path d="M288 177Q288 148 318 148H862Q892 148 892 177V220H288Z" fill="url(#forest)"/>
+ <circle cx="325" cy="184" r="9" fill="#E8C66C"/><circle cx="355" cy="184" r="9" fill="#B9E84C"/><circle cx="385" cy="184" r="9" fill="#D6E5C8"/>
+ <rect x="455" y="174" width="270" height="18" rx="9" fill="#E2EBDD" opacity=".75"/>
+ <!-- left code panel -->
+ <rect x="325" y="250" width="310" height="205" rx="20" fill="#123D2C"/>
+ <g stroke-linecap="round">
+  <path d="M370 292h95" stroke="#B9E84C" stroke-width="13"/>
+  <path d="M395 328h170" stroke="#E6EEDF" stroke-width="10" opacity=".85"/>
+  <path d="M395 360h125" stroke="#83B774" stroke-width="10"/>
+  <path d="M370 392h160" stroke="#E6EEDF" stroke-width="10" opacity=".7"/>
+  <path d="M395 424h100" stroke="#B9E84C" stroke-width="10"/>
+ </g>
+ <!-- right preview panel -->
+ <rect x="675" y="250" width="170" height="205" rx="18" fill="#E1EBDD"/>
+ <rect x="698" y="274" width="124" height="78" rx="12" fill="url(#forest)"/>
+ <path d="M732 305l-18 17 18 17M785 305l18 17-18 17M766 298l-16 48" fill="none" stroke="#B9E84C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="698" y="372" width="124" height="12" rx="6" fill="#91AA8D"/>
+ <rect x="698" y="397" width="86" height="10" rx="5" fill="#B7C7AE"/>
+ <rect x="698" y="420" width="104" height="10" rx="5" fill="#B7C7AE"/>
+</g>
+<g filter="url(#softshadow)">
+ <path d="M930 370l52 -24 52 24-52 24Z" fill="url(#lime)"/>
+ <path d="M930 370v65l52 26v-67Z" fill="#216F48"/>
+ <path d="M982 394l52 -24v65l-52 26Z" fill="#0B3725"/>
+</g>
+<g fill="#B9E84C"><circle cx="220" cy="320" r="10"/><circle cx="1010" cy="210" r="12"/><circle cx="255" cy="500" r="7"/></g>
+</svg>

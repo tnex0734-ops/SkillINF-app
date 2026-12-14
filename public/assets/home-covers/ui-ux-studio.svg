@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8F6EE"/><stop offset="1" stop-color="#E8EDDF"/>
+  </linearGradient>
+  <linearGradient id="forest" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#236748"/><stop offset=".55" stop-color="#0F4B31"/><stop offset="1" stop-color="#092D20"/>
+  </linearGradient>
+  <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E3F69D"/><stop offset=".45" stop-color="#B9E84C"/><stop offset="1" stop-color="#6FAF36"/>
+  </linearGradient>
+  <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFDF3"/><stop offset="1" stop-color="#DCE5D1"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8F9EE"/><stop offset=".45" stop-color="#B7C7B5"/><stop offset="1" stop-color="#667D6C"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFE8A3"/><stop offset=".45" stop-color="#E6B94C"/><stop offset="1" stop-color="#A87920"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#C9EF72" stop-opacity=".5"/><stop offset="1" stop-color="#B9E84C" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="24"/>
+    <feOffset dy="24"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".20"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softshadow" x="-40%" y="-40%" width="180%" height="200%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+    <feOffset dy="12"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="2" fill="#6D9C69" opacity=".20"/>
+  </pattern>
+</defs>
+<rect width="1200" height="720" rx="46" fill="url(#bg)"/>
+<circle cx="970" cy="130" r="300" fill="url(#glow)"/>
+<circle cx="170" cy="620" r="230" fill="url(#glow)" opacity=".55"/>
+
+<ellipse cx="610" cy="565" rx="330" ry="70" fill="#153C2A" opacity=".12" filter="url(#shadow)"/>
+<g filter="url(#shadow)">
+ <!-- back design canvas -->
+ <path d="M360 160L770 160L930 250L520 250Z" fill="#DCE7D8" stroke="#C7D4C5" stroke-width="3"/>
+ <path d="M360 160L360 410L520 500L520 250Z" fill="#F9F7ED"/>
+ <path d="M520 250L930 250L930 500L520 500Z" fill="#E8EEE3"/>
+ <!-- phone frame -->
+ <path d="M610 115Q610 88 640 88H805Q835 88 835 118V435Q835 465 805 465H640Q610 465 610 435Z" fill="#123D2C" filter="url(#softshadow)"/>
+ <path d="M625 130Q625 110 645 110H800Q820 110 820 130V420Q820 445 800 445H645Q625 445 625 420Z" fill="url(#cream)"/>
+ <rect x="690" y="120" width="65" height="8" rx="4" fill="#66816B"/>
+ <rect x="650" y="160" width="145" height="88" rx="13" fill="url(#forest)"/>
+ <circle cx="680" cy="190" r="12" fill="#B9E84C"/><rect x="700" y="182" width="75" height="10" rx="5" fill="#EFF5E3"/>
+ <rect x="700" y="202" width="52" height="8" rx="4" fill="#93B38A"/>
+ <rect x="650" y="270" width="145" height="12" rx="6" fill="#9CAE93"/>
+ <rect x="650" y="295" width="122" height="8" rx="4" fill="#C2CDBB"/>
+ <rect x="650" y="315" width="135" height="8" rx="4" fill="#C2CDBB"/>
+ <rect x="650" y="350" width="62" height="55" rx="10" fill="#B9E84C"/>
+ <rect x="722" y="350" width="73" height="55" rx="10" fill="#DDE8D7"/>
+ <!-- palette cards -->
+ <path d="M365 315L515 315L575 350L425 350Z" fill="#FFFFFF" stroke="#D5DFD1" stroke-width="3"/>
+ <path d="M425 350L575 350L575 440L425 440Z" fill="#E1EBDD"/>
+ <path d="M365 315L365 405L425 440L425 350Z" fill="#F7F5E9"/>
+ <circle cx="405" cy="362" r="18" fill="#174832"/><circle cx="450" cy="362" r="18" fill="#B9E84C"/><circle cx="495" cy="362" r="18" fill="#D6E3D2"/>
+ <rect x="390" y="395" width="120" height="9" rx="4" fill="#91A88C"/>
+</g>
+<g fill="#B9E84C" opacity=".9"><path d="M970 170l9 22 22 9-22 9-9 22-9-22-22-9 22-9Z"/><circle cx="300" cy="215" r="10"/><circle cx="940" cy="470" r="8"/></g>
+</svg>

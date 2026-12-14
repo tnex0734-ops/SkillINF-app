@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarDays, CheckCircle2, ChevronRight, Clock, Globe2, Users } from 'lucide-react';
+import { ArrowRight, CalendarDays, CheckCircle2, ChevronRight, Clock, Globe2, Users } from 'lucide-react';
 import { CardMedia, CardShell } from '@/components/cards/CardShell';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { ProgressBar, StatusBadge } from '@/components/ui/Primitives';
@@ -28,34 +28,44 @@ export const EventCard: React.FC<EventCardProps> = ({
   const artUrl = coverSrc ?? getEventCardArt(event.category);
 
   if (compactHome) {
+    const cleanSchedule = event.dateLabel
+      .replace(/^Sample Date\s*·\s*/i, '')
+      .replace(/\s*\(24 hrs\)/i, '');
+    const cleanMode = event.mode.replace(/\s*\(Demo\)$/i, '');
+
     return (
-      <CardShell variant="soft" interactive className="rounded-[18px]">
+      <CardShell
+        variant="soft"
+        interactive
+        className="rounded-[20px] border-[#D8DED0] bg-[#E8EEE3]"
+      >
         <button
           type="button"
           onClick={onOpen}
-          className="group flex w-full items-center gap-2 px-2.5 py-2 text-left active:scale-[0.99] cursor-pointer"
+          className="group flex min-w-0 w-full items-center gap-2.5 p-2.5 text-left active:scale-[0.99] cursor-pointer"
         >
-          <CardMedia
-            src={artUrl}
-            alt=""
-            aspect="thumb"
-            reducedMotion={reducedMotion}
-            className="h-[46px] w-[54px] rounded-[12px]"
-          />
-          <div className="min-w-0 flex-1">
+          <div className="grid h-[62px] w-[82px] min-[380px]:h-[66px] min-[380px]:w-[88px] shrink-0 place-items-center overflow-hidden rounded-[14px] bg-[#F5F2E8]">
+            <img
+              src={artUrl}
+              alt={`${event.title} trophy artwork`}
+              className="h-full w-full object-cover object-center scale-[1.06] transition-transform duration-200 ease-out group-hover:scale-[1.08]"
+            />
+          </div>
+          <div className="min-w-0 flex-1 space-y-0.5">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="truncate text-[13.5px] font-semibold text-[#18241E]">
+              <h3 className="min-w-0 text-[14px] font-semibold leading-[1.2] text-[#1C2921]">
                 {event.title}
               </h3>
               {registered && <StatusBadge tone="success">Registered</StatusBadge>}
             </div>
-            <p className="mt-0.5 truncate text-[12px] text-[#435247]">
-              Weekend Sprint · {event.mode}
+            <p className="text-[12px] leading-[1.3] text-[#66736A]">
+              {cleanSchedule} · {cleanMode}
             </p>
-            <p className="mt-0.5 truncate text-[12px] font-medium text-[#174832]">
+            <p className="text-[12px] font-medium leading-[1.3] text-[#31543D]">
               {event.prizeLabel ?? 'Prize details to be announced'}
             </p>
           </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-[#31543D]" aria-hidden="true" />
         </button>
       </CardShell>
     );
@@ -311,23 +321,23 @@ export const QuickAccessTile: React.FC<QuickAccessTileProps> = ({
     type="button"
     onClick={onClick}
     className={cn(
-      'si-card-neutral si-hover-lift flex min-h-[54px] items-center gap-2.5 max-[359px]:gap-2 rounded-[18px] px-2.5 max-[359px]:px-2 py-2 text-left transition-colors duration-150 hover:bg-[#E3EBDD]/65 active:scale-[0.98] cursor-pointer',
+      'si-hover-lift flex min-h-[48px] min-w-0 items-center gap-2 rounded-[16px] border border-[#D8DED0] bg-[#FBFAF4] px-2.5 py-1.5 text-left shadow-[0_3px_12px_rgba(18,61,44,0.045)] transition-colors duration-150 hover:bg-[#E3EBDD]/55 active:scale-[0.98] cursor-pointer',
       className,
     )}
   >
-    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[12px] bg-[#E3EBDD] text-[#0B2B1E]">
-      {illustration ? (
-        <img
-          src={illustration}
-          alt=""
-          aria-hidden="true"
-          className="h-7 w-7 object-contain"
-        />
-      ) : (
-        icon
-      )}
-    </span>
-    <span className="truncate text-[13.5px] max-[359px]:text-[12.5px] font-semibold text-[#18241E]">
+    {illustration ? (
+      <img
+        src={illustration}
+        alt=""
+        aria-hidden="true"
+        className="h-[36px] w-[36px] min-[380px]:h-[40px] min-[380px]:w-[40px] shrink-0 object-contain"
+      />
+    ) : (
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[12px] bg-[#E3EBDD] text-[#0B2B1E]">
+        {icon}
+      </span>
+    )}
+    <span className="min-w-0 text-[13.5px] min-[380px]:text-[14px] font-semibold leading-tight text-[#1C2921]">
       {label}
     </span>
   </button>

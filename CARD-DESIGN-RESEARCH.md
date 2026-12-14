@@ -61,3 +61,20 @@ Before selecting final production implementations (Emil Kowalski `prototype` met
 1. **Direction 1 — Text Rubric Card (`Incumbent`):** Plain ivory box with small generic SVG. *Cost:* Fails to show *what* domain work was built.
 2. **Direction 2 — Dark Portfolio Gallery:** Heavy dark glass card everywhere. *Cost:* Competes with dark active learning cards.
 3. **Direction 3 — Neutral Editorial Showcase (`Winner`):** Crisp `16:10` domain project mockup (`UI/UX Mobile Case Study`, `AI/ML Evaluation Pipeline`, or `Web App Tracker`), project title, domain label, up to 2 tech chips, and single non-colour-only submission/review status badge (`Brief`, `Submit`, `Review`).
+
+---
+
+## 4. V10 Home Visual Refresh Research & Prototype Evaluation (Dec 2026)
+
+### A. External References Inspected
+- **Mobbin & Material Design (`mobbin.com` / `material.io` home dashboards):** Studied mobile learning & productivity home dashboards combining a high-contrast focal card, a compact 2×2 neutral quick-action launcher, and scannable horizontal course/event rows on neutral ivory/stone surfaces.
+- **Refero, Origin UI & shadcn/ui (`refero.design`, `originui.com`, `ui.shadcn.com`):** Verified accessible `<button>` / anchor card structures using neutral `--card` borders, clean multi-line wrapping without `truncate` mid-word ellipses, `object-contain` for transparent product renders, and single directional arrow cues (`aria-hidden="true"`).
+- **Transitions.dev & 60fps.design (`transitions.dev`, `60fps.design`):** Applied subtle `150–200ms` ease-out press/image zoom (`scale-[1.06] -> 1.08`) without continuous looping mascot/icon animations on Home tiles.
+
+### B. Home Prototype Comparison (`prototype` skill)
+1. **Quick-Access Tiles (`QuickAccessTile`):**
+   - *Variant A (Encased Icon Box):* Square tinted badge wrapper around small icon + label. Rejected because the extra box shrank the 3D silhouettes and squeezed horizontal label space on `360×800` and `1366×768`.
+   - *Variant B (Direct Transparent 3D Render on Ivory — Chosen):* Places the `512×512` `RGBA` 3D renders (`internships-suitcase.webp`, `projects-layers.webp`, `events-calendar.webp`, `certificates-credential.webp`) directly on warm `#FBFAF4` tiles (`object-contain`), giving clean `>= 48px` targets with zero `"Internshi..."` or `"Certifica..."` truncation.
+2. **Recommended Track & Upcoming Event Cards:**
+   - *Variant A (Minimal 46px Square Thumb):* Too small to read the 3D AI processor chip (`ai-ml-lab.webp`) or gold infinity trophy (`skillinf-build-sprint.webp`).
+   - *Variant B (`82–88 × 62–66px` Cropped Product Panel — Chosen):* Pairs an `82–88px` framed product render panel (`scale-[1.06]` trimming source corner hairlines while keeping full AI chip / trophy intact) with full natural wrapping (`AI & Machine Learning`, `8 weeks`, `"Build, train and evaluate models."`), single arrow affordance, and `undefined` neutral `Sparkles` fallback for unmapped domains.

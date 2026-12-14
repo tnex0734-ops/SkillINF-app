@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Bookmark, ChevronRight } from 'lucide-react';
+import { ArrowRight, Bookmark, ChevronRight, Sparkles } from 'lucide-react';
 import { CardMedia, CardShell } from '@/components/cards/CardShell';
 import { Button, StatusBadge } from '@/components/ui/Primitives';
 import { getDomainCardArt } from '@/data/assets';
@@ -190,56 +190,81 @@ export const InternshipListItem: React.FC<InternshipListItemProps> = ({
   reducedMotion = false,
   compactHome = false,
 }) => {
-  const artUrl = imageSrc ?? getDomainCardArt(program.domain);
+  const artUrl = compactHome ? imageSrc : imageSrc ?? getDomainCardArt(program.domain);
+
+  if (compactHome) {
+    return (
+      <CardShell
+        variant="neutral"
+        interactive
+        className="rounded-[20px] border-[#D8DED0] bg-[#FBFAF4] shadow-[0_4px_18px_rgba(18,61,44,0.05)]"
+      >
+        <button
+          type="button"
+          onClick={onOpen}
+          className="group flex min-w-0 w-full items-center gap-2.5 p-2.5 text-left active:scale-[0.99] cursor-pointer"
+        >
+          <div className="grid h-[62px] w-[82px] min-[380px]:h-[66px] min-[380px]:w-[88px] shrink-0 place-items-center overflow-hidden rounded-[14px] bg-[#E9EFE3]">
+            {artUrl ? (
+              <img
+                src={artUrl}
+                alt={`${program.domain} artwork`}
+                className="h-full w-full object-cover object-center scale-[1.06] transition-transform duration-200 ease-out group-hover:scale-[1.08]"
+              />
+            ) : (
+              <Sparkles className="h-5 w-5 text-[#174832]" aria-hidden="true" />
+            )}
+          </div>
+
+          <div className="min-w-0 flex-1 space-y-0.5">
+            <div className="flex min-w-0 items-start justify-between gap-2">
+              <h3 className="min-w-0 text-[14px] font-semibold leading-[1.2] text-[#1C2921]">
+                {program.title.replace(/\s+Track$/, '')}
+              </h3>
+              <span className="shrink-0 rounded-full bg-[#E7EDDF] px-2 py-0.5 text-[12px] font-medium leading-none text-[#31543D]">
+                {program.durationWeeks} weeks
+              </span>
+            </div>
+            <p className="text-[12.5px] leading-[1.35] text-[#66736A]">
+              {description ?? program.outcome}
+            </p>
+          </div>
+
+          <ArrowRight className="h-4 w-4 shrink-0 text-[#31543D]" aria-hidden="true" />
+        </button>
+      </CardShell>
+    );
+  }
 
   return (
-    <CardShell variant="neutral" interactive className={compactHome ? 'rounded-[18px]' : ''}>
+    <CardShell variant="neutral" interactive>
       <button
         type="button"
         onClick={onOpen}
-        className={
-          compactHome
-            ? 'group flex w-full items-center gap-2 px-2.5 py-2 text-left active:scale-[0.99] cursor-pointer'
-            : 'group flex w-full items-center gap-3.5 p-3 text-left active:scale-[0.99] cursor-pointer'
-        }
+        className="group flex w-full items-center gap-3.5 p-3 text-left active:scale-[0.99] cursor-pointer"
       >
         <CardMedia
-          src={artUrl}
-          alt={compactHome ? '' : `${program.domain} illustration`}
+          src={artUrl ?? getDomainCardArt(program.domain)}
+          alt={`${program.domain} illustration`}
           aspect="thumb"
           reducedMotion={reducedMotion}
-          className={compactHome ? 'h-[44px] w-[46px] rounded-[12px]' : undefined}
         />
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-1.5">
-            <h3
-              className={
-                compactHome
-                  ? 'truncate text-[13px] font-semibold tracking-[-0.015em] text-[#18241E]'
-                  : 'truncate text-[14px] font-semibold text-[#0B2B1E]'
-              }
-            >
-              {compactHome ? program.title.replace(/\s+Track$/, '') : program.title}
+            <h3 className="truncate text-[14px] font-semibold text-[#0B2B1E]">
+              {program.title}
             </h3>
-            <span
-              className={
-                compactHome
-                  ? 'font-mono-num shrink-0 rounded-full bg-[#E3EBDD] px-1.5 py-0.5 text-[12px] font-semibold text-[#174832]'
-                  : 'font-mono-num shrink-0 rounded-full bg-[#E3EBDD] px-2 py-0.5 text-[12px] font-semibold text-[#174832]'
-              }
-            >
+            <span className="font-mono-num shrink-0 rounded-full bg-[#E2EBDD] px-2 py-0.5 text-[12px] font-semibold text-[#0B2B1E]">
               {program.durationWeeks} wks
             </span>
           </div>
-          <p className="mt-0.5 truncate text-[12px] text-[#536258]">
+          <p className="mt-0.5 truncate text-[12px] text-[#435247]">
             {description ?? program.outcome}
           </p>
         </div>
 
-        {!compactHome && (
-          <ChevronRight className="h-4 w-4 shrink-0 text-[#536258]" aria-hidden="true" />
-        )}
+        <ChevronRight className="h-4 w-4 shrink-0 text-[#536258]" aria-hidden="true" />
       </button>
     </CardShell>
   );

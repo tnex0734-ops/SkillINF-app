@@ -28,3 +28,18 @@ All card artwork assets live under `public/assets/cards/` in compressed `800×45
 
 - **Connect Peer Cards (`src/components/ConnectScreens.tsx`):** Continues using `MOTIF_ASSETS.petalFrame` (`/assets/motifs/petal-frame.svg`) + monogram medallions inside the 5-card discovery stack (`ConnectProfileCard`).
 - **Official Skillinf Logo & Infi Mascot:** Preserved unmodified (`public/assets/brand/skillinf-original-logo.{png,webp}`, `public/assets/mascot/poses/`, `public/assets/mascot/guide-cloud/`).
+
+---
+
+## 4. V10 Home Visual Refresh Assets (`public/assets/quick-access/` & `public/assets/home-covers/`)
+
+| Asset Path (App WebP) | Source / Alt Formats Preserved | Dimensions / Mode | Intended Home Placement & Fit |
+|---|---|---|---|
+| `quick-access/internships-suitcase.webp` | `.png`, `.jpg` | `512×512` `RGBA` | Home `Internships` quick-access tile (`object-contain`, transparent ground) |
+| `quick-access/projects-layers.webp` | `.png`, `.jpg` | `512×512` `RGBA` | Home `Projects` quick-access tile (`object-contain`, transparent ground) |
+| `quick-access/events-calendar.webp` | `.png`, `.jpg` | `512×512` `RGBA` | Home `Events` quick-access tile (`object-contain`, transparent ground) |
+| `quick-access/certificates-credential.webp` | `.png`, `.jpg` | `512×512` `RGBA` | Home `Certificates` quick-access tile (`object-contain`, transparent ground) |
+| `home-covers/ai-ml-lab.webp` | `.png`, `.jpg`, `.svg` | `864×585` `RGB` | `Recommended track` (`AI & ML`) art panel (`82–88 × 62–66px`, warm ivory card) |
+| `home-covers/ui-ux-studio.webp` | `.png`, `.jpg`, `.svg` | `810×570` `RGB` | `ActiveLearningCard` (`compactHome`) / dynamic `UI/UX Design` recommendation |
+| `home-covers/web-development-lab.webp` | `.png`, `.jpg`, `.svg` | `1200×720` `RGBA` | Dynamic `Web Development` recommendation cover |
+| `home-covers/skillinf-build-sprint.webp` | `.png`, `.jpg`, `.svg` | `726×666` `RGB` | `Upcoming event` (`Skillinf Build Sprint`) 3D gold trophy art panel |

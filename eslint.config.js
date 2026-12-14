@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', '.agents', 'skillinf_design_handoff', 'skillinf_visual_handoff_v5'] },
+  { ignores: ['dist', '.agents', 'skillinf_design_handoff', 'skillinf_visual_handoff_v5', 'skillinf_onboarding_home_asset_pack', 'skillinf_home_visual_refresh_v2'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

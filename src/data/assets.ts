@@ -195,10 +195,10 @@ export const EXPERIENCE_LEVEL_OPTIONS: ExperienceLevelOption[] = [
 ];
 
 export const QUICK_ACCESS_ICON_ASSETS = {
-  internships: '/assets/quick-access/internships.svg',
-  projects: '/assets/quick-access/projects.svg',
-  events: '/assets/quick-access/events.svg',
-  certificates: '/assets/quick-access/certificates.svg',
+  internships: '/assets/quick-access/internships-suitcase.webp',
+  projects: '/assets/quick-access/projects-layers.webp',
+  events: '/assets/quick-access/events-calendar.webp',
+  certificates: '/assets/quick-access/certificates-credential.webp',
 } as const;
 
 export const HOME_COVER_ASSETS = {
@@ -208,9 +208,13 @@ export const HOME_COVER_ASSETS = {
   buildSprint: '/assets/home-covers/skillinf-build-sprint.webp',
 } as const;
 
-export function getHomeTrackCover(domain: DomainTag): string {
+/**
+ * Maps matching domains to dedicated Home studio/lab artwork; returns undefined
+ * for domains without a bespoke cover so unrelated imagery is never substituted.
+ */
+export function getHomeTrackCover(domain: DomainTag): string | undefined {
   if (domain === 'AI & ML') return HOME_COVER_ASSETS.aiMlLab;
   if (domain === 'UI/UX Design') return HOME_COVER_ASSETS.uiUxStudio;
   if (domain === 'Web Development') return HOME_COVER_ASSETS.webDevLab;
-  return getDomainCardArt(domain);
+  return undefined;
 }

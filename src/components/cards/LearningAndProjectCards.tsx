@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { CardMedia, CardShell } from '@/components/cards/CardShell';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { Button, ProgressBar, StatusBadge } from '@/components/ui/Primitives';
-import { CARD_ART_ASSETS, getProjectCardArt } from '@/data/assets';
+import { CARD_ART_ASSETS, getProjectCardArt, HOME_COVER_ASSETS } from '@/data/assets';
 import type { DomainTag } from '@/types/skillinf';
 
 /* ------------------------ C1. Active Learning Card ------------------------ */
@@ -51,13 +51,24 @@ export const ActiveLearningCard: React.FC<ActiveLearningCardProps> = ({
         )}
       </div>
 
-      <InfiCharacter
-        pose="working"
-        size={compactHome ? 'xs' : 'sm'}
-        ambient="idle"
-        reducedMotion={reducedMotion}
-        decorative
-      />
+      {compactHome ? (
+        <div className="h-[38px] w-[52px] shrink-0 overflow-hidden rounded-[10px] border border-[#DDF69C]/22 bg-[#0F402B]">
+          <img
+            src={HOME_COVER_ASSETS.uiUxStudio}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+      ) : (
+        <InfiCharacter
+          pose="working"
+          size="sm"
+          ambient="idle"
+          reducedMotion={reducedMotion}
+          decorative
+        />
+      )}
     </div>
 
     <div className={compactHome ? 'mt-2.5 flex items-center gap-3' : 'mt-3'}>

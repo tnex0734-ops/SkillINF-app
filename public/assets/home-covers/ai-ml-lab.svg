@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8F6EE"/><stop offset="1" stop-color="#E8EDDF"/>
+  </linearGradient>
+  <linearGradient id="forest" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#236748"/><stop offset=".55" stop-color="#0F4B31"/><stop offset="1" stop-color="#092D20"/>
+  </linearGradient>
+  <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E3F69D"/><stop offset=".45" stop-color="#B9E84C"/><stop offset="1" stop-color="#6FAF36"/>
+  </linearGradient>
+  <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFDF3"/><stop offset="1" stop-color="#DCE5D1"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8F9EE"/><stop offset=".45" stop-color="#B7C7B5"/><stop offset="1" stop-color="#667D6C"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFE8A3"/><stop offset=".45" stop-color="#E6B94C"/><stop offset="1" stop-color="#A87920"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#C9EF72" stop-opacity=".5"/><stop offset="1" stop-color="#B9E84C" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="24"/>
+    <feOffset dy="24"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".20"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softshadow" x="-40%" y="-40%" width="180%" height="200%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+    <feOffset dy="12"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="2" fill="#6D9C69" opacity=".20"/>
+  </pattern>
+</defs>
+<rect width="1200" height="720" rx="46" fill="url(#bg)"/>
+<circle cx="970" cy="130" r="300" fill="url(#glow)"/>
+<circle cx="170" cy="620" r="230" fill="url(#glow)" opacity=".55"/>
+
+<!-- quiet layered background -->
+<path d="M0 560C210 485 300 660 520 610C735 560 930 455 1200 520V720H0Z" fill="#DCE8D5" opacity=".64"/>
+<circle cx="890" cy="180" r="210" fill="#D5EBAA" opacity=".28"/>
+<ellipse cx="620" cy="528" rx="315" ry="76" fill="#0B3323" opacity=".20" filter="url(#shadow)"/>
+<!-- isometric platform: side volume -->
+<g filter="url(#shadow)">
+ <path d="M300 330L620 164L940 330L620 500Z" fill="#0C3525"/>
+ <path d="M300 330L300 408L620 580L620 500Z" fill="#0C4B30"/>
+ <path d="M620 500L940 330L940 410L620 580Z" fill="#082B1F"/>
+ <path d="M300 330L620 164L940 330L620 500Z" fill="url(#metal)" stroke="#F8F7ED" stroke-width="5"/>
+ <path d="M350 330L620 190L890 330L620 470Z" fill="url(#forest)" stroke="#A4C47F" stroke-width="5"/>
+ <path d="M405 330L620 220L835 330L620 440Z" fill="#1A6541" stroke="#D5EDAA" stroke-width="4"/>
+ <!-- pin rows -->
+ <g stroke="url(#gold)" stroke-width="14" stroke-linecap="round">
+  <path d="M355 369L330 382M405 395L380 408M455 422L430 435M505 448L480 461"/>
+  <path d="M570 483L570 523M620 508L620 548M670 483L670 523"/>
+  <path d="M735 449L760 462M785 422L810 435M835 395L860 408M885 369L910 382"/>
+ </g>
+ <!-- raised chip: lower layers -->
+ <path d="M430 302L620 203L810 302L620 403Z" fill="#082E20"/>
+ <path d="M430 302L430 352L620 453L620 403Z" fill="#0C4A30"/>
+ <path d="M620 403L810 302L810 352L620 453Z" fill="#08291D"/>
+ <!-- gold rim -->
+ <path d="M430 302L620 203L810 302L620 403Z" fill="url(#gold)" stroke="#FFF1C8" stroke-width="4"/>
+ <path d="M448 302L620 212L792 302L620 393Z" fill="url(#forest)" stroke="#B9E84C" stroke-width="5"/>
+ <!-- beveled raised package -->
+ <path d="M485 296L620 226L755 296L620 367Z" fill="#082C20"/>
+ <path d="M485 296L485 330L620 402L620 367Z" fill="#15583A"/>
+ <path d="M620 367L755 296L755 330L620 402Z" fill="#06261B"/>
+ <path d="M485 296L620 226L755 296L620 367Z" fill="url(#lime)" stroke="#F6F9D9" stroke-width="4"/>
+ <path d="M515 296L620 241L725 296L620 351Z" fill="#10442D" stroke="#D6F49B" stroke-width="4"/>
+ <!-- neural circuit on top -->
+ <g stroke="#B9E84C" stroke-width="7" fill="none" stroke-linecap="round">
+   <path d="M566 284L620 312L674 284M620 312L620 337M566 284L566 266M674 284L674 266"/>
+ </g>
+ <g fill="#FFF8DB" stroke="#9ACB50" stroke-width="4">
+   <circle cx="566" cy="266" r="10"/><circle cx="674" cy="266" r="10"/>
+   <circle cx="566" cy="284" r="11"/><circle cx="620" cy="312" r="13"/>
+   <circle cx="674" cy="284" r="11"/><circle cx="620" cy="337" r="9"/>
+ </g>
+ <!-- gloss stripe -->
+ <path d="M475 282L620 207L748 274" fill="none" stroke="#F8FBE9" stroke-width="7" opacity=".48" stroke-linecap="round"/>
+</g>
+<!-- orbiting signal nodes -->
+<g stroke="#78A866" stroke-width="5" fill="none" opacity=".75">
+ <path d="M250 198L370 250L430 222M820 190L950 140L1030 205M850 500L980 465"/>
+</g>
+<g fill="url(#lime)" stroke="#F8F6EE" stroke-width="6">
+ <circle cx="250" cy="198" r="18"/><circle cx="370" cy="250" r="11"/>
+ <circle cx="1030" cy="205" r="17"/><circle cx="950" cy="140" r="11"/>
+ <circle cx="980" cy="465" r="13"/>
+</g>
+<!-- small floating tiles -->
+<g filter="url(#softshadow)">
+ <path d="M190 410L230 389L270 410L230 431Z" fill="url(#lime)"/>
+ <path d="M190 410V450L230 471V431Z" fill="#2A8051"/>
+ <path d="M230 431L270 410V450L230 471Z" fill="#0B3A28"/>
+ <path d="M940 540L975 522L1010 540L975 558Z" fill="url(#metal)"/>
+ <path d="M940 540V575L975 593V558Z" fill="#1B5C3D"/>
+ <path d="M975 558L1010 540V575L975 593Z" fill="#092F21"/>
+</g>
+</svg>

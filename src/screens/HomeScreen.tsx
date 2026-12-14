@@ -43,7 +43,7 @@ export const HomeScreen: React.FC = () => {
   const recommendedCover = getHomeTrackCover(recommendedTrack.domain);
   const recommendedOutcome =
     recommendedTrack.domain === 'AI & ML'
-      ? 'ML pipeline & model evaluation'
+      ? 'Build, train and evaluate models.'
       : recommendedTrack.outcome;
   const isEventRegistered = registeredEventIds.includes(featuredEvent.id);
 
