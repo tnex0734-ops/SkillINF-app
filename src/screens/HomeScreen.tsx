@@ -1,16 +1,15 @@
 import React from 'react';
 import {
-  Award,
-  BriefcaseBusiness,
-  CalendarDays,
-  FolderKanban,
-} from 'lucide-react';
-import {
   ActiveLearningCard,
   EventCard,
   InternshipListItem,
   QuickAccessTile,
 } from '@/components/cards';
+import {
+  getHomeTrackCover,
+  HOME_COVER_ASSETS,
+  QUICK_ACCESS_ICON_ASSETS,
+} from '@/data/assets';
 import { SAMPLE_EVENTS, INTERNSHIP_PROGRAMS } from '@/data/mockData';
 import { useAppState } from '@/state/AppStateContext';
 
@@ -35,7 +34,17 @@ export const HomeScreen: React.FC = () => {
     lessons.find((l) => l.status === 'current') ?? lessons[lessons.length - 1];
 
   const featuredEvent = SAMPLE_EVENTS[0];
-  const recommendedTrack = INTERNSHIP_PROGRAMS[1];
+  const preferredInterest =
+    student.interests.includes('AI & ML')
+      ? 'AI & ML'
+      : student.interests.find((d) => d !== 'UI/UX Design') ?? student.interests[0] ?? 'AI & ML';
+  const recommendedTrack =
+    INTERNSHIP_PROGRAMS.find((p) => p.domain === preferredInterest) ?? INTERNSHIP_PROGRAMS[1];
+  const recommendedCover = getHomeTrackCover(recommendedTrack.domain);
+  const recommendedOutcome =
+    recommendedTrack.domain === 'AI & ML'
+      ? 'ML pipeline & model evaluation'
+      : recommendedTrack.outcome;
   const isEventRegistered = registeredEventIds.includes(featuredEvent.id);
 
   const initials = student.name
@@ -80,7 +89,7 @@ export const HomeScreen: React.FC = () => {
           />
         </section>
 
-        {/* 3. Four Quick-Access Destinations (Icon + Heading only) */}
+        {/* 3. Four Quick-Access Destinations (Custom 3D Icons + Headings only) */}
         <section aria-label="Quick access">
           <h2 className="text-[14px] font-semibold text-[#0B2B1E]">
             Quick access
@@ -89,29 +98,29 @@ export const HomeScreen: React.FC = () => {
             {[
               {
                 label: 'Internships',
-                Icon: BriefcaseBusiness,
+                illustration: QUICK_ACCESS_ICON_ASSETS.internships,
                 onClick: () => navigate('internship-results'),
               },
               {
                 label: 'Projects',
-                Icon: FolderKanban,
+                illustration: QUICK_ACCESS_ICON_ASSETS.projects,
                 onClick: () => navigate('project-brief'),
               },
               {
                 label: 'Events',
-                Icon: CalendarDays,
+                illustration: QUICK_ACCESS_ICON_ASSETS.events,
                 onClick: () => navigate('events'),
               },
               {
                 label: 'Certificates',
-                Icon: Award,
+                illustration: QUICK_ACCESS_ICON_ASSETS.certificates,
                 onClick: () => navigate('certificates'),
               },
-            ].map(({ label, Icon, onClick }) => (
+            ].map(({ label, illustration, onClick }) => (
               <QuickAccessTile
                 key={label}
                 label={label}
-                icon={<Icon className="h-4 w-4" aria-hidden="true" />}
+                illustration={illustration}
                 onClick={onClick}
               />
             ))}
@@ -126,7 +135,8 @@ export const HomeScreen: React.FC = () => {
           <div className="mt-1.5">
             <InternshipListItem
               program={recommendedTrack}
-              description="ML pipeline & model evaluation"
+              description={recommendedOutcome}
+              imageSrc={recommendedCover}
               onOpen={() => navigate('internship-detail', recommendedTrack.id)}
               reducedMotion={reducedMotion}
               compactHome
@@ -134,7 +144,7 @@ export const HomeScreen: React.FC = () => {
           </div>
         </section>
 
-        {/* 5. Upcoming Event (Compact Elevated Card with Artwork) */}
+        {/* 5. Upcoming Event (Compact Image-Led Soft Mint Card) */}
         <section aria-label="Upcoming event">
           <h2 className="text-[14px] font-semibold text-[#0B2B1E]">
             Upcoming event
@@ -143,6 +153,7 @@ export const HomeScreen: React.FC = () => {
             <EventCard
               event={featuredEvent}
               registered={isEventRegistered}
+              coverSrc={HOME_COVER_ASSETS.buildSprint}
               onOpen={() => navigate('event-detail', featuredEvent.id)}
               reducedMotion={reducedMotion}
               compactHome

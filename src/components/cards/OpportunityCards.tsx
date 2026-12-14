@@ -176,6 +176,7 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
 interface InternshipListItemProps {
   program: InternshipProgram;
   description?: string;
+  imageSrc?: string;
   onOpen: () => void;
   reducedMotion?: boolean;
   compactHome?: boolean;
@@ -184,11 +185,12 @@ interface InternshipListItemProps {
 export const InternshipListItem: React.FC<InternshipListItemProps> = ({
   program,
   description,
+  imageSrc,
   onOpen,
   reducedMotion = false,
   compactHome = false,
 }) => {
-  const artUrl = getDomainCardArt(program.domain);
+  const artUrl = imageSrc ?? getDomainCardArt(program.domain);
 
   return (
     <CardShell variant="neutral" interactive className={compactHome ? 'rounded-[18px]' : ''}>
@@ -197,16 +199,16 @@ export const InternshipListItem: React.FC<InternshipListItemProps> = ({
         onClick={onOpen}
         className={
           compactHome
-            ? 'group flex w-full items-center gap-2.5 px-2.5 py-2 text-left active:scale-[0.99] cursor-pointer'
+            ? 'group flex w-full items-center gap-2 px-2.5 py-2 text-left active:scale-[0.99] cursor-pointer'
             : 'group flex w-full items-center gap-3.5 p-3 text-left active:scale-[0.99] cursor-pointer'
         }
       >
         <CardMedia
           src={artUrl}
-          alt={`${program.domain} illustration`}
+          alt={compactHome ? '' : `${program.domain} illustration`}
           aspect="thumb"
           reducedMotion={reducedMotion}
-          className={compactHome ? 'h-[46px] w-[48px] rounded-[12px]' : undefined}
+          className={compactHome ? 'h-[46px] w-[52px] rounded-[12px]' : undefined}
         />
 
         <div className="min-w-0 flex-1">
@@ -214,17 +216,17 @@ export const InternshipListItem: React.FC<InternshipListItemProps> = ({
             <h3
               className={
                 compactHome
-                  ? 'truncate text-[13px] font-semibold text-[#0B2B1E]'
+                  ? 'truncate text-[13px] font-semibold text-[#18241E]'
                   : 'truncate text-[14px] font-semibold text-[#0B2B1E]'
               }
             >
               {compactHome ? program.title.replace(/\s+Track$/, '') : program.title}
             </h3>
-            <span className="font-mono-num shrink-0 rounded-full bg-[#E2EBDD] px-2 py-0.5 text-[12px] font-semibold text-[#0B2B1E]">
+            <span className="font-mono-num shrink-0 rounded-full bg-[#E3EBDD] px-2 py-0.5 text-[12px] font-semibold text-[#174832]">
               {program.durationWeeks} wks
             </span>
           </div>
-          <p className="mt-0.5 truncate text-[12px] text-[#435247]">
+          <p className="mt-0.5 truncate text-[12px] text-[#536258]">
             {description ?? program.outcome}
           </p>
         </div>

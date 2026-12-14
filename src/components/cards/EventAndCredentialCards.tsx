@@ -11,6 +11,7 @@ import { cn } from '@/utils/cn';
 interface EventCardProps {
   event: SkillinfEvent;
   registered?: boolean;
+  coverSrc?: string;
   onOpen: () => void;
   compactHome?: boolean;
   reducedMotion?: boolean;
@@ -19,30 +20,31 @@ interface EventCardProps {
 export const EventCard: React.FC<EventCardProps> = ({
   event,
   registered = false,
+  coverSrc,
   onOpen,
   compactHome = false,
   reducedMotion = false,
 }) => {
-  const artUrl = getEventCardArt(event.category);
+  const artUrl = coverSrc ?? getEventCardArt(event.category);
 
   if (compactHome) {
     return (
-      <CardShell variant="image-led" interactive className="rounded-[18px]">
+      <CardShell variant="soft" interactive className="rounded-[18px]">
         <button
           type="button"
           onClick={onOpen}
-          className="group flex w-full items-center gap-2.5 px-2.5 py-2 text-left active:scale-[0.99] cursor-pointer"
+          className="group flex w-full items-center gap-2 px-2.5 py-2 text-left active:scale-[0.99] cursor-pointer"
         >
           <CardMedia
             src={artUrl}
-            alt={`${event.category} visual`}
+            alt=""
             aspect="thumb"
             reducedMotion={reducedMotion}
-            className="h-[46px] w-[48px] rounded-[12px]"
+            className="h-[46px] w-[54px] rounded-[12px]"
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="truncate text-[13.5px] font-semibold text-[#0B2B1E]">
+              <h3 className="truncate text-[13.5px] font-semibold text-[#18241E]">
                 {event.title}
               </h3>
               {registered && <StatusBadge tone="success">Registered</StatusBadge>}
@@ -50,7 +52,7 @@ export const EventCard: React.FC<EventCardProps> = ({
             <p className="mt-0.5 truncate text-[12px] text-[#435247]">
               Weekend Sprint · {event.mode}
             </p>
-            <p className="mt-0.5 truncate text-[12px] font-medium text-[#1D6844]">
+            <p className="mt-0.5 truncate text-[12px] font-medium text-[#174832]">
               {event.prizeLabel ?? 'Prize details to be announced'}
             </p>
           </div>
@@ -292,13 +294,15 @@ export const ProgressSummaryCard: React.FC<ProgressSummaryCardProps> = ({
 /* ------------------------- H. Quick Access Tile --------------------------- */
 interface QuickAccessTileProps {
   label: string;
-  icon: React.ReactNode;
+  illustration?: string;
+  icon?: React.ReactNode;
   onClick: () => void;
   className?: string;
 }
 
 export const QuickAccessTile: React.FC<QuickAccessTileProps> = ({
   label,
+  illustration,
   icon,
   onClick,
   className,
@@ -307,14 +311,23 @@ export const QuickAccessTile: React.FC<QuickAccessTileProps> = ({
     type="button"
     onClick={onClick}
     className={cn(
-      'si-card-neutral si-hover-lift flex min-h-[48px] items-center gap-2.5 max-[359px]:gap-2 rounded-[16px] px-3 max-[359px]:px-2.5 py-2 text-left active:scale-[0.98] cursor-pointer',
+      'si-card-neutral si-hover-lift flex min-h-[54px] items-center gap-2.5 max-[359px]:gap-2 rounded-[18px] px-2.5 max-[359px]:px-2 py-2 text-left transition-colors duration-150 hover:bg-[#E3EBDD]/65 active:scale-[0.98] cursor-pointer',
       className,
     )}
   >
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E2EBDD] text-[#0B2B1E]">
-      {icon}
+    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[12px] bg-[#E3EBDD] text-[#0B2B1E]">
+      {illustration ? (
+        <img
+          src={illustration}
+          alt=""
+          aria-hidden="true"
+          className="h-7 w-7 object-contain"
+        />
+      ) : (
+        icon
+      )}
     </span>
-    <span className="truncate text-[13.5px] max-[359px]:text-[12.5px] font-semibold text-[#0B2B1E]">
+    <span className="truncate text-[13.5px] max-[359px]:text-[12.5px] font-semibold text-[#18241E]">
       {label}
     </span>
   </button>

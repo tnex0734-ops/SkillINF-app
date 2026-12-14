@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, Eye, EyeOff } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { FeatureDeck } from '@/components/FeatureDeck';
 import { InfiCharacter } from '@/components/InfiCharacter';
+import { ExperienceLevelCard } from '@/components/onboarding/ExperienceLevelCard';
+import { SkillSelectionCard } from '@/components/onboarding/SkillSelectionCard';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SkillinfGrainient } from '@/components/backgrounds/SkillinfGrainient';
-import { Button, FilterChip, FormField } from '@/components/ui/Primitives';
+import { Button, FormField } from '@/components/ui/Primitives';
+import { EXPERIENCE_LEVEL_OPTIONS } from '@/data/assets';
 import { DOMAIN_OPTIONS } from '@/data/mockData';
 import { siDuration, siEase } from '@/motion/presets';
 import { useAppState } from '@/state/AppStateContext';
@@ -360,7 +363,6 @@ export const InterestSetupScreen: React.FC = () => {
   const [step, setStep] = useState<1 | 2>(1);
   const [selectedDomains, setSelectedDomains] = useState<DomainTag[]>(student.interests);
   const [level, setLevel] = useState<ExperienceLevel>(student.experienceLevel);
-  const [goal, setGoal] = useState(student.goal);
 
   const toggleDomain = (domain: DomainTag) => {
     setSelectedDomains((prev) =>
@@ -369,110 +371,88 @@ export const InterestSetupScreen: React.FC = () => {
   };
 
   return (
-    <div className="device-screen flex flex-col bg-[#F3F1E7]">
+    <div className="device-screen flex flex-col bg-[#F5F2E8]">
       <ScreenHeader
         title="Tailor your path"
         subtitle={`Step ${step} of 2`}
         rightSlot={
           <button
             type="button"
-            onClick={() => saveInterests(selectedDomains, goal, level)}
-            className="min-h-[44px] rounded-full px-3 text-[13px] font-semibold text-[#2F6545] hover:bg-[#E3EBDD] cursor-pointer"
+            onClick={() => saveInterests(selectedDomains, '', level)}
+            className="min-h-[44px] rounded-full px-3 text-[13px] font-semibold text-[#1D6844] hover:bg-[#E3EBDD] cursor-pointer"
           >
             Skip
           </button>
         }
       />
-      <div className="device-screen__content device-screen__content--no-nav flex flex-col justify-between px-5 pt-4">
+
+      <div className="device-screen__content flex-1 min-h-0 overflow-y-auto px-4 pt-3 pb-4">
         <motion.div
           key={step}
           initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reducedMotion ? 0.01 : siDuration.route, ease: siEase.smoothOut }}
         >
-          <div className="si-mint-panel flex items-center gap-3 rounded-[22px] p-3.5">
+          <div className="flex items-center gap-3 rounded-[20px] border border-[#D8DED0] bg-[#E3EBDD] px-3.5 py-2.5">
             <InfiCharacter
               pose={step === 1 ? 'thinking' : 'idea'}
-              size="md"
+              size="sm"
               reducedMotion={reducedMotion}
               decorative
             />
-            <p className="text-[13.5px] leading-snug text-[#18251E]">
+            <p className="text-[13px] leading-[1.4] text-[#18241E]">
               {step === 1
-                ? 'Pick domains you want to explore. You can change these anytime.'
-                : 'Tell Infi your starting pace and goal so Explore surfaces better tracks.'}
+                ? 'Pick the domains you want to explore. You can change these anytime.'
+                : 'Tell Infi your starting pace so we can suggest better tracks.'}
             </p>
           </div>
 
           {step === 1 ? (
-            <div className="mt-5">
-              <div className="flex items-center justify-between">
-                <h2 className="si-h3 text-[#143A2B]">
+            <section className="mt-4" aria-label="Domain selection">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-[18px] font-semibold leading-tight text-[#0B2B1E]">
                   Choose domains
                 </h2>
-                <span className="font-mono-num text-[12px] font-semibold text-[#43564A]">
+                <span className="font-mono-num rounded-full bg-[#E3EBDD] px-2.5 py-0.5 text-[12px] font-semibold text-[#174832]">
                   {selectedDomains.length} selected
                 </span>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
+
+              <div className="mt-3 grid grid-cols-2 gap-2.5">
                 {DOMAIN_OPTIONS.map((domain) => (
-                  <FilterChip
+                  <SkillSelectionCard
                     key={domain}
+                    domain={domain}
                     selected={selectedDomains.includes(domain)}
-                    onClick={() => toggleDomain(domain)}
-                  >
-                    {selectedDomains.includes(domain) && (
-                      <Check className="h-3.5 w-3.5 text-[#C9EC50]" aria-hidden="true" />
-                    )}
-                    {domain}
-                  </FilterChip>
+                    onToggle={toggleDomain}
+                    reducedMotion={reducedMotion}
+                  />
                 ))}
               </div>
-            </div>
+            </section>
           ) : (
-            <div className="mt-5 flex flex-col gap-5">
-              <div>
-                <h2 className="si-h3 text-[#143A2B]">
-                  Current experience level
-                </h2>
-                <div className="mt-2.5 flex flex-col gap-2">
-                  {(['Beginner friendly', 'Intermediate', 'Project track'] as ExperienceLevel[]).map(
-                    (opt) => (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setLevel(opt)}
-                        aria-pressed={level === opt}
-                        className={`flex min-h-[48px] items-center justify-between rounded-[16px] border px-4 text-left text-[14.5px] font-semibold cursor-pointer ${
-                          level === opt
-                            ? 'border-[#143A2B] bg-[#143A2B] text-[#F3F1E7]'
-                            : 'border-[#143A2B]/14 bg-[#F8F7F0] text-[#18251E]'
-                        }`}
-                      >
-                        <span>{opt}</span>
-                        {level === opt && (
-                          <Check className="h-4 w-4 text-[#C9EC50]" aria-hidden="true" />
-                        )}
-                      </button>
-                    ),
-                  )}
-                </div>
+            <section className="mt-4" aria-label="Current experience level">
+              <h2 className="text-[18px] font-semibold leading-tight text-[#0B2B1E]">
+                Current experience level
+              </h2>
+              <div className="mt-3 flex flex-col gap-3">
+                {EXPERIENCE_LEVEL_OPTIONS.map((option) => (
+                  <ExperienceLevelCard
+                    key={option.id}
+                    option={option}
+                    selected={level === option.id}
+                    onSelect={setLevel}
+                    reducedMotion={reducedMotion}
+                  />
+                ))}
               </div>
-
-              <FormField id="goal-input" label="Primary learning goal (optional)">
-                <textarea
-                  id="goal-input"
-                  rows={2}
-                  value={goal}
-                  onChange={(e) => setGoal(e.target.value)}
-                  className="w-full rounded-[14px] border border-[#143A2B]/18 bg-[#F8F7F0] p-3 text-[16px] text-[#18251E]"
-                />
-              </FormField>
-            </div>
+            </section>
           )}
         </motion.div>
+      </div>
 
-        <div className="mt-6 flex items-center gap-2.5 pb-2">
+      <footer className="shrink-0 border-t border-[#174832]/10 bg-[#F5F2E8]/96 px-4 pt-3 pb-[calc(16px+env(safe-area-inset-bottom,0px))] backdrop-blur-xs">
+        <div className="flex items-center gap-2.5">
           {step === 2 && (
             <Button variant="secondary" onClick={() => setStep(1)}>
               Back
@@ -487,14 +467,14 @@ export const InterestSetupScreen: React.FC = () => {
             <Button
               variant="primary"
               fullWidth
-              onClick={() => saveInterests(selectedDomains, goal, level)}
+              onClick={() => saveInterests(selectedDomains, '', level)}
             >
               Finish setup
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           )}
         </div>
-      </div>
+      </footer>
     </div>
   );
 };

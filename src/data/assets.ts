@@ -1,4 +1,4 @@
-import type { DomainTag, InfiPose, SkillinfEvent } from '@/types/skillinf';
+import type { DomainTag, ExperienceLevel, InfiPose, SkillinfEvent } from '@/types/skillinf';
 
 export const BRAND_ASSETS = {
   logoWebp: '/assets/brand/skillinf-original-logo.webp',
@@ -158,3 +158,59 @@ export const BACKGROUND_TEXTURES = {
   glossyLoop: '/assets/backgrounds/glossy-infinity-form-reference.webp',
   greenBrush: '/assets/backgrounds/green-brush-texture.webp',
 } as const;
+
+export const DOMAIN_ILLUSTRATION_ASSETS: Record<DomainTag, string> = {
+  'UI/UX Design': '/assets/domains/ui-ux-design.webp',
+  'Web Development': '/assets/domains/web-development.webp',
+  'AI & ML': '/assets/domains/ai-ml.webp',
+  Python: '/assets/domains/python-development.webp',
+  'Data Science': '/assets/domains/data-science.webp',
+  'Data Analytics': '/assets/domains/data-analytics.webp',
+  'Cloud Computing': '/assets/domains/cloud-computing.webp',
+  Cybersecurity: '/assets/domains/cybersecurity.webp',
+};
+
+export interface ExperienceLevelOption {
+  id: ExperienceLevel;
+  description: string;
+  illustration: string;
+}
+
+export const EXPERIENCE_LEVEL_OPTIONS: ExperienceLevelOption[] = [
+  {
+    id: 'Beginner friendly',
+    description: 'Start with the fundamentals and guided practice.',
+    illustration: '/assets/experience-levels/beginner-card.webp',
+  },
+  {
+    id: 'Intermediate',
+    description: 'Build on what you know and solve deeper challenges.',
+    illustration: '/assets/experience-levels/intermediate-card.webp',
+  },
+  {
+    id: 'Project track',
+    description: 'Learn by building practical, portfolio-ready work.',
+    illustration: '/assets/experience-levels/project-track-card.webp',
+  },
+];
+
+export const QUICK_ACCESS_ICON_ASSETS = {
+  internships: '/assets/quick-access/internships.svg',
+  projects: '/assets/quick-access/projects.svg',
+  events: '/assets/quick-access/events.svg',
+  certificates: '/assets/quick-access/certificates.svg',
+} as const;
+
+export const HOME_COVER_ASSETS = {
+  aiMlLab: '/assets/home-covers/ai-ml-lab.webp',
+  uiUxStudio: '/assets/home-covers/ui-ux-studio.webp',
+  webDevLab: '/assets/home-covers/web-development-lab.webp',
+  buildSprint: '/assets/home-covers/skillinf-build-sprint.webp',
+} as const;
+
+export function getHomeTrackCover(domain: DomainTag): string {
+  if (domain === 'AI & ML') return HOME_COVER_ASSETS.aiMlLab;
+  if (domain === 'UI/UX Design') return HOME_COVER_ASSETS.uiUxStudio;
+  if (domain === 'Web Development') return HOME_COVER_ASSETS.webDevLab;
+  return getDomainCardArt(domain);
+}
