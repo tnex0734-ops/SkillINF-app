@@ -1,15 +1,15 @@
 import React, { useMemo, useState } from 'react';
-import { CalendarDays, CheckCircle2, Globe2, Users } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
+import { EventCard, HackathonCard } from '@/components/cards';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Button, FilterChip, StatusBadge } from '@/components/ui/Primitives';
-import { ILLUSTRATION_ASSETS } from '@/data/assets';
 import { SAMPLE_EVENTS } from '@/data/mockData';
 import { useAppState } from '@/state/AppStateContext';
 import type { SkillinfEvent } from '@/types/skillinf';
 
 /* --------------------- 18. Events & Hackathons List --------------------- */
 export const EventsScreen: React.FC = () => {
-  const { goBack, navigate, registeredEventIds } = useAppState();
+  const { goBack, navigate, registeredEventIds, reducedMotion } = useAppState();
   const [category, setCategory] = useState<
     'All' | SkillinfEvent['category']
   >('All');
@@ -32,20 +32,11 @@ export const EventsScreen: React.FC = () => {
       />
 
       <main className="device-screen__content px-4 pt-3">
-        <div className="si-mint-panel flex items-center gap-3 rounded-[22px] p-3.5">
-          <img
-            src={ILLUSTRATION_ASSETS.hackathonEvent}
-            alt=""
-            aria-hidden="true"
-            className="h-16 w-20 shrink-0 rounded-[14px] bg-[#F8F7F0] object-contain p-1"
-          />
-          <div className="min-w-0">
-            <StatusBadge tone="demo">Sample events</StatusBadge>
-            <p className="mt-1.5 text-[13px] leading-snug text-[#18251E]">
-              Dates, deadlines, and formats below are labelled sample content for this
-              prototype.
-            </p>
-          </div>
+        <div className="si-card-soft rounded-[18px] px-4 py-3 text-[13px] leading-snug text-[#435247]">
+          <StatusBadge tone="demo">Sample events</StatusBadge>
+          <p className="mt-1.5">
+            Dates, deadlines, and formats below are labelled sample content for this prototype.
+          </p>
         </div>
 
         <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1">
@@ -61,52 +52,15 @@ export const EventsScreen: React.FC = () => {
         </div>
 
         <div className="mt-3 flex flex-col gap-3 pb-2">
-          {filtered.map((evt) => {
-            const registered = registeredEventIds.includes(evt.id);
-            return (
-              <button
-                key={evt.id}
-                type="button"
-                onClick={() => navigate('event-detail', evt.id)}
-                className="si-ivory-card si-hover-lift rounded-[22px] p-4 text-left cursor-pointer"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <StatusBadge tone="demo">Demo event</StatusBadge>
-                    <span className="rounded-full bg-[#E3EBDD] px-2.5 py-0.5 text-[11px] font-semibold text-[#143A2B]">
-                      {evt.category}
-                    </span>
-                  </div>
-                  {registered && <StatusBadge tone="success">Registered</StatusBadge>}
-                </div>
-
-                <h2 className="font-display mt-2.5 text-[17px] font-bold text-[#143A2B]">
-                  {evt.title}
-                </h2>
-                <p className="mt-1 text-[13.5px] leading-snug text-[#43564A]">
-                  {evt.summary}
-                </p>
-
-                <div className="mt-3 flex flex-wrap gap-3 border-t border-[#143A2B]/8 pt-2.5 text-[12px] font-medium text-[#43564A]">
-                  <span className="inline-flex items-center gap-1">
-                    <CalendarDays className="h-3.5 w-3.5 text-[#2F6545]" aria-hidden="true" />
-                    {evt.dateLabel}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Users className="h-3.5 w-3.5 text-[#2F6545]" aria-hidden="true" />
-                    {evt.teamSize}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Globe2 className="h-3.5 w-3.5 text-[#1D6844]" aria-hidden="true" />
-                    {evt.mode}
-                  </span>
-                </div>
-                <p className="mt-2 text-[12px] font-medium text-[#1D6844]">
-                  {evt.prizeLabel ?? 'Prize details to be announced'}
-                </p>
-              </button>
-            );
-          })}
+          {filtered.map((evt) => (
+            <EventCard
+              key={evt.id}
+              event={evt}
+              registered={registeredEventIds.includes(evt.id)}
+              onOpen={() => navigate('event-detail', evt.id)}
+              reducedMotion={reducedMotion}
+            />
+          ))}
         </div>
       </main>
     </div>
@@ -115,7 +69,8 @@ export const EventsScreen: React.FC = () => {
 
 /* --------------------------- 19. Event Detail --------------------------- */
 export const EventDetailScreen: React.FC<{ eventId?: string }> = ({ eventId }) => {
-  const { goBack, registeredEventIds, toggleRegisterEvent, switchTab } = useAppState();
+  const { goBack, registeredEventIds, toggleRegisterEvent, switchTab, reducedMotion } =
+    useAppState();
   const evt = SAMPLE_EVENTS.find((e) => e.id === eventId) ?? SAMPLE_EVENTS[0];
   const registered = registeredEventIds.includes(evt.id);
 
@@ -129,38 +84,11 @@ export const EventDetailScreen: React.FC<{ eventId?: string }> = ({ eventId }) =
       />
 
       <main className="device-screen__content px-4 pt-3">
-        <div className="si-hero-gloss si-dark-surface rounded-[26px] p-4.5 text-[#F3F1E7]">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge tone="lime">Demo event</StatusBadge>
-            {registered && (
-              <StatusBadge tone="success">Spot reserved (Demo)</StatusBadge>
-            )}
-          </div>
-          <h2 className="si-editorial-h1 mt-2.5 text-[#F5F2E8]">{evt.title}</h2>
-          <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#DDF69C]/90">
-            {evt.summary}
-          </p>
-          <div className="mt-3.5 grid grid-cols-2 gap-2 rounded-[16px] bg-[#F5F2E8]/10 p-3 text-[12px]">
-            <div>
-              <p className="text-[#B9C8B2]">Schedule</p>
-              <p className="font-semibold text-[#F5F2E8]">{evt.dateLabel}</p>
-            </div>
-            <div>
-              <p className="text-[#B9C8B2]">Team size</p>
-              <p className="font-semibold text-[#F5F2E8]">{evt.teamSize}</p>
-            </div>
-            <div>
-              <p className="text-[#B9C8B2]">Format</p>
-              <p className="font-semibold text-[#F5F2E8]">{evt.mode}</p>
-            </div>
-            <div>
-              <p className="text-[#B9C8B2]">Prize pool</p>
-              <p className="font-semibold text-[#DDF69C]">
-                {evt.prizeLabel ?? 'Prize details to be announced'}
-              </p>
-            </div>
-          </div>
-        </div>
+        <HackathonCard
+          event={evt}
+          registered={registered}
+          reducedMotion={reducedMotion}
+        />
 
         <section className="mt-4 flex flex-col gap-3">
           <div className="si-ivory-card rounded-[20px] p-4">

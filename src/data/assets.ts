@@ -1,4 +1,4 @@
-import type { InfiPose } from '@/types/skillinf';
+import type { DomainTag, InfiPose, SkillinfEvent } from '@/types/skillinf';
 
 export const BRAND_ASSETS = {
   logoWebp: '/assets/brand/skillinf-original-logo.webp',
@@ -57,6 +57,53 @@ export const PASSPORT_ASSETS = {
   frontBg: '/assets/passport/mini-passport-front-bg.svg',
   backBg: '/assets/passport/mini-passport-back-bg.svg',
 } as const;
+
+export const CARD_ART_ASSETS = {
+  internships: {
+    'UI/UX Design': '/assets/cards/internships/uiux-design.webp',
+    'AI & ML': '/assets/cards/internships/ai-ml.webp',
+    'Web Development': '/assets/cards/internships/web-dev.webp',
+    Python: '/assets/cards/internships/python-dev.webp',
+    'Data Science': '/assets/cards/internships/data-science.webp',
+    'Data Analytics': '/assets/cards/internships/data-science.webp',
+    'Cloud Computing': '/assets/cards/internships/cloud-computing.webp',
+    Cybersecurity: '/assets/cards/internships/cybersecurity.webp',
+  } satisfies Record<DomainTag, string>,
+  learning: {
+    guidedTracks: '/assets/cards/learning/guided-tracks.webp',
+  },
+  projects: {
+    uiux: '/assets/cards/projects/project-uiux.webp',
+    aiml: '/assets/cards/internships/ai-ml.webp',
+    web: '/assets/cards/internships/web-dev.webp',
+    data: '/assets/cards/internships/data-science.webp',
+  },
+  events: {
+    Hackathons: '/assets/cards/events/hackathon-sprint.webp',
+    Workshops: '/assets/cards/events/feedback-jam.webp',
+    'Feedback Jams': '/assets/cards/events/feedback-jam.webp',
+  } satisfies Record<SkillinfEvent['category'], string>,
+  certificates: {
+    credentialSeal: '/assets/cards/certificates/credential-seal.webp',
+  },
+} as const;
+
+export function getDomainCardArt(domain: DomainTag): string {
+  return CARD_ART_ASSETS.internships[domain] ?? CARD_ART_ASSETS.internships['UI/UX Design'];
+}
+
+export function getEventCardArt(category: SkillinfEvent['category']): string {
+  return CARD_ART_ASSETS.events[category] ?? CARD_ART_ASSETS.events.Hackathons;
+}
+
+export function getProjectCardArt(domain: DomainTag): string {
+  if (domain === 'UI/UX Design') return CARD_ART_ASSETS.projects.uiux;
+  if (domain === 'AI & ML') return CARD_ART_ASSETS.projects.aiml;
+  if (domain === 'Data Science' || domain === 'Data Analytics') {
+    return CARD_ART_ASSETS.projects.data;
+  }
+  return CARD_ART_ASSETS.projects.web;
+}
 
 export interface GlassCoinsPresetConfig {
   colors: [string, string];

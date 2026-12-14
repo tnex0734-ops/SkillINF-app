@@ -1,8 +1,8 @@
 import React from 'react';
 import { Check, CircleDot, Lock, Sparkles } from 'lucide-react';
-import { InfiCharacter } from '@/components/InfiCharacter';
+import { ProgressSummaryCard } from '@/components/cards';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { Button, ProgressBar, StatusBadge } from '@/components/ui/Primitives';
+import { Button } from '@/components/ui/Primitives';
 import { JOURNEY_STAGES } from '@/data/mockData';
 import { useAppState } from '@/state/AppStateContext';
 
@@ -33,28 +33,13 @@ export const DashboardScreen: React.FC = () => {
       />
 
       <main className="device-screen__content px-4 pt-4">
-        <div className="si-mint-panel flex items-center justify-between gap-3 rounded-[22px] p-4">
-          <div className="min-w-0 flex-1">
-            <StatusBadge tone="demo">Sample Progress</StatusBadge>
-            <h2 className="si-editorial-h1 mt-2 text-[#0B2B1E]">
-              You are building Week 2
-            </h2>
-            <p className="mt-0.5 text-[13px] text-[#43564A]">
-              {completedLessons}/{lessons.length} lessons · {completedTasks}/{tasks.length} tasks done
-            </p>
-            <ProgressBar
-              value={Math.round((completedLessons / Math.max(1, lessons.length)) * 100)}
-              className="mt-2.5"
-              reducedMotion={reducedMotion}
-            />
-          </div>
-          <InfiCharacter
-            pose="encourage"
-            size="md"
-            reducedMotion={reducedMotion}
-            decorative
-          />
-        </div>
+        <ProgressSummaryCard
+          badgeLabel="Sample progress"
+          title="You are building Week 2"
+          subtitle={`${completedLessons}/${lessons.length} lessons · ${completedTasks}/${tasks.length} tasks done`}
+          progressPct={Math.round((completedLessons / Math.max(1, lessons.length)) * 100)}
+          reducedMotion={reducedMotion}
+        />
 
         {/* 6-Step Skillinf Path */}
         <section className="mt-5" aria-label="Six-step Skillinf journey">

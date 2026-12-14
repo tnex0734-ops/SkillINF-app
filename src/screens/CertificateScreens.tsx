@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Clock, Copy, Download, Share2, ShieldAlert } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
+import { CertificateMiniCard } from '@/components/cards';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import {
   BottomSheet,
   Button,
-  ProgressBar,
   StatusBadge,
 } from '@/components/ui/Primitives';
-import { ILLUSTRATION_ASSETS } from '@/data/assets';
 import { useAppState } from '@/state/AppStateContext';
 
 /* ----------------------- 24. Certificate Wallet ------------------------- */
@@ -26,66 +25,22 @@ export const CertificateWalletScreen: React.FC = () => {
       />
 
       <main className="device-screen__content px-4 pt-3">
-        <div className="si-mint-panel flex items-center gap-3 rounded-[22px] p-3.5">
-          <img
-            src={ILLUSTRATION_ASSETS.certificateAward}
-            alt=""
-            aria-hidden="true"
-            className="h-16 w-20 shrink-0 rounded-[14px] bg-[#F8F7F0] object-contain p-1"
-          />
-          <div className="min-w-0">
-            <StatusBadge tone="demo">Sample credentials</StatusBadge>
-            <p className="mt-1.5 text-[13px] leading-snug text-[#18251E]">
-              Certificates here preview Skillinf’s completion layout using demo IDs.
-            </p>
-          </div>
+        <div className="si-card-soft rounded-[18px] px-4 py-3 text-[13px] leading-snug text-[#435247]">
+          <StatusBadge tone="demo">Sample credentials</StatusBadge>
+          <p className="mt-1.5">
+            Select any card below to inspect Skillinf’s completion layout using demo IDs.
+          </p>
         </div>
 
-        <div className="mt-4 flex flex-col gap-3 pb-2">
-          {certificates.map((cert) => {
-            const isEarned = cert.status === 'earned-demo';
-            return (
-              <button
-                key={cert.id}
-                type="button"
-                onClick={() => navigate('certificate-detail', cert.id)}
-                className="si-ivory-card si-hover-lift rounded-[22px] p-4 text-left cursor-pointer"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <StatusBadge tone={isEarned ? 'success' : 'warning'}>
-                    {isEarned ? 'Earned (Demo)' : 'In progress'}
-                  </StatusBadge>
-                  <span className="font-mono-num text-[11.5px] font-semibold text-[#43564A]">
-                    {cert.progressPct}%
-                  </span>
-                </div>
-
-                <h2 className="si-editorial-h1 mt-2.5 text-[#0B2B1E]">
-                  {cert.programTitle}
-                </h2>
-                <p className="mt-0.5 text-[13px] text-[#43564A]">
-                  {cert.issuedDateLabel}
-                </p>
-
-                <ProgressBar
-                  value={cert.progressPct}
-                  className="mt-3"
-                  reducedMotion={reducedMotion}
-                />
-
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {cert.skillsVerified.map((sk) => (
-                    <span
-                      key={sk}
-                      className="rounded-full bg-[#E3EBDD] px-2.5 py-0.5 text-[11.5px] font-medium text-[#143A2B]"
-                    >
-                      {sk}
-                    </span>
-                  ))}
-                </div>
-              </button>
-            );
-          })}
+        <div className="mt-3.5 flex flex-col gap-3 pb-2">
+          {certificates.map((cert) => (
+            <CertificateMiniCard
+              key={cert.id}
+              certificate={cert}
+              onOpen={() => navigate('certificate-detail', cert.id)}
+              reducedMotion={reducedMotion}
+            />
+          ))}
         </div>
       </main>
     </div>

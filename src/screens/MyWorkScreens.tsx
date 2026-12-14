@@ -8,11 +8,16 @@ import {
   ChevronRight,
   Clock,
   FileText,
-  FolderKanban,
   Lock,
   Sparkles,
   Upload,
 } from 'lucide-react';
+import {
+  ActiveLearningCard,
+  CardMedia,
+  LearningTrackCard,
+  ProjectShowcaseCard,
+} from '@/components/cards';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import {
@@ -22,8 +27,13 @@ import {
   SectionHeader,
   StatusBadge,
 } from '@/components/ui/Primitives';
-import { ILLUSTRATION_ASSETS } from '@/data/assets';
-import { ACTIVE_MODULES, PROJECT_BRIEF_DATA, SAMPLE_REVIEWS } from '@/data/mockData';
+import { CARD_ART_ASSETS, getProjectCardArt } from '@/data/assets';
+import {
+  ACTIVE_MODULES,
+  INTERNSHIP_PROGRAMS,
+  PROJECT_BRIEF_DATA,
+  SAMPLE_REVIEWS,
+} from '@/data/mockData';
 import { useAppState } from '@/state/AppStateContext';
 
 /* ------------------------- 12. My Work Overview ------------------------- */
@@ -55,48 +65,18 @@ export const MyWorkScreen: React.FC = () => {
       />
 
       <main className="device-screen__content px-4 pt-3">
-        {/* Workspace Progress Panel */}
+        {/* Workspace Active Learning Card */}
         <section aria-label="Current learning workspace">
-          <div className="si-mint-panel rounded-[24px] p-4">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0 flex-1">
-                <StatusBadge tone="demo">Active workspace</StatusBadge>
-                <h2 className="si-editorial-h1 mt-2 text-[#0B2B1E]">
-                  {ACTIVE_MODULES[0].title}
-                </h2>
-                <p className="mt-0.5 text-[13px] text-[#43564A]">
-                  {completedLessons} of {lessons.length} lessons completed
-                </p>
-              </div>
-              <img
-                src={ILLUSTRATION_ASSETS.learningPath}
-                alt=""
-                aria-hidden="true"
-                className="h-14 w-16 shrink-0 rounded-[12px] bg-[#F8F7F0] object-contain p-1"
-              />
-            </div>
-
-            <ProgressBar value={pct} className="mt-3" reducedMotion={reducedMotion} />
-
-            <div className="mt-3.5 flex items-center gap-2">
-              <Button
-                variant="primary"
-                size="sm"
-                className="flex-1"
-                onClick={() => navigate('lesson-detail', currentLesson?.id)}
-              >
-                Continue lesson
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => navigate('learning-module')}
-              >
-                All lessons
-              </Button>
-            </div>
-          </div>
+          <ActiveLearningCard
+            programLabel="Active workspace · Week 2"
+            lessonTitle={ACTIVE_MODULES[0].title}
+            progressPct={pct}
+            progressText={`${completedLessons} of ${lessons.length} lessons completed`}
+            onContinue={() => navigate('lesson-detail', currentLesson?.id)}
+            onSecondaryAction={() => navigate('learning-module')}
+            secondaryLabel="All lessons"
+            reducedMotion={reducedMotion}
+          />
         </section>
 
         {/* Task Checklist */}
@@ -147,77 +127,73 @@ export const MyWorkScreen: React.FC = () => {
           </div>
         </section>
 
-        {/* Project Build & Review Card */}
+        {/* Project Build & Review Showcase Card */}
         <section className="mt-5" aria-label="Project submission and review">
           <SectionHeader title="Project & review" />
-          <div className="si-ivory-card mt-2.5 rounded-[22px] p-4">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <StatusBadge
-                  tone={reviewOutcome === 'approved' ? 'success' : 'warning'}
-                >
-                  {reviewOutcome === 'approved'
-                    ? 'Approved (Sample)'
-                    : '1 update suggested'}
-                </StatusBadge>
-                <h3 className="font-display mt-2 text-[16.5px] font-bold text-[#143A2B]">
-                  {PROJECT_BRIEF_DATA.title}
-                </h3>
-                <p className="mt-0.5 text-[13px] text-[#43564A]">
-                  {PROJECT_BRIEF_DATA.dueLabel}
-                </p>
-              </div>
-              <FolderKanban className="h-5 w-5 shrink-0 text-[#2F6545]" aria-hidden="true" />
-            </div>
-
-            <div className="mt-3.5 grid grid-cols-3 gap-2">
-              <Button
-                variant="secondary"
-                size="sm"
-                className="px-2 text-[12px]"
-                onClick={() => navigate('project-brief')}
-              >
-                Brief
-              </Button>
-              <Button
-                variant="secondary"
-                size="sm"
-                className="px-2 text-[12px]"
-                onClick={() => navigate('project-submission')}
-              >
-                Submit
-              </Button>
-              <Button
-                variant="dark"
-                size="sm"
-                className="px-2 text-[12px]"
-                onClick={() => navigate('review-feedback')}
-              >
-                Review
-              </Button>
-            </div>
+          <div className="mt-2.5">
+            <ProjectShowcaseCard
+              title={PROJECT_BRIEF_DATA.title}
+              domain="UI/UX Design"
+              techStack={['Figma Tokens', 'Mobile Flows']}
+              statusLabel={
+                reviewOutcome === 'approved'
+                  ? 'Approved (Sample)'
+                  : '1 update suggested'
+              }
+              statusTone={reviewOutcome === 'approved' ? 'success' : 'warning'}
+              dueLabel={PROJECT_BRIEF_DATA.dueLabel}
+              reducedMotion={reducedMotion}
+              actions={
+                <div className="grid grid-cols-3 gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="px-2 text-[12px]"
+                    onClick={() => navigate('project-brief')}
+                  >
+                    Brief
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="px-2 text-[12px]"
+                    onClick={() => navigate('project-submission')}
+                  >
+                    Submit
+                  </Button>
+                  <Button
+                    variant="dark"
+                    size="sm"
+                    className="px-2 text-[12px]"
+                    onClick={() => navigate('review-feedback')}
+                  >
+                    Review
+                  </Button>
+                </div>
+              }
+            />
           </div>
         </section>
 
-        {/* Certificate Wallet Entry (Lives inside My Work) */}
+        {/* Certificate Wallet Entry (Warm credential surface so dark green stays selective) */}
         <section className="mt-5 pb-2" aria-label="Certificates">
           <button
             type="button"
             onClick={() => navigate('certificates')}
-            className="si-hero-gloss si-dark-surface flex w-full items-center justify-between gap-3 rounded-[22px] p-4 text-left text-[#F3F1E7] cursor-pointer"
+            className="si-card-credential si-hover-lift flex w-full items-center justify-between gap-3 rounded-[22px] p-4 text-left cursor-pointer"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C9EC50] text-[#0B241A]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0B2B1E] text-[#B9ED49]">
                 <Award className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="si-h4 text-[#F5F2E8]">Certificate Wallet</p>
-                <p className="text-[12.5px] text-[#C4D3BE]">
+                <p className="si-h4 text-[#0B2B1E]">Certificate Wallet</p>
+                <p className="text-[12.5px] text-[#435247]">
                   {earnedCerts} earned (Demo) · {certificates.length - earnedCerts} in progress
                 </p>
               </div>
             </div>
-            <ChevronRight className="h-5 w-5 shrink-0 text-[#D8F36F]" aria-hidden="true" />
+            <ChevronRight className="h-5 w-5 shrink-0 text-[#1D6844]" aria-hidden="true" />
           </button>
         </section>
       </main>
@@ -334,6 +310,21 @@ export const LearningModuleScreen: React.FC = () => {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
+
+        {/* Unstarted Learning Track Card (Clean exploration without 0% bar clutter) */}
+        <section className="mt-5 pb-2" aria-label="Explore next learning track">
+          <SectionHeader title="Explore another guided track" />
+          <div className="mt-2.5">
+            <LearningTrackCard
+              title={INTERNSHIP_PROGRAMS[1].title}
+              description={INTERNSHIP_PROGRAMS[1].outcome}
+              durationWeeks={INTERNSHIP_PROGRAMS[1].durationWeeks}
+              artworkSrc={CARD_ART_ASSETS.learning.guidedTracks}
+              onExplore={() => navigate('internship-detail', INTERNSHIP_PROGRAMS[1].id)}
+              reducedMotion={reducedMotion}
+            />
+          </div>
+        </section>
       </main>
     </div>
   );
@@ -488,24 +479,23 @@ export const ProjectBriefScreen: React.FC = () => {
       />
 
       <main className="device-screen__content px-4 pt-3 pb-28">
-        <div className="si-hero-gloss si-dark-surface rounded-[24px] p-4.5 text-[#F5F2E8]">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <StatusBadge tone="lime">{PROJECT_BRIEF_DATA.dueLabel}</StatusBadge>
-              <h2 className="si-editorial-h1 mt-2.5 text-[#F5F2E8]">
-                {PROJECT_BRIEF_DATA.title}
-              </h2>
-            </div>
-            <img
-              src={ILLUSTRATION_ASSETS.projectBuild}
-              alt=""
-              aria-hidden="true"
-              className="h-14 w-18 shrink-0 rounded-[12px] bg-[#F8F7F0] object-contain p-1"
-            />
+        <div className="si-card-featured si-dark-surface overflow-hidden rounded-[24px] text-[#F5F2E8]">
+          <CardMedia
+            src={getProjectCardArt('UI/UX Design')}
+            alt="UI/UX Design mobile prototype showcase"
+            aspect="compact"
+            badge={
+              <span className="inline-flex items-center rounded-full bg-[#071F16]/82 px-2.5 py-1 text-[11px] font-semibold text-[#DDF69C]">
+                {PROJECT_BRIEF_DATA.dueLabel}
+              </span>
+            }
+          />
+          <div className="p-4">
+            <h2 className="si-h2 text-[#F5F2E8]">{PROJECT_BRIEF_DATA.title}</h2>
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#D4E1CD]">
+              {PROJECT_BRIEF_DATA.scope}
+            </p>
           </div>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-[#D4E1CD]">
-            {PROJECT_BRIEF_DATA.scope}
-          </p>
         </div>
 
         <section className="si-ivory-card mt-4 rounded-[20px] p-4">

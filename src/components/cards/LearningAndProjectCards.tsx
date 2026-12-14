@@ -1,0 +1,221 @@
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { CardMedia, CardShell } from '@/components/cards/CardShell';
+import { InfiCharacter } from '@/components/InfiCharacter';
+import { Button, ProgressBar, StatusBadge } from '@/components/ui/Primitives';
+import { CARD_ART_ASSETS, getProjectCardArt } from '@/data/assets';
+import type { DomainTag } from '@/types/skillinf';
+
+/* ------------------------ C1. Active Learning Card ------------------------ */
+interface ActiveLearningCardProps {
+  programLabel: string;
+  lessonTitle: string;
+  progressPct: number;
+  progressText?: string;
+  onContinue: () => void;
+  onSecondaryAction?: () => void;
+  secondaryLabel?: string;
+  reducedMotion?: boolean;
+  compactHome?: boolean;
+}
+
+export const ActiveLearningCard: React.FC<ActiveLearningCardProps> = ({
+  programLabel,
+  lessonTitle,
+  progressPct,
+  progressText,
+  onContinue,
+  onSecondaryAction,
+  secondaryLabel,
+  reducedMotion = false,
+  compactHome = false,
+}) => (
+  <CardShell
+    variant="featured"
+    className={compactHome ? 'rounded-[20px] px-4 py-3' : 'rounded-[24px] p-4'}
+  >
+    <div className="flex items-start justify-between gap-2.5">
+      <div className="min-w-0 flex-1">
+        <p className="text-[12px] font-semibold text-[#DDF69C]">{programLabel}</p>
+        <h2
+          className={
+            compactHome
+              ? 'mt-1 text-[15px] font-semibold leading-snug text-[#F5F2E8]'
+              : 'si-h2 mt-1.5 text-[#F5F2E8]'
+          }
+        >
+          {lessonTitle}
+        </h2>
+        {progressText && !compactHome && (
+          <p className="mt-1 text-[12.5px] text-[#C7D8C0]">{progressText}</p>
+        )}
+      </div>
+
+      <InfiCharacter
+        pose="working"
+        size={compactHome ? 'xs' : 'sm'}
+        ambient="idle"
+        reducedMotion={reducedMotion}
+        decorative
+      />
+    </div>
+
+    <div className={compactHome ? 'mt-2.5 flex items-center gap-3' : 'mt-3'}>
+      <div className="min-w-0 flex-1">
+        <div className="mb-1 flex items-center justify-between text-[12px] text-[#B9C8B2]">
+          <span>Module progress</span>
+          <span className="font-mono-num font-semibold text-[#DDF69C]">
+            {progressPct}%
+          </span>
+        </div>
+        <ProgressBar
+          value={progressPct}
+          dark
+          label={programLabel}
+          reducedMotion={reducedMotion}
+        />
+      </div>
+
+      {compactHome && (
+        <button
+          type="button"
+          onClick={onContinue}
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[#B9ED49] px-3.5 text-[13px] font-semibold text-[#071F16] transition-transform duration-150 active:scale-[0.98] hover:bg-[#CEF378] cursor-pointer"
+        >
+          <span>Continue</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      )}
+    </div>
+
+    {!compactHome && (
+      <div className="mt-3.5 flex items-center gap-2">
+        <Button variant="primary" size="sm" className="flex-1" onClick={onContinue}>
+          Continue lesson
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Button>
+        {onSecondaryAction && secondaryLabel && (
+          <Button variant="secondary" size="sm" onClick={onSecondaryAction}>
+            {secondaryLabel}
+          </Button>
+        )}
+      </div>
+    )}
+  </CardShell>
+);
+
+/* ----------------------- C2. Unstarted Learning Track --------------------- */
+interface LearningTrackCardProps {
+  title: string;
+  description: string;
+  durationWeeks: number;
+  artworkSrc?: string;
+  onExplore: () => void;
+  reducedMotion?: boolean;
+}
+
+export const LearningTrackCard: React.FC<LearningTrackCardProps> = ({
+  title,
+  description,
+  durationWeeks,
+  artworkSrc = CARD_ART_ASSETS.learning.guidedTracks,
+  onExplore,
+  reducedMotion = false,
+}) => (
+  <CardShell variant="image-led" interactive className="group">
+    <CardMedia
+      src={artworkSrc}
+      alt={`${title} guided track artwork`}
+      aspect="compact"
+      reducedMotion={reducedMotion}
+    />
+    <div className="p-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[12px] font-semibold text-[#1D6844]">
+          Guided track
+        </span>
+        <span className="font-mono-num rounded-full bg-[#E2EBDD] px-2.5 py-0.5 text-[12px] font-semibold text-[#0B2B1E]">
+          {durationWeeks} wks
+        </span>
+      </div>
+      <h3 className="si-h3 mt-1.5 text-[#0B2B1E]">{title}</h3>
+      <p className="mt-1 line-clamp-2 text-[13.5px] leading-snug text-[#435247]">
+        {description}
+      </p>
+      <button
+        type="button"
+        onClick={onExplore}
+        className="mt-3 inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#E2EBDD] px-3.5 text-[12.5px] font-semibold text-[#0B2B1E] hover:bg-[#D2E2C9] cursor-pointer"
+      >
+        Explore track
+        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+      </button>
+    </div>
+  </CardShell>
+);
+
+/* ------------------------ D. Project Showcase Card ------------------------ */
+interface ProjectShowcaseCardProps {
+  title: string;
+  domain: DomainTag;
+  techStack: string[];
+  statusLabel: string;
+  statusTone?: 'success' | 'warning' | 'lime' | 'demo';
+  dueLabel?: string;
+  reducedMotion?: boolean;
+  actions?: React.ReactNode;
+}
+
+export const ProjectShowcaseCard: React.FC<ProjectShowcaseCardProps> = ({
+  title,
+  domain,
+  techStack,
+  statusLabel,
+  statusTone = 'warning',
+  dueLabel,
+  reducedMotion = false,
+  actions,
+}) => {
+  const artUrl = getProjectCardArt(domain);
+
+  return (
+    <CardShell variant="image-led" className="group">
+      <CardMedia
+        src={artUrl}
+        alt={`${domain} project showcase visual`}
+        aspect="compact"
+        reducedMotion={reducedMotion}
+        badge={
+          <span className="inline-flex items-center rounded-full border border-[#0B2B1E]/12 bg-[#F9F7F0]/94 px-2.5 py-0.5 text-[12px] font-semibold text-[#0B2B1E]">
+            {domain}
+          </span>
+        }
+      />
+      <div className="p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <StatusBadge tone={statusTone}>{statusLabel}</StatusBadge>
+          {dueLabel && (
+            <span className="text-[12px] font-medium text-[#536258]">{dueLabel}</span>
+          )}
+        </div>
+
+        <h3 className="si-h3 mt-2 text-[#0B2B1E] break-words">{title}</h3>
+
+        {techStack.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {techStack.slice(0, 2).map((tech) => (
+              <span
+                key={tech}
+                className="rounded-full bg-[#E2EBDD] px-2.5 py-0.5 text-[12px] font-medium text-[#0B2B1E]"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {actions && <div className="mt-3.5">{actions}</div>}
+      </div>
+    </CardShell>
+  );
+};

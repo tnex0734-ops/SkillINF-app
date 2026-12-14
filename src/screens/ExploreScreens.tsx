@@ -2,15 +2,19 @@ import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
   Bookmark,
-  CalendarDays,
   CheckCircle2,
   Clock,
   FileCheck,
   Search,
   SlidersHorizontal,
-  Sparkles,
   X,
 } from 'lucide-react';
+import {
+  CardMedia,
+  EventCard,
+  FeaturedOpportunityCard,
+  InternshipCard,
+} from '@/components/cards';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import {
@@ -21,68 +25,10 @@ import {
   SkeletonCard,
   StatusBadge,
 } from '@/components/ui/Primitives';
-import { ILLUSTRATION_ASSETS } from '@/data/assets';
+import { getDomainCardArt } from '@/data/assets';
 import { DOMAIN_OPTIONS, INTERNSHIP_PROGRAMS, SAMPLE_EVENTS } from '@/data/mockData';
 import { useAppState } from '@/state/AppStateContext';
-import type { ApplicationStatus, DomainTag, InternshipProgram } from '@/types/skillinf';
-
-/* -------------------------- Shared Program Card ------------------------- */
-const ProgramCard: React.FC<{
-  program: InternshipProgram;
-  saved: boolean;
-  appStatus?: ApplicationStatus;
-  onToggleSave: () => void;
-  onOpen: () => void;
-}> = ({ program, saved, appStatus, onToggleSave, onOpen }) => (
-  <article className="si-ivory-card si-hover-lift rounded-[22px] p-4">
-    <div className="flex items-start justify-between gap-2">
-      <div className="flex flex-wrap items-center gap-1.5">
-        <StatusBadge tone="demo">{program.domain}</StatusBadge>
-        <span className="font-mono-num rounded-full bg-[#E3EBDD] px-2.5 py-0.5 text-[11px] font-semibold text-[#143A2B]">
-          {program.durationWeeks} weeks
-        </span>
-        {appStatus && appStatus !== 'not-applied' && (
-          <StatusBadge tone={appStatus === 'accepted' ? 'success' : 'warning'}>
-            {appStatus === 'accepted'
-              ? 'Accepted (Demo)'
-              : appStatus === 'under-review'
-                ? 'Under review'
-                : 'Applied'}
-          </StatusBadge>
-        )}
-      </div>
-
-      <button
-        type="button"
-        onClick={onToggleSave}
-        aria-label={saved ? `Remove ${program.title} from saved` : `Save ${program.title}`}
-        aria-pressed={saved}
-        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#143A2B]/12 bg-[#F3F1E7] text-[#143A2B] hover:bg-[#E3EBDD] cursor-pointer"
-      >
-        <Bookmark
-          className={`h-4 w-4 ${saved ? 'fill-[#143A2B]' : ''}`}
-          aria-hidden="true"
-        />
-      </button>
-    </div>
-
-    <button type="button" onClick={onOpen} className="mt-2 block w-full text-left cursor-pointer">
-      <h3 className="si-h3 leading-snug text-[#143A2B]">
-        {program.title}
-      </h3>
-      <p className="mt-1 text-[13.5px] leading-snug text-[#43564A]">{program.outcome}</p>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#143A2B]/8 pt-2.5 text-[12px] text-[#43564A]">
-        <span>
-          {program.level} · {program.mode}
-        </span>
-        <span className="inline-flex items-center gap-1 font-semibold text-[#143A2B]">
-          Details
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
-      </div>
-    </button>
-  </article>
-);
+import type { ApplicationStatus, DomainTag } from '@/types/skillinf';
 
 /* --------------------------- 08. Explore Hub ---------------------------- */
 export const ExploreHubScreen: React.FC = () => {
@@ -94,11 +40,14 @@ export const ExploreHubScreen: React.FC = () => {
     savedProgramIds,
     toggleSaveProgram,
     applications,
+    registeredEventIds,
     unreadCount,
+    reducedMotion,
     navigate,
   } = useAppState();
 
   const featured = INTERNSHIP_PROGRAMS[0];
+  const featuredEvent = SAMPLE_EVENTS[0];
   const quickList = useMemo(() => {
     return INTERNSHIP_PROGRAMS.filter((p) =>
       exploreDomain === 'All' ? true : p.domain === exploreDomain,
@@ -177,36 +126,14 @@ export const ExploreHubScreen: React.FC = () => {
 
         {/* Featured Programme Hero */}
         <section className="mt-4" aria-label="Featured programme">
-          <div className="si-hero-gloss si-dark-surface rounded-[26px] p-4.5 text-[#F3F1E7]">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#C9EC50]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#D8F36F]">
-                <Sparkles className="h-3 w-3" aria-hidden="true" />
-                Featured Track · Demo
-              </span>
-              <span className="font-mono-num text-[12px] font-semibold text-[#D8F36F]">
-                {featured.durationWeeks} weeks
-              </span>
-            </div>
-            <h2 className="si-editorial-h1 mt-2.5 text-[#F5F2E8]">{featured.title}</h2>
-            <p className="mt-1 text-[13px] leading-snug text-[#D4E1CD]">{featured.outcome}</p>
-            <div className="mt-4 flex items-center gap-2">
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => navigate('internship-detail', featured.id)}
-              >
-                Inspect track
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <button
-                type="button"
-                onClick={() => navigate('internship-results')}
-                className="min-h-[42px] rounded-full px-3 text-[13px] font-semibold text-[#D8F36F] hover:bg-[#F3F1E7]/10 cursor-pointer"
-              >
-                All {INTERNSHIP_PROGRAMS.length} tracks
-              </button>
-            </div>
-          </div>
+          <FeaturedOpportunityCard
+            program={featured}
+            appStatus={applications[featured.id]}
+            onInspect={() => navigate('internship-detail', featured.id)}
+            onViewAll={() => navigate('internship-results')}
+            totalTracksCount={INTERNSHIP_PROGRAMS.length}
+            reducedMotion={reducedMotion}
+          />
         </section>
 
         {/* Events & Hackathons Entry (Lives inside Explore) */}
@@ -216,28 +143,15 @@ export const ExploreHubScreen: React.FC = () => {
             actionLabel="View all"
             onAction={() => navigate('events')}
           />
-          <button
-            type="button"
-            onClick={() => navigate('events')}
-            className="si-mint-panel mt-2.5 flex w-full items-center gap-3.5 rounded-[22px] p-3.5 text-left hover:border-[#143A2B]/20 cursor-pointer"
-          >
-            <img
-              src={ILLUSTRATION_ASSETS.hackathonEvent}
-              alt=""
-              aria-hidden="true"
-              className="h-16 w-20 shrink-0 rounded-[14px] bg-[#F8F7F0] object-contain p-1"
+          <div className="mt-2.5">
+            <EventCard
+              event={featuredEvent}
+              registered={registeredEventIds.includes(featuredEvent.id)}
+              onOpen={() => navigate('events')}
+              reducedMotion={reducedMotion}
+              compactHome
             />
-            <div className="min-w-0 flex-1">
-              <StatusBadge tone="demo">{SAMPLE_EVENTS.length} Sample Events</StatusBadge>
-              <h3 className="font-display mt-1.5 text-[15.5px] font-bold text-[#143A2B]">
-                Build Sprints & Feedback Jams
-              </h3>
-              <p className="mt-0.5 text-[12.5px] text-[#43564A]">
-                Demo community events — team up via Skillinf Connect.
-              </p>
-            </div>
-            <CalendarDays className="h-5 w-5 shrink-0 text-[#2F6545]" aria-hidden="true" />
-          </button>
+          </div>
         </section>
 
         {/* Filtered Tracks Preview */}
@@ -253,13 +167,14 @@ export const ExploreHubScreen: React.FC = () => {
           />
           <div className="mt-2.5 flex flex-col gap-3">
             {quickList.map((program) => (
-              <ProgramCard
+              <InternshipCard
                 key={program.id}
                 program={program}
                 saved={savedProgramIds.includes(program.id)}
                 appStatus={applications[program.id]}
                 onToggleSave={() => toggleSaveProgram(program.id)}
                 onOpen={() => navigate('internship-detail', program.id)}
+                reducedMotion={reducedMotion}
               />
             ))}
             {quickList.length === 0 && (
@@ -409,13 +324,14 @@ export const InternshipResultsScreen: React.FC = () => {
             </>
           ) : filtered.length > 0 ? (
             filtered.map((program) => (
-              <ProgramCard
+              <InternshipCard
                 key={program.id}
                 program={program}
                 saved={savedProgramIds.includes(program.id)}
                 appStatus={applications[program.id]}
                 onToggleSave={() => toggleSaveProgram(program.id)}
                 onOpen={() => navigate('internship-detail', program.id)}
+                reducedMotion={reducedMotion}
               />
             ))
           ) : (
@@ -478,35 +394,34 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
       />
 
       <main className="device-screen__content px-4 pt-3 pb-28">
-        {/* Hero */}
-        <div className="si-hero-gloss si-dark-surface rounded-[26px] p-4.5 text-[#F5F2E8]">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <StatusBadge tone="lime">{program.durationWeeks} weeks</StatusBadge>
-              <h2 className="si-editorial-h1 mt-2.5 text-[#F5F2E8]">
-                {program.title}
-              </h2>
-              <p className="mt-1.5 text-[13px] text-[#C4D3BE]">
-                {program.level} · {program.mode} · Sample listing
-              </p>
-            </div>
-            <img
-              src={ILLUSTRATION_ASSETS.internshipOpportunity}
-              alt=""
-              aria-hidden="true"
-              className="h-16 w-20 shrink-0 rounded-[14px] bg-[#F8F7F0] object-contain p-1"
-            />
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {program.skills.map((skill) => (
-              <span
-                key={skill}
-                className="rounded-full bg-[#F3F1E7]/12 px-2.5 py-1 text-[11.5px] font-medium text-[#F3F1E7]"
-              >
-                {skill}
+        {/* Hero with domain-matched artwork */}
+        <div className="si-card-featured si-dark-surface overflow-hidden rounded-[26px] text-[#F5F2E8]">
+          <CardMedia
+            src={getDomainCardArt(program.domain)}
+            alt={`${program.domain} programme cover visual`}
+            aspect="wide"
+            badge={
+              <span className="inline-flex items-center rounded-full bg-[#071F16]/82 px-2.5 py-1 text-[11px] font-semibold text-[#DDF69C]">
+                {program.durationWeeks} weeks · Sample
               </span>
-            ))}
+            }
+          />
+          <div className="p-4">
+            <h2 className="si-h2 text-[#F5F2E8]">{program.title}</h2>
+            <p className="mt-1 text-[13px] text-[#C4D3BE]">
+              {program.level} · {program.mode}
+            </p>
+
+            <div className="mt-3.5 flex flex-wrap gap-1.5">
+              {program.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="rounded-full bg-[#F3F1E7]/12 px-2.5 py-1 text-[11.5px] font-medium text-[#F3F1E7]"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 

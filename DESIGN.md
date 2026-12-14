@@ -47,3 +47,18 @@ Never use pure `#FFFFFF` or `#000000` as dominant backgrounds. Always pair seman
 - **Desktop (`> 600px` fine pointer):** Centered `390:844` phone preview scaled cleanly inside `1366×768` and `1440×900` with zero outer page scrollbars.
 - **Home One-Viewport Rule:** Complete primary Home screen visible at `360×800` and `390×844` with zero vertical scroll.
 - **Tokenized Motion:** `--duration-*` / `--ease-*` synced with `transitions.dev`, 1:1 pointer-tracked card drags, reduced-motion / offscreen `paused` controls, and static SVG fallbacks for WebGL layers (`glass-coins-static-fallback.svg`).
+
+---
+
+## 5. V9 Card Design System & Visual Asset Discipline
+- **Seven Controlled Card Variants (`src/components/cards/CardShell.tsx` & `src/styles/tokens.css`):**
+  - `.si-card-neutral` (`#F9F7F0` warm ivory, fine hairline border): default for catalogue tracks, programme lists, checklists, and secondary summaries.
+  - `.si-card-soft` (`#E2EBDD` muted mint): contextual metadata, status panels, and progress containers.
+  - `.si-card-image-led` (`#F9F7F0` + 16:9 / compact `CardMedia`): project showcases, event rows, and editorial visual cards.
+  - `.si-card-featured` (`#123D2C` -> `#0B2B1E` forest-emerald surface + `#F5F2E8` typography): reserved selectively for one featured opportunity or primary hackathon detail hero.
+  - `.si-card-dark` (`#0B2B1E` -> `#071F16`): active-learning workspace modules (`ActiveLearningCard`).
+  - `.si-card-progress` (`#E2EBDD` + inline tabular progress): `ProgressSummaryCard` & milestone summaries.
+  - `.si-card-credential` (`#F9F7F0` -> `#EFF4EA`): compact `CertificateMiniCard` with `IBM Plex Mono` metadata and `credential-seal.webp` artwork.
+- **Colour Restraint & Density:** Never colour every card green; keep green exclusively for featured opportunities, active learning cards, and primary CTAs. Compact listing cards show at most two secondary metadata pills and avoid unrequested truncation on key titles.
+- **Image Asset Hygiene (`public/assets/cards/`):** Use bespoke domain-matched `800×450` WebP artwork with zero baked text, logos, or UI labels; pair every image with an editorial CSS/HTML overlay only when needed and an accessible `onError` branded surface fallback inside `CardMedia`.
+- **Containment Rule:** Fix clipping/overflow inside flex/grid tracks (`min-width: 0`, `minmax(0, 1fr)`, responsive padding) rather than hiding cut-off controls with `overflow: hidden`.

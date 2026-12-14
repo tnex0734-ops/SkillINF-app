@@ -302,6 +302,8 @@ const LayeredConnectStage: React.FC<{
   );
 };
 
+export { LayeredConnectStage as ConnectProfileCard };
+
 /* ------------------------- 20. Connect Discovery ------------------------ */
 export const ConnectScreen: React.FC = () => {
   const {
