@@ -134,13 +134,19 @@ async function waitImages(page) {
         const ellipsized = [...document.querySelectorAll('main h3, main p')]
           .filter((el) => {
             const cs = getComputedStyle(el);
-            return cs.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1;
+            return cs.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth;
           })
           .map((el) => ({
             text: el.textContent?.trim(),
             scrollW: el.scrollWidth,
             clientW: el.clientWidth,
           }));
+        const fontsDiag = {
+          serifLoaded: document.fonts.check('400 28px "Instrument Serif"'),
+          uiLoaded: document.fonts.check('500 14px Inter'),
+          h1Font: getComputedStyle(document.querySelector('h1')).fontFamily,
+          bodyFont: getComputedStyle(document.body).fontFamily,
+        };
         return {
           overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           homeOverflowY,
@@ -148,6 +154,7 @@ async function waitImages(page) {
           imgCount: document.querySelectorAll('img').length,
           brokenImgs,
           ellipsized,
+          fontsDiag,
         };
       });
 
@@ -163,7 +170,7 @@ async function waitImages(page) {
       await ctx.close();
     }
 
-    // Dynamic onboarding -> Home flow check at 390x844
+    // Keyboard focus & Space toggle verification + Dynamic onboarding -> Home flow check at 390x844
     const flowCtx = await browser.newContext({
       viewport: { width: 390, height: 844 },
       isMobile: true,
@@ -171,10 +178,21 @@ async function waitImages(page) {
     });
     const flowPage = await flowCtx.newPage();
     await flowPage.goto(`${BASE_URL}/?screen=interest-setup`, { waitUntil: 'networkidle' });
+    const pythonBtn = flowPage.getByRole('button', { name: 'Python' });
+    await pythonBtn.focus();
+    const pythonFocused = await pythonBtn.evaluate((el) => document.activeElement === el);
+    await flowPage.keyboard.press('Space');
+    const pythonPressedViaKeyboard = await pythonBtn.getAttribute('aria-pressed');
+
+    await flowPage.getByRole('button', { name: 'Python' }).click();
     await flowPage.getByRole('button', { name: 'UI/UX Design' }).click();
     await flowPage.getByRole('button', { name: 'AI & ML' }).click();
     await flowPage.getByRole('button', { name: /Next step/i }).click();
-    await flowPage.getByRole('button', { name: /Intermediate/i }).click();
+    const interBtn = flowPage.getByRole('button', { name: /Intermediate/i });
+    await interBtn.focus();
+    await flowPage.keyboard.press('Enter');
+    const interPressedViaKeyboard = await interBtn.getAttribute('aria-pressed');
+
     await flowPage.getByRole('button', { name: /Finish setup/i }).click();
     await flowPage.getByText(/Good morning,/i).waitFor({ state: 'visible', timeout: 8000 });
     await waitImages(flowPage);
@@ -188,7 +206,21 @@ async function waitImages(page) {
     });
     await flowCtx.close();
 
-    console.log(JSON.stringify({ results, dynamicHomeCheck }, null, 2));
+    console.log(
+      JSON.stringify(
+        {
+          results,
+          keyboardCheck: {
+            pythonFocused,
+            pythonPressedViaKeyboard,
+            interPressedViaKeyboard,
+          },
+          dynamicHomeCheck,
+        },
+        null,
+        2,
+      ),
+    );
   } finally {
     await browser.close();
   }

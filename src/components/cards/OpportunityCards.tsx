@@ -208,7 +208,7 @@ export const InternshipListItem: React.FC<InternshipListItemProps> = ({
           alt={compactHome ? '' : `${program.domain} illustration`}
           aspect="thumb"
           reducedMotion={reducedMotion}
-          className={compactHome ? 'h-[46px] w-[52px] rounded-[12px]' : undefined}
+          className={compactHome ? 'h-[44px] w-[46px] rounded-[12px]' : undefined}
         />
 
         <div className="min-w-0 flex-1">
@@ -216,13 +216,19 @@ export const InternshipListItem: React.FC<InternshipListItemProps> = ({
             <h3
               className={
                 compactHome
-                  ? 'truncate text-[13px] font-semibold text-[#18241E]'
+                  ? 'truncate text-[13px] font-semibold tracking-[-0.015em] text-[#18241E]'
                   : 'truncate text-[14px] font-semibold text-[#0B2B1E]'
               }
             >
               {compactHome ? program.title.replace(/\s+Track$/, '') : program.title}
             </h3>
-            <span className="font-mono-num shrink-0 rounded-full bg-[#E3EBDD] px-2 py-0.5 text-[12px] font-semibold text-[#174832]">
+            <span
+              className={
+                compactHome
+                  ? 'font-mono-num shrink-0 rounded-full bg-[#E3EBDD] px-1.5 py-0.5 text-[12px] font-semibold text-[#174832]'
+                  : 'font-mono-num shrink-0 rounded-full bg-[#E3EBDD] px-2 py-0.5 text-[12px] font-semibold text-[#174832]'
+              }
+            >
               {program.durationWeeks} wks
             </span>
           </div>

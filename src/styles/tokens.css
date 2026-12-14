@@ -15,6 +15,8 @@
   --si-lime-300: #DDF69C;
   --si-sage-500: #9BB094;
   --si-sage-300: #B9C8B2;
+  --si-green-700: #174832;
+  --si-sage-border: #D8DED0;
   --si-mint-100: #E2EBDD;
   --si-mint-200: #D2DFC9;
   --si-ivory-100: #F5F2E8;
@@ -484,6 +486,13 @@ body {
   background: linear-gradient(160deg, #FAF8F2 0%, #F5F2E8 62%, #E8EFE2 100%);
   border: 1px solid rgba(18, 61, 44, 0.16);
   box-shadow: 0 10px 26px rgba(7, 31, 22, 0.07);
+}
+
+.si-card-selected {
+  background: var(--si-green-700);
+  border: 1px solid var(--si-green-700);
+  color: var(--si-ivory-100);
+  box-shadow: 0 8px 24px rgba(11, 43, 30, 0.14);
 }
 
 /* Error shake micro-interaction (transitions.dev) */
