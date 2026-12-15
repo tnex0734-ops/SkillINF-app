@@ -9,6 +9,7 @@ import type { DomainTag } from '@/types/skillinf';
 /* ------------------------ C1. Active Learning Card ------------------------ */
 interface ActiveLearningCardProps {
   programLabel: string;
+  moduleTag?: string;
   lessonTitle: string;
   progressPct: number;
   progressText?: string;
@@ -21,6 +22,7 @@ interface ActiveLearningCardProps {
 
 export const ActiveLearningCard: React.FC<ActiveLearningCardProps> = ({
   programLabel,
+  moduleTag,
   lessonTitle,
   progressPct,
   progressText,
@@ -32,16 +34,28 @@ export const ActiveLearningCard: React.FC<ActiveLearningCardProps> = ({
 }) => (
   <CardShell
     variant="featured"
-    className={compactHome ? 'rounded-[20px] px-4 py-3' : 'rounded-[24px] p-4'}
+    className={compactHome ? 'rounded-[22px] p-4 min-[375px]:px-[18px] min-[375px]:py-4' : 'rounded-[24px] p-[18px]'}
   >
-    <div className="flex items-start justify-between gap-2.5">
+    {/* TOP: Full-width compact metadata eyebrow so module number never breaks awkwardly */}
+    <div className="flex items-center justify-between gap-2">
+      <p className="si-active-eyebrow min-w-0 truncate text-[12px] font-semibold uppercase tracking-[0.03em] text-[#DDF69C]">
+        {programLabel}
+      </p>
+      {moduleTag && (
+        <span className="si-active-moduletag font-mono-num shrink-0 whitespace-nowrap rounded-full bg-[#F5F2E8]/12 px-2 py-0.5 text-[12px] font-semibold tracking-[0.02em] text-[#DDF69C]">
+          {moduleTag}
+        </span>
+      )}
+    </div>
+
+    {/* MIDDLE: Full module heading left + restrained visual right */}
+    <div className={compactHome ? 'mt-2 flex items-start justify-between gap-3' : 'mt-2.5 flex items-start justify-between gap-3'}>
       <div className="min-w-0 flex-1">
-        <p className="text-[12px] font-semibold text-[#DDF69C]">{programLabel}</p>
         <h2
           className={
             compactHome
-              ? 'mt-1 text-[15px] font-semibold leading-snug text-[#F5F2E8]'
-              : 'si-h2 mt-1.5 text-[#F5F2E8]'
+              ? 'text-[15px] font-semibold leading-[1.3] text-[#F5F2E8]'
+              : 'si-h2 text-[#F5F2E8]'
           }
         >
           {lessonTitle}
@@ -52,13 +66,13 @@ export const ActiveLearningCard: React.FC<ActiveLearningCardProps> = ({
       </div>
 
       {compactHome ? (
-        <div className="h-[38px] w-[52px] shrink-0 overflow-hidden rounded-[10px] border border-[#DDF69C]/22 bg-[#0F402B]">
+        <div className="h-[40px] w-[54px] shrink-0 overflow-hidden rounded-[10px] border border-[#DDF69C]/22 bg-[#0F402B]">
           <img
             src={HOME_COVER_ASSETS.uiUxStudio}
             alt=""
             aria-hidden="true"
-            width={104}
-            height={76}
+            width={108}
+            height={80}
             className="h-full w-full object-cover object-center"
           />
         </div>
@@ -73,11 +87,12 @@ export const ActiveLearningCard: React.FC<ActiveLearningCardProps> = ({
       )}
     </div>
 
-    <div className={compactHome ? 'mt-2.5 flex items-center gap-3' : 'mt-3'}>
+    {/* BOTTOM: Module progress left + optically centered Continue CTA right */}
+    <div className={compactHome ? 'mt-3 flex items-center justify-between gap-3.5' : 'mt-3'}>
       <div className="min-w-0 flex-1">
-        <div className="mb-1 flex items-center justify-between text-[12px] text-[#B9C8B2]">
-          <span>Module progress</span>
-          <span className="font-mono-num font-semibold text-[#DDF69C]">
+        <div className="mb-1 flex items-center justify-between gap-2 text-[12px] text-[#B9C8B2]">
+          <span className="truncate">Module progress</span>
+          <span className="font-mono-num shrink-0 font-semibold text-[#DDF69C]">
             {progressPct}%
           </span>
         </div>
@@ -93,10 +108,10 @@ export const ActiveLearningCard: React.FC<ActiveLearningCardProps> = ({
         <button
           type="button"
           onClick={onContinue}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[#B9ED49] px-3.5 text-[13px] font-semibold text-[#071F16] transition-transform duration-150 active:scale-[0.98] hover:bg-[#CEF378] cursor-pointer"
+          className="si-continue-btn inline-flex min-h-[44px] min-w-[116px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#B9ED49] px-4 text-[13.5px] font-semibold text-[#071F16] transition-transform duration-150 active:scale-[0.98] hover:bg-[#CEF378] cursor-pointer"
         >
           <span>Continue</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </button>
       )}
     </div>

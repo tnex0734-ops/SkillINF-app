@@ -1,22 +1,21 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  Award,
   BookOpen,
   Check,
   CheckCircle2,
   ChevronRight,
+  ClipboardCheck,
   Clock,
   FileText,
   Lock,
+  PanelsTopLeft,
   Sparkles,
   Upload,
 } from 'lucide-react';
 import {
-  ActiveLearningCard,
   CardMedia,
   LearningTrackCard,
-  ProjectShowcaseCard,
 } from '@/components/cards';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -45,15 +44,19 @@ export const MyWorkScreen: React.FC = () => {
     tasks,
     toggleTask,
     reviewOutcome,
-    certificates,
-    reducedMotion,
   } = useAppState();
 
   const completedLessons = lessons.filter((l) => l.status === 'completed').length;
   const pct = Math.round((completedLessons / Math.max(1, lessons.length)) * 100);
   const currentLesson =
     lessons.find((l) => l.status === 'current') ?? lessons[lessons.length - 1];
-  const earnedCerts = certificates.filter((c) => c.status === 'earned-demo').length;
+  const reviewData = SAMPLE_REVIEWS[reviewOutcome];
+
+  const getTaskIcon = (targetScreen: string) => {
+    if (targetScreen === 'lesson-detail') return BookOpen;
+    if (targetScreen === 'project-brief') return ClipboardCheck;
+    return PanelsTopLeft;
+  };
 
   return (
     <div className="device-screen flex flex-col bg-[#F3F1E7]">
@@ -64,138 +67,187 @@ export const MyWorkScreen: React.FC = () => {
         onOpenNotifications={() => navigate('notifications')}
       />
 
-      <main className="device-screen__content px-4 pt-3">
-        {/* Workspace Active Learning Card */}
+      <main className="device-screen__content px-4 pt-3.5">
+        {/* 1. Active Learning Workspace (Custom 3D UI visual, no mascot, View all lessons link outside card) */}
         <section aria-label="Current learning workspace">
-          <ActiveLearningCard
-            programLabel="Active workspace · Week 2"
-            lessonTitle={ACTIVE_MODULES[0].title}
-            progressPct={pct}
-            progressText={`${completedLessons} of ${lessons.length} lessons completed`}
-            onContinue={() => navigate('lesson-detail', currentLesson?.id)}
-            onSecondaryAction={() => navigate('learning-module')}
-            secondaryLabel="All lessons"
-            reducedMotion={reducedMotion}
-          />
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <h2 className="text-[14px] font-semibold text-[#0B2B1E]">
+              Current workspace
+            </h2>
+            <button
+              type="button"
+              onClick={() => navigate('learning-module')}
+              className="inline-flex min-h-[36px] items-center gap-1 text-[13px] font-semibold text-[#1D6844] hover:underline cursor-pointer"
+            >
+              <span>View all lessons</span>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <article className="si-card-featured si-dark-surface overflow-hidden rounded-[24px] p-4 min-[375px]:px-[18px] min-[375px]:py-[18px] text-[#F5F2E8]">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#DDF69C]">
+              ACTIVE WORKSPACE · WEEK 2
+            </p>
+            <div className="mt-1.5 flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <h3 className="si-h2 text-[#F5F2E8]">
+                  {ACTIVE_MODULES[0].title}
+                </h3>
+                <p className="mt-1 text-[12.5px] text-[#C7D8C0]">
+                  {completedLessons} of {lessons.length} lessons completed
+                </p>
+              </div>
+
+              <div className="h-[74px] w-[96px] min-[380px]:h-[80px] min-[380px]:w-[106px] shrink-0 overflow-hidden rounded-[14px] border border-[#DDF69C]/16 bg-[#0B2B1E]">
+                <img
+                  src={CARD_ART_ASSETS.learning.designSystemHierarchy}
+                  alt="Design systems mobile UI hierarchy 3D visual"
+                  width={640}
+                  height={480}
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#DDF69C]/14 pt-3.5">
+              <div className="min-w-[112px] flex-1">
+                <div className="mb-1 flex items-center justify-between gap-2 text-[12px] text-[#B9C8B2]">
+                  <span>Module progress</span>
+                  <span className="font-mono-num shrink-0 font-semibold text-[#DDF69C]">
+                    {pct}%
+                  </span>
+                </div>
+                <ProgressBar
+                  value={pct}
+                  dark
+                  label={ACTIVE_MODULES[0].title}
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigate('lesson-detail', currentLesson?.id)}
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#B9ED49] px-3.5 min-[380px]:px-4 text-[13px] min-[380px]:text-[13.5px] font-semibold text-[#071F16] transition-transform duration-150 active:scale-[0.98] hover:bg-[#CEF378] cursor-pointer"
+              >
+                <span>Continue lesson</span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </button>
+            </div>
+          </article>
         </section>
 
-        {/* Task Checklist */}
-        <section className="mt-5" aria-label="Current tasks">
+        {/* 2. Project & Review (Elevated directly below Active Workspace) */}
+        <section className="mt-5" aria-label="Project and Review">
+          <SectionHeader title="Project & Review" />
+          <div className="si-card-neutral mt-2 overflow-hidden rounded-[20px] divide-y divide-[#0B2B1E]/10">
+            <button
+              type="button"
+              onClick={() => navigate('project-brief')}
+              className="flex w-full items-center gap-3 p-3.5 text-left hover:bg-[#E2EBDD]/40 transition-colors cursor-pointer"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#E2EBDD] text-[#143A2B]">
+                <FileText className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[14px] font-semibold leading-snug text-[#0B2B1E]">
+                  {PROJECT_BRIEF_DATA.title}
+                </p>
+                <p className="mt-0.5 text-[12px] text-[#435247]">
+                  In progress · Week 2 Deliverable
+                </p>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-0.5 text-[12.5px] font-semibold text-[#1D6844]">
+                <span>View</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('review-feedback')}
+              className="flex w-full items-center gap-3 p-3.5 text-left hover:bg-[#E2EBDD]/40 transition-colors cursor-pointer"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#F3EAD2] text-[#6D4C0D]">
+                <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[14px] font-semibold leading-snug text-[#0B2B1E]">
+                  Review Feedback
+                </p>
+                <p className="mt-0.5 text-[12px] text-[#435247]">
+                  {reviewData
+                    ? reviewOutcome === 'approved'
+                      ? 'Approved (Sample)'
+                      : '1 update suggested'
+                    : 'No feedback yet'}
+                </p>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-0.5 text-[12.5px] font-semibold text-[#1D6844]">
+                <span>{reviewData ? 'View' : 'Submit'}</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </button>
+          </div>
+        </section>
+
+        {/* 3. This Week's Checklist (Semantic icons, zero empty circle placeholders) */}
+        <section className="mt-5 pb-2" aria-label="This week’s checklist">
           <SectionHeader
             title="This week’s checklist"
             actionLabel="Journey"
             onAction={() => navigate('dashboard')}
           />
-          <div className="mt-2.5 flex flex-col gap-2">
-            {tasks.map((task) => (
-              <div
-                key={task.id}
-                className="si-ivory-card flex items-center gap-2.5 rounded-[18px] p-2.5"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleTask(task.id)}
-                  aria-label={`Mark "${task.title}" ${task.completed ? 'incomplete' : 'complete'}`}
-                  aria-pressed={task.completed}
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer ${
-                    task.completed
-                      ? 'border-[#143A2B] bg-[#143A2B] text-[#C9EC50]'
-                      : 'border-[#143A2B]/22 bg-[#F3F1E7] text-transparent hover:border-[#143A2B]'
-                  }`}
+          <div className="mt-2.5 flex flex-col gap-2.5">
+            {tasks.map((task) => {
+              const SemanticIcon = getTaskIcon(task.targetScreen);
+              return (
+                <div
+                  key={task.id}
+                  className="si-card-neutral flex items-center gap-3 rounded-[18px] p-3"
                 >
-                  <Check className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate(task.targetScreen, task.targetId)}
-                  className="flex min-w-0 flex-1 items-center justify-between gap-2 py-1 pr-1 text-left cursor-pointer"
-                >
-                  <div className="min-w-0">
-                    <p
-                      className={`text-[13.5px] leading-snug font-semibold ${
-                        task.completed ? 'text-[#55645A] line-through' : 'text-[#143A2B]'
-                      }`}
-                    >
-                      {task.title}
-                    </p>
-                    <p className="mt-0.5 text-[12px] text-[#43564A]">{task.meta}</p>
-                  </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-[#55645A]" aria-hidden="true" />
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
+                  <button
+                    type="button"
+                    onClick={() => toggleTask(task.id)}
+                    aria-label={`Mark "${task.title}" ${task.completed ? 'incomplete' : 'complete'}`}
+                    aria-pressed={task.completed}
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] transition-colors cursor-pointer ${
+                      task.completed
+                        ? 'bg-[#143A2B] text-[#B9ED49]'
+                        : 'bg-[#E2EBDD] text-[#143A2B] hover:bg-[#D2DFC9]'
+                    }`}
+                  >
+                    {task.completed ? (
+                      <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                    ) : (
+                      <SemanticIcon className="h-5 w-5" aria-hidden="true" />
+                    )}
+                  </button>
 
-        {/* Project Build & Review Showcase Card */}
-        <section className="mt-5" aria-label="Project submission and review">
-          <SectionHeader title="Project & review" />
-          <div className="mt-2.5">
-            <ProjectShowcaseCard
-              title={PROJECT_BRIEF_DATA.title}
-              domain="UI/UX Design"
-              techStack={['Figma Tokens', 'Mobile Flows']}
-              statusLabel={
-                reviewOutcome === 'approved'
-                  ? 'Approved (Sample)'
-                  : '1 update suggested'
-              }
-              statusTone={reviewOutcome === 'approved' ? 'success' : 'warning'}
-              dueLabel={PROJECT_BRIEF_DATA.dueLabel}
-              compact
-              reducedMotion={reducedMotion}
-              actions={
-                <div className="grid grid-cols-3 gap-2">
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    className="px-2 text-[12px]"
-                    onClick={() => navigate('project-brief')}
+                  <button
+                    type="button"
+                    onClick={() => navigate(task.targetScreen, task.targetId)}
+                    className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left cursor-pointer"
                   >
-                    Brief
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    className="px-2 text-[12px]"
-                    onClick={() => navigate('project-submission')}
-                  >
-                    Submit
-                  </Button>
-                  <Button
-                    variant="dark"
-                    size="sm"
-                    className="px-2 text-[12px]"
-                    onClick={() => navigate('review-feedback')}
-                  >
-                    Review
-                  </Button>
+                    <div className="min-w-0 flex-1">
+                      <p
+                        className={`text-[13.5px] font-semibold leading-snug ${
+                          task.completed
+                            ? 'text-[#55645A] line-through'
+                            : 'text-[#0B2B1E]'
+                        }`}
+                      >
+                        {task.title}
+                      </p>
+                      <p className="mt-0.5 text-[12px] text-[#435247]">
+                        {task.completed ? 'Completed' : task.meta}
+                      </p>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#55645A]" aria-hidden="true" />
+                  </button>
                 </div>
-              }
-            />
+              );
+            })}
           </div>
-        </section>
-
-        {/* Certificate Wallet Entry (Warm credential surface so dark green stays selective) */}
-        <section className="mt-5 pb-2" aria-label="Certificates">
-          <button
-            type="button"
-            onClick={() => navigate('certificates')}
-            className="si-card-credential si-hover-lift flex w-full items-center justify-between gap-3 rounded-[22px] p-4 text-left cursor-pointer"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0B2B1E] text-[#B9ED49]">
-                <Award className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <p className="si-h4 text-[#0B2B1E]">Certificate Wallet</p>
-                <p className="text-[12.5px] text-[#435247]">
-                  {earnedCerts} earned (Demo) · {certificates.length - earnedCerts} in progress
-                </p>
-              </div>
-            </div>
-            <ChevronRight className="h-5 w-5 shrink-0 text-[#1D6844]" aria-hidden="true" />
-          </button>
         </section>
       </main>
     </div>

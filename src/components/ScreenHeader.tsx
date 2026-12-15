@@ -94,7 +94,7 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
             <Bell className="h-5 w-5" aria-hidden="true" />
             {unreadNotifications > 0 && (
               <span
-                className="font-mono-num absolute top-1.5 right-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#B9ED49] px-1 text-[11px] font-bold text-[#071F16] ring-2 ring-[#F9F7F0]"
+                className="font-mono-num absolute top-1.5 right-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#B9ED49] px-1 text-[12px] font-bold leading-none text-[#071F16] ring-2 ring-[#F9F7F0]"
                 aria-hidden="true"
               >
                 {unreadNotifications}

@@ -71,6 +71,7 @@ export const CARD_ART_ASSETS = {
   } satisfies Record<DomainTag, string>,
   learning: {
     guidedTracks: '/assets/cards/learning/guided-tracks.webp',
+    designSystemHierarchy: '/assets/my-work/ui-design-system-hierarchy.webp',
   },
   projects: {
     uiux: '/assets/cards/projects/project-uiux.webp',

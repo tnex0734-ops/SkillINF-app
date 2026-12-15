@@ -61,3 +61,13 @@
 | **18 Events & 23 Infi Guide** | Trimmed repeated prototype caveats so events & contextual prompt chips breathe cleanly | `test-results/ss/18-events.png`, `test-results/ss/23-infi-guide.png` |
 | **24 Certificate Wallet & 25 Detail** | Differentiated earned `credential-seal.webp` from active track art (`uiux-design.webp`) and removed mascot clutter inside official credential frame | `test-results/ss/24-certificates.png`, `test-results/ss/25-certificate-detail.png` |
 | **27 Notifications** | Replaced stamped `New` badges with crisp `8px` unread indicator dot + `· Unread` metadata | `test-results/ss/27-notifications.png` |
+
+---
+
+## 5. V11 Targeted Visual QA (Home, Internship Tracks & My Work)
+
+| Screen | Visual Fixes Verified Across `360×800` – `1536×730` | Evidence (`test-results/v11/`) |
+|---|---|---|
+| **06 Home** | Top greeting safe-area air; full-width `UI/UX DESIGN INTERNSHIP` + `MODULE 02` single-line eyebrow (`@container device` scale prevents truncation even on `1536×730` `322px` frame); restrained UI thumbnail right-aligned; optically centered `min-w-[108–116px]` `Continue ->` button; equal 2-column Quick Access tiles (`clippedOrWrapped: false`); lower Home unchanged with `homeOverflowY: 0`. | `home-360x800.png`, `home-390x844.png`, `home-1440x900.png`, `home-1536x730.png` |
+| **09 Internship Tracks** | Clean `Back` + `Internship tracks` header (removed `Refresh` and `6 sample programmes`); crisp search input; separated icon-only `Bookmark` saved filter (`12px` count) + horizontally scrollable ordered domain chips with right scroll fade; removed track-duration helper note; streamlined `InternshipCard` hierarchy without `Accepted (Demo)` or outcome prose clutter. | `tracks-360x800.png`, `tracks-390x844.png` |
+| **12 My Work** | Replaced hero mascot with bespoke `public/assets/my-work/ui-design-system-hierarchy.webp` studio art; full-width single-line `ACTIVE WORKSPACE · WEEK 2`; moved `View all lessons >` cleanly into `Current workspace` header; right-aligned `Continue lesson ->`; elevated `Project & Review` above `This week's checklist`; replaced blank circles with `BookOpen`, `ClipboardCheck`, `PanelsTopLeft`, and `CheckCircle2` completed tiles; removed `Certificate Wallet` section cleanly. | `my-work-360x800.png`, `my-work-390x844.png`, `my-work-390x844-scrolled.png`, `my-work-1366x768.png` |

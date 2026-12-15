@@ -43,3 +43,11 @@ All card artwork assets live under `public/assets/cards/` in compressed `800×45
 | `home-covers/ui-ux-studio.webp` | `.png`, `.jpg`, `.svg` | `810×570` `RGB` | `ActiveLearningCard` (`compactHome`) / dynamic `UI/UX Design` recommendation |
 | `home-covers/web-development-lab.webp` | `.png`, `.jpg`, `.svg` | `1200×720` `RGBA` | Dynamic `Web Development` recommendation cover |
 | `home-covers/skillinf-build-sprint.webp` | `.png`, `.jpg`, `.svg` | `726×666` `RGB` | `Upcoming event` (`Skillinf Build Sprint`) 3D gold trophy art panel |
+
+---
+
+## 5. V11 My Work Custom Editorial Asset (`public/assets/my-work/`)
+
+| Asset Path | Source / Dimensions | Intended Placement & Treatment | Alt Description | Generation Prompt Summary |
+|---|---|---|---|---|
+| `my-work/ui-design-system-hierarchy.webp` | `640×480` `RGB` WebP (`14,138` bytes) | `MyWorkScreen` active workspace card (`rounded-[14px] border border-[#DDF69C]/16`, right slot beside module title; replaces Infi mascot in workspace hero) | Frosted emerald glass mobile wireframe frame with warm ivory modular grid cards and a glowing lime focus plate on deep forest green | Editorial 3D studio render of a frosted emerald glass mobile wireframe frame displaying layered warm ivory modular grid cards and a muted lime accent card over deep forest green, zero text. |

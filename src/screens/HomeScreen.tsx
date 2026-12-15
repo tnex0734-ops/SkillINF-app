@@ -48,18 +48,19 @@ export const HomeScreen: React.FC = () => {
 
   return (
     <div className="device-screen flex flex-col bg-[#F5F2E8]">
-      <main className="device-screen__content--home device-safe-top px-4 pt-3">
-        {/* 1. Calm Content-Area Greeting (zero navbar clutter or redundant profile avatar) */}
-        <header className="pt-1">
+      <main className="device-screen__content--home device-safe-top px-4 pt-3.5">
+        {/* 1. Spacious Content-Area Greeting (zero navbar clutter) */}
+        <header className="pt-1.5">
           <h1 className="si-editorial-h1 min-w-0 text-[#0B2B1E]">
             Good morning, {student.name.split(' ')[0]}.
           </h1>
         </header>
 
-        {/* 2. Compact Rectangular Active-Track Card (zero text truncation) */}
+        {/* 2. Compact Rectangular Active-Track Card (internal grid, zero orphan eyebrow break) */}
         <section aria-label="Current learning track">
           <ActiveLearningCard
-            programLabel="UI/UX Design Internship · Module 2"
+            programLabel="UI/UX DESIGN INTERNSHIP"
+            moduleTag="MODULE 02"
             lessonTitle={currentLesson?.title ?? 'Mobile Layout, Safe Areas & Touch Targets'}
             progressPct={progressPct}
             onContinue={() => navigate('lesson-detail', currentLesson?.id)}
@@ -68,12 +69,12 @@ export const HomeScreen: React.FC = () => {
           />
         </section>
 
-        {/* 3. Four Quick-Access Destinations (Custom 3D Icons + Headings only) */}
+        {/* 3. Four Quick-Access Destinations (Custom 3D Icons + Headings only, zero truncation) */}
         <section aria-label="Quick access">
           <h2 className="text-[14px] font-semibold text-[#0B2B1E]">
             Quick access
           </h2>
-          <div className="mt-2 grid grid-cols-2 gap-2.5">
+          <div className="mt-2 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5">
             {[
               {
                 label: 'Internships',

@@ -22,7 +22,6 @@ import {
   EmptyState,
   FilterChip,
   SectionHeader,
-  SkeletonCard,
   StatusBadge,
 } from '@/components/ui/Primitives';
 import { getDomainCardArt } from '@/data/assets';
@@ -203,14 +202,12 @@ export const InternshipResultsScreen: React.FC = () => {
     setExploreDomain,
     savedProgramIds,
     toggleSaveProgram,
-    applications,
     navigate,
     reducedMotion,
   } = useAppState();
 
   const [sortBy, setSortBy] = useState<'recommended' | 'shortest' | 'longest'>('recommended');
   const [savedOnly, setSavedOnly] = useState(false);
-  const [simulatingLoad, setSimulatingLoad] = useState(false);
 
   const filtered = useMemo(() => {
     const q = exploreQuery.trim().toLowerCase();
@@ -231,83 +228,94 @@ export const InternshipResultsScreen: React.FC = () => {
     return list;
   }, [exploreQuery, exploreDomain, savedOnly, savedProgramIds, sortBy]);
 
-  const triggerLoadingPreview = () => {
-    setSimulatingLoad(true);
-    window.setTimeout(() => setSimulatingLoad(false), 450);
-  };
-
   return (
     <div className="device-screen flex flex-col bg-[#F3F1E7]">
       <ScreenHeader
         showBack
         onBack={goBack}
         title="Internship tracks"
-        subtitle={`${filtered.length} sample programmes`}
-        rightSlot={
-          <button
-            type="button"
-            onClick={triggerLoadingPreview}
-            className="min-h-[40px] rounded-full bg-[#E3EBDD] px-3 text-[12px] font-semibold text-[#143A2B] cursor-pointer"
-          >
-            Refresh
-          </button>
-        }
       />
 
       <main className="device-screen__content px-4 pt-3">
+        {/* Search */}
         <div className="relative">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#43564A]"
+            className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#43564A]"
             aria-hidden="true"
           />
           <input
             type="search"
             enterKeyHint="search"
-            aria-label="Filter internship results"
+            aria-label="Search internship tracks"
             value={exploreQuery}
             onChange={(e) => setExploreQuery(e.target.value)}
-            placeholder="Search role, domain, skill..."
-            className="min-h-[48px] w-full rounded-full border border-[#143A2B]/14 bg-[#F8F7F0] pr-10 pl-10 text-[16px] text-[#18251E]"
+            placeholder="Search track, domain, or skill"
+            className="min-h-[48px] w-full rounded-full border border-[#0B2B1E]/18 bg-[#FBFAF4] pr-11 pl-11 text-[16px] text-[#18251E] placeholder:text-[#536258] transition-colors focus:border-[#1D6844] focus:outline-none focus:ring-2 focus:ring-[#1D6844]/20"
           />
           {exploreQuery && (
             <button
               type="button"
               aria-label="Clear search"
               onClick={() => setExploreQuery('')}
-              className="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[#43564A] cursor-pointer"
+              className="absolute top-1/2 right-2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-[#43564A] hover:bg-[#E2EBDD] cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </div>
 
-        <div className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4 py-1">
-          <FilterChip selected={savedOnly} onClick={() => setSavedOnly((v) => !v)}>
-            Saved ({savedProgramIds.length})
-          </FilterChip>
-          {(['All', ...DOMAIN_OPTIONS] as (DomainTag | 'All')[]).map((d) => (
-            <FilterChip
-              key={d}
-              selected={exploreDomain === d}
-              onClick={() => setExploreDomain(d)}
-            >
-              {d}
-            </FilterChip>
-          ))}
+        {/* Dedicated Saved icon-only toggle + Horizontally Scrollable Category Chips */}
+        <div className="mt-3 flex items-center gap-2">
+          <button
+            type="button"
+            aria-label={`Filter saved tracks (${savedProgramIds.length})`}
+            aria-pressed={savedOnly}
+            onClick={() => setSavedOnly((v) => !v)}
+            className={`relative inline-flex h-[40px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-full border px-2.5 transition-colors cursor-pointer ${
+              savedOnly
+                ? 'border-[#0B2B1E] bg-[#0B2B1E] text-[#B9ED49]'
+                : 'border-[#0B2B1E]/14 bg-[#FBFAF4] text-[#0B2B1E] hover:bg-[#E2EBDD]'
+            }`}
+          >
+            <Bookmark
+              className={`h-4 w-4 ${savedOnly ? 'fill-[#B9ED49]' : ''}`}
+              aria-hidden="true"
+            />
+            {savedProgramIds.length > 0 && (
+              <span className="font-mono-num text-[12px] font-semibold leading-none">
+                {savedProgramIds.length}
+              </span>
+            )}
+          </button>
+
+          <span className="h-6 w-px shrink-0 bg-[#0B2B1E]/12" aria-hidden="true" />
+
+          <div
+            role="region"
+            aria-label="Filter by domain"
+            className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto py-1 pr-6 [mask-image:linear-gradient(to_right,black_0%,black_90%,transparent_100%)]"
+          >
+            {(['All', ...DOMAIN_OPTIONS] as (DomainTag | 'All')[]).map((d) => (
+              <FilterChip
+                key={d}
+                selected={exploreDomain === d}
+                onClick={() => setExploreDomain(d)}
+              >
+                {d}
+              </FilterChip>
+            ))}
+          </div>
         </div>
 
-        {/* Sort row */}
-        <div className="mt-2.5 flex items-center justify-between gap-2">
-          <span className="text-[12px] font-medium text-[#43564A]">
-            Durations vary by track (4–10 wks)
-          </span>
-          <label className="flex items-center gap-1.5 text-[12px] font-semibold text-[#143A2B]">
-            <span>Sort:</span>
+        {/* Dedicated Compact Sort Row */}
+        <div className="mt-2 flex items-center justify-end">
+          <label className="flex items-center gap-2 text-[12.5px] font-medium text-[#435247]">
+            <span>Sort</span>
             <select
               aria-label="Sort internship tracks"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-              className="min-h-[36px] rounded-full border border-[#143A2B]/16 bg-[#F8F7F0] px-2.5 text-[12px] font-semibold text-[#143A2B]"
+              className="min-h-[40px] rounded-full border border-[#0B2B1E]/16 bg-[#FBFAF4] px-3.5 text-[16px] font-semibold leading-none text-[#0B2B1E] cursor-pointer"
             >
               <option value="recommended">Recommended</option>
               <option value="shortest">Shortest first</option>
@@ -316,19 +324,13 @@ export const InternshipResultsScreen: React.FC = () => {
           </label>
         </div>
 
-        <div className="mt-3 flex flex-col gap-3 pb-2">
-          {simulatingLoad ? (
-            <>
-              <SkeletonCard />
-              <SkeletonCard />
-            </>
-          ) : filtered.length > 0 ? (
+        <div className="mt-3 flex flex-col gap-3.5 pb-2">
+          {filtered.length > 0 ? (
             filtered.map((program) => (
               <InternshipCard
                 key={program.id}
                 program={program}
                 saved={savedProgramIds.includes(program.id)}
-                appStatus={applications[program.id]}
                 onToggleSave={() => toggleSaveProgram(program.id)}
                 onOpen={() => navigate('internship-detail', program.id)}
                 reducedMotion={reducedMotion}

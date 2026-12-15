@@ -78,3 +78,17 @@ This report records every requested design, engineering, motion, responsive-QA, 
 
 ### Unresolved Names (Verified Honest Status)
 - **State Show** & **ML Core:** Confirmed unresolved in workspace skill directories and `docs/SKILLS-AND-INSTALLATION.md`; not fabricated or aliased.
+
+---
+
+## 7. V11 Targeted Home, Internship Tracks & My Work Pass
+
+| Skill / Tool | Source & Command / File | Actual Result Observed |
+|---|---|---|
+| **Prototype & Continuous Research** | `.agents/skills/prototype/` + `SCREEN-REFINEMENT-RESEARCH.md` | Documented real-world layout benchmarks (Coursera, Duolingo, LinkedIn, Handshake, Linear, Todoist, Notion) and compared 3 `My Work` architectures before implementing Split Studio. |
+| **Impeccable** (`4.13.1`) | `.agents/skills/impeccable/scripts/impeccable.cmd detect --json --changed` | Returned `0` findings in edited `.tsx` files (`HomeScreen.tsx`, `ExploreScreens.tsx`, `MyWorkScreens.tsx`, `LearningAndProjectCards.tsx`, `OpportunityCards.tsx`, `EventAndCredentialCards.tsx`); `src/styles/tokens.css` retains project-mandated `Instrument Serif` + `Inter`. |
+| **Break UI** | `.agents/skills/break-ui/` + `tests/ui-responsive/v11-break-ui-stress.mjs` | Stress-tested longer headings, count `99+`, and aborted `/assets/cards/` fetches at `360×800` and `390×844`: `overflowX: 0`, `eyebrowTruncated: false`, `wsEyebrowSingleLine: true`, `fallbackActivated: true`. |
+| **Transitions.dev** (`0.12.0`) | `npx --yes transitions-agent --json` | `score: 100`, `grade: "smooth"`, `81` scanned files, `7` informational notes, zero timing/off-scale errors. |
+| **Facet Multi-Device Checker** | `npx @chandra14/facet-check ... -d phones` on `?screen=home`, `?screen=my-work`, `?screen=internship-results` | Passed all three screens with `6 devices · 0 errors · 0 warnings` each (`test-results/facet-v11-{home,mywork,tracks}/`). |
+| **Playwright 6-Viewport V11 Audit** | `tests/ui-responsive/v11-three-screens-audit.mjs` across `360×800`, `390×844`, `412×915`, `1366×768`, `1440×900`, `1536×730` | `errors: 0`, `overflowX: 0`, `homeOverflowY: 0`, `programEyebrowTruncated: false`, `module02SingleLine: true`, `wsEyebrowSingleLine: true`, `clippedOrWrapped: false` on all 4 Quick Access tiles, `customArtLoaded: true`, `navOverlapAfterScroll: false`. |
+| **UI/UX Pro Max / Web Design Guidelines / Mobile Native / Gravitas / Ponytail** | Design-system hygiene + `npm run typecheck`, `npm run lint`, `npm run build` | Raised Sort `<select>` to `16px` mobile-safe sizing, added `@container device` rules in `tokens.css` for `< 365px` / `< 350px` scaled desktop shells, preserved semantic accessibility controls, and passed TS/ESLint/Vite cleanly. |

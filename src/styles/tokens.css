@@ -348,6 +348,8 @@ body {
 
 .device-shell {
   position: relative;
+  container-type: inline-size;
+  container-name: device;
   justify-self: center;
   width: min(390px, calc((100dvh - 32px) * 0.462085), calc(100vw - 32px));
   aspect-ratio: 390 / 844;
@@ -613,6 +615,41 @@ body {
   .floating-nav {
     min-height: 54px;
     bottom: 8px;
+  }
+}
+
+/* Container query for scaled desktop shells < 365px wide (e.g. 1366x768 -> 340px, 1536x730 -> 322px) */
+@container device (max-width: 365px) {
+  .si-qa-tile {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .si-qa-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .si-qa-icon img {
+    width: 28px;
+    height: 28px;
+  }
+  .si-qa-label {
+    font-size: 13px;
+  }
+  .si-continue-btn {
+    min-width: 108px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}
+
+@container device (max-width: 350px) {
+  .si-active-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.01em;
+  }
+  .si-active-moduletag {
+    font-size: 10.5px;
+    padding-inline: 6px;
   }
 }
 

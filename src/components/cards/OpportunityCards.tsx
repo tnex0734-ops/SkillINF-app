@@ -93,7 +93,6 @@ interface InternshipCardProps {
 export const InternshipCard: React.FC<InternshipCardProps> = ({
   program,
   saved,
-  appStatus,
   onToggleSave,
   onOpen,
   reducedMotion = false,
@@ -109,7 +108,7 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
           aspect="compact"
           reducedMotion={reducedMotion}
           badge={
-            <span className="inline-flex items-center rounded-full border border-[#0B2B1E]/12 bg-[#F9F7F0]/94 px-2.5 py-0.5 text-[12px] font-semibold text-[#0B2B1E] shadow-xs">
+            <span className="inline-flex items-center rounded-full border border-[#0B2B1E]/12 bg-[#F9F7F0]/94 px-2.5 py-0.5 text-[12px] font-semibold text-[#0B2B1E]">
               {program.domain}
             </span>
           }
@@ -120,7 +119,7 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
           onClick={onToggleSave}
           aria-label={saved ? `Remove ${program.title} from saved` : `Save ${program.title}`}
           aria-pressed={saved}
-          className="absolute top-2.5 right-2.5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0B2B1E]/12 bg-[#F9F7F0]/94 text-[#0B2B1E] shadow-xs hover:bg-[#E2EBDD] cursor-pointer"
+          className="absolute top-2.5 right-2.5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#0B2B1E]/12 bg-[#F9F7F0]/94 text-[#0B2B1E] hover:bg-[#E2EBDD] cursor-pointer"
         >
           <Bookmark
             className={`h-4 w-4 ${saved ? 'fill-[#0B2B1E]' : ''}`}
@@ -134,31 +133,13 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
         onClick={onOpen}
         className="block w-full p-4 text-left cursor-pointer"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono-num text-[12px] font-semibold text-[#1D6844]">
-            {program.durationWeeks} weeks
-          </span>
-          {appStatus && appStatus !== 'not-applied' ? (
-            <StatusBadge tone={appStatus === 'accepted' ? 'success' : 'warning'}>
-              {appStatus === 'accepted'
-                ? 'Accepted (Demo)'
-                : appStatus === 'under-review'
-                  ? 'Under review'
-                  : 'Applied'}
-            </StatusBadge>
-          ) : (
-            <span className="text-[12px] font-medium text-[#536258]">
-              {program.level}
-            </span>
-          )}
-        </div>
+        <p className="font-mono-num text-[12px] font-semibold text-[#1D6844]">
+          {program.durationWeeks} weeks
+        </p>
 
-        <h3 className="si-h3 mt-1.5 min-w-0 text-[#0B2B1E] break-words">
+        <h3 className="si-h3 mt-1 min-w-0 text-[#0B2B1E] break-words">
           {program.title}
         </h3>
-        <p className="mt-1 line-clamp-2 text-[13.5px] leading-snug text-[#435247]">
-          {program.outcome}
-        </p>
 
         <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#0B2B1E]/8 pt-2.5 text-[12.5px] font-semibold text-[#1D6844]">
           <span className="font-normal text-[#536258]">{program.mode}</span>
