@@ -41,7 +41,7 @@ export const FeaturedOpportunityCard: React.FC<FeaturedOpportunityCardProps> = (
 
       <div className="p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono-num text-[12px] font-semibold text-[#DDF69C]">
+          <span className="tabular-nums text-[12px] font-semibold text-[#DDF69C]">
             {program.durationWeeks} weeks · {program.level}
           </span>
           {appStatus && appStatus !== 'not-applied' && (
@@ -197,18 +197,20 @@ export const InternshipListItem: React.FC<InternshipListItemProps> = ({
       <CardShell
         variant="neutral"
         interactive
-        className="rounded-[20px] border-[#D8DED0] bg-[#FBFAF4] shadow-[0_4px_18px_rgba(18,61,44,0.05)]"
+        className="rounded-[20px] border-[#D8DED0] bg-[#FBFAF4]"
       >
         <button
           type="button"
           onClick={onOpen}
-          className="group flex min-w-0 w-full items-center gap-2.5 p-2.5 text-left active:scale-[0.99] cursor-pointer"
+          className="group flex min-w-0 w-full items-center gap-3 p-2.5 text-left active:scale-[0.99] cursor-pointer"
         >
           <div className="grid h-[58px] w-[74px] shrink-0 place-items-center overflow-hidden rounded-[12px] bg-[#E9EFE3]">
             {artUrl ? (
               <img
                 src={artUrl}
                 alt={`${program.domain} artwork`}
+                width={148}
+                height={116}
                 className="h-full w-full object-cover object-center scale-[1.06] transition-transform duration-200 ease-out group-hover:scale-[1.08]"
               />
             ) : (

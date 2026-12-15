@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+/* Matched Fallback Fonts (zero layout shift on Slow 4G / cold cache before Google Fonts swap) */
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 70%;
+  ascent-override: 132%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Segoe UI");
+  size-adjust: 105%;
+  ascent-override: 92%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  src: local("Consolas"), local("Courier New");
+  size-adjust: 100%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 /* Skillinf Design & Motion System v5 — Editorial Green Glass / Soft Organic Tech */
 :root {
   color-scheme: light;
@@ -56,11 +84,11 @@
   --si-space-12: 48px;
 
   /* Global Typography System (Instrument Serif + Inter + IBM Plex Mono) */
-  --si-font-serif: "Instrument Serif", Georgia, serif;
-  --si-font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --si-font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --si-font-ui: "Inter", "Inter Fallback", system-ui, -apple-system, sans-serif;
   --si-font-display: var(--si-font-ui);
   --si-font-body: var(--si-font-ui);
-  --si-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --si-font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, SFMono-Regular, monospace;
 
   --si-type-display-xl: 40px;
   --si-type-display-l: 34px;
@@ -365,6 +393,10 @@ body {
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
 
+.device-screen--has-infi-fab .device-screen__content {
+  padding-bottom: calc(144px + env(safe-area-inset-bottom, 0px));
+}
+
 .device-screen__content--home {
   flex: 1;
   min-height: 0;
@@ -440,59 +472,54 @@ body {
 
 .si-elevated-card {
   background: var(--si-surface);
-  box-shadow: var(--si-surface-shadow);
-  border: 1px solid rgba(20, 58, 43, 0.08);
+  border: 1px solid rgba(20, 58, 43, 0.14);
 }
 
 .si-mint-panel {
   background: var(--si-surface-muted);
-  border: 1px solid rgba(20, 58, 43, 0.07);
+  border: 1px solid rgba(20, 58, 43, 0.09);
 }
 
-/* V9 Card Surface Variants */
+/* V9 Card Surface Variants (single elevation rule: crisp border OR shadow) */
 .si-card-neutral {
   background: var(--si-surface);
-  border: 1px solid rgba(11, 43, 30, 0.1);
+  border: 1px solid rgba(11, 43, 30, 0.12);
 }
 
 .si-card-soft {
   background: rgba(226, 235, 221, 0.72);
-  border: 1px solid rgba(11, 43, 30, 0.08);
+  border: 1px solid rgba(11, 43, 30, 0.1);
 }
 
 .si-card-image-led {
   background: var(--si-surface);
-  border: 1px solid rgba(11, 43, 30, 0.1);
-  box-shadow: 0 8px 22px rgba(7, 31, 22, 0.06);
+  border: 1px solid rgba(11, 43, 30, 0.12);
 }
 
 .si-card-featured {
   background: linear-gradient(155deg, #164935 0%, #0E3425 56%, #071F16 100%);
-  border: 1px solid rgba(185, 237, 73, 0.24);
-  box-shadow: 0 16px 34px rgba(7, 31, 22, 0.18);
+  box-shadow: 0 16px 34px rgba(7, 31, 22, 0.22);
 }
 
 .si-card-dark {
   background: #0B2B1E;
-  border: 1px solid rgba(221, 246, 156, 0.16);
+  border: 1px solid rgba(221, 246, 156, 0.18);
 }
 
 .si-card-progress {
   background: var(--si-surface);
-  border: 1px solid rgba(29, 104, 68, 0.14);
+  border: 1px solid rgba(29, 104, 68, 0.16);
 }
 
 .si-card-credential {
   background: linear-gradient(160deg, #FAF8F2 0%, #F5F2E8 62%, #E8EFE2 100%);
   border: 1px solid rgba(18, 61, 44, 0.16);
-  box-shadow: 0 10px 26px rgba(7, 31, 22, 0.07);
 }
 
 .si-card-selected {
   background: var(--si-green-700);
   border: 1px solid var(--si-green-700);
   color: var(--si-ivory-100);
-  box-shadow: 0 8px 24px rgba(11, 43, 30, 0.14);
 }
 
 /* Error shake micro-interaction (transitions.dev) */
@@ -549,6 +576,10 @@ body {
     padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
   }
 
+  .device-screen--has-infi-fab .device-screen__content {
+    padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+  }
+
   .device-screen__content--home {
     padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   }
@@ -557,6 +588,30 @@ body {
     left: max(14px, env(safe-area-inset-left, 14px));
     right: max(14px, env(safe-area-inset-right, 14px));
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Compact desktop height adjustment (e.g. 1536x730 scaled device frame ~698px) */
+@media (min-width: 601px) and (max-height: 760px) {
+  :root {
+    --si-statusbar-reserve: 28px;
+  }
+
+  .si-iphone-statusbar {
+    height: 28px !important;
+  }
+
+  .device-screen__content--home {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .device-screen__content--home .si-editorial-h1 {
+    font-size: 24px;
+  }
+
+  .floating-nav {
+    min-height: 54px;
+    bottom: 8px;
   }
 }
 

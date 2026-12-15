@@ -1,7 +1,7 @@
 import React from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { AlertTriangle, CheckCircle2, Info, RotateCcw, X } from 'lucide-react';
-import { ContextualInfiFab } from '@/components/ContextualInfiFab';
+import { CONTEXTUAL_SCREENS, ContextualInfiFab } from '@/components/ContextualInfiFab';
 import { FloatingNav } from '@/components/FloatingNav';
 import { IPhoneStatusBar } from '@/components/IPhoneStatusBar';
 import { ScreenExplorer } from '@/components/ScreenExplorer';
@@ -61,7 +61,12 @@ export const DeviceShell: React.FC<DeviceShellProps> = ({ children }) => {
           role="application"
           aria-label="Skillinf mobile prototype"
         >
-          <div className="device-screen">
+          <div
+            className={cn(
+              'device-screen',
+              CONTEXTUAL_SCREENS.has(currentRoute.screen) && 'device-screen--has-infi-fab',
+            )}
+          >
             <IPhoneStatusBar
               tone={DARK_TOP_SCREENS.has(currentRoute.screen) ? 'dark' : 'light'}
             />

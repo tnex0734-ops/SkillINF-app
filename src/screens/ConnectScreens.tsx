@@ -265,8 +265,8 @@ const LayeredConnectStage: React.FC<{
                   </div>
                 </div>
 
-                {/* Learning Next single compact line */}
-                <p className="si-caption mt-auto truncate border-t border-[#0B2B1E]/10 pt-2 font-normal text-[#435247]">
+                {/* Learning Next wrapped cleanly without dead empty gap */}
+                <p className="si-caption mt-2.5 line-clamp-2 border-t border-[#0B2B1E]/10 pt-2 font-normal leading-snug text-[#435247]">
                   Learning next: {peer.wantsToLearn.join(' · ')}
                 </p>
               </>
@@ -739,7 +739,7 @@ export const ChatScreen: React.FC<{ peerId?: string }> = ({ peerId }) => {
         showBack
         onBack={goBack}
         title={peer.name}
-        subtitle={`${peer.track} · Local demo chat`}
+        subtitle={`${peer.domain} · Local demo chat`}
         rightSlot={
           <button
             type="button"

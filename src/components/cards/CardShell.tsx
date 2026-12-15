@@ -102,6 +102,8 @@ export const CardMedia: React.FC<CardMediaProps> = ({
           ref={imgRef}
           src={src}
           alt={alt}
+          width={aspect === 'thumb' ? 164 : 640}
+          height={aspect === 'thumb' ? 120 : 360}
           onError={() => setFailed(true)}
           className={cn(
             'h-full w-full object-cover opacity-100',

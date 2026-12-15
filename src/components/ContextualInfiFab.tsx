@@ -9,7 +9,7 @@ import { useAppState } from '@/state/AppStateContext';
 import type { ScreenId } from '@/types/skillinf';
 import { cn } from '@/utils/cn';
 
-const CONTEXTUAL_SCREENS = new Set<ScreenId>([
+export const CONTEXTUAL_SCREENS = new Set<ScreenId>([
   'internship-detail',
   'learning-module',
   'lesson-detail',

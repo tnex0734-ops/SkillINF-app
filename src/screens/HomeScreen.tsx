@@ -22,7 +22,6 @@ export const HomeScreen: React.FC = () => {
   const {
     student,
     navigate,
-    switchTab,
     lessons,
     reducedMotion,
     registeredEventIds,
@@ -47,29 +46,14 @@ export const HomeScreen: React.FC = () => {
       : recommendedTrack.outcome;
   const isEventRegistered = registeredEventIds.includes(featuredEvent.id);
 
-  const initials = student.name
-    .split(' ')
-    .map((p) => p[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-
   return (
     <div className="device-screen flex flex-col bg-[#F5F2E8]">
       <main className="device-screen__content--home device-safe-top px-4 pt-3">
-        {/* 1. Calm Content-Area Greeting (zero navbar clutter) */}
-        <header className="flex items-center justify-between gap-3 pt-1">
+        {/* 1. Calm Content-Area Greeting (zero navbar clutter or redundant profile avatar) */}
+        <header className="pt-1">
           <h1 className="si-editorial-h1 min-w-0 text-[#0B2B1E]">
             Good morning, {student.name.split(' ')[0]}.
           </h1>
-          <button
-            type="button"
-            onClick={() => switchTab('profile')}
-            aria-label={`Open ${student.name} profile`}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0B2B1E]/14 bg-[#0B2B1E] text-[12.5px] font-bold text-[#B9ED49] hover:bg-[#123D2C] cursor-pointer"
-          >
-            {initials}
-          </button>
         </header>
 
         {/* 2. Compact Rectangular Active-Track Card (zero text truncation) */}

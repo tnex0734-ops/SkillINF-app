@@ -42,12 +42,14 @@ export const EventCard: React.FC<EventCardProps> = ({
         <button
           type="button"
           onClick={onOpen}
-          className="group flex min-w-0 w-full items-center gap-2.5 p-2.5 text-left active:scale-[0.99] cursor-pointer"
+          className="group flex min-w-0 w-full items-center gap-3 p-2.5 text-left active:scale-[0.99] cursor-pointer"
         >
           <div className="grid h-[58px] w-[74px] shrink-0 place-items-center overflow-hidden rounded-[12px] bg-[#F5F2E8]">
             <img
               src={artUrl}
               alt={`${event.title} trophy artwork`}
+              width={148}
+              height={116}
               className="h-full w-full object-cover object-center scale-[1.06] transition-transform duration-200 ease-out group-hover:scale-[1.08]"
             />
           </div>
@@ -321,21 +323,26 @@ export const QuickAccessTile: React.FC<QuickAccessTileProps> = ({
     type="button"
     onClick={onClick}
     className={cn(
-      'si-hover-lift flex min-h-[50px] min-w-0 items-center gap-2.5 rounded-[16px] border border-[#D8DED0] bg-[#FBFAF4] px-3 py-1.5 text-left shadow-[0_3px_12px_rgba(18,61,44,0.045)] transition-colors duration-150 hover:bg-[#E3EBDD]/55 active:scale-[0.98] cursor-pointer',
+      'si-hover-lift flex min-h-[50px] min-w-0 items-center gap-3 rounded-[16px] border border-[#D8DED0] bg-[#FBFAF4] px-3 py-2 text-left transition-colors duration-150 hover:bg-[#E3EBDD]/55 active:scale-[0.98] cursor-pointer',
       className,
     )}
   >
     {illustration ? (
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden">
         <img
           src={illustration}
           alt=""
           aria-hidden="true"
-          className="h-8 w-8 object-contain"
+          width={32}
+          height={32}
+          className={cn(
+            'h-8 w-8 object-contain',
+            illustration.includes('projects-layers') && 'scale-[1.06]',
+          )}
         />
       </span>
     ) : (
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[12px] bg-[#E3EBDD] text-[#0B2B1E]">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-[#E3EBDD] text-[#0B2B1E]">
         {icon}
       </span>
     )}

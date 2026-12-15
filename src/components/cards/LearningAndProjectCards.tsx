@@ -57,6 +57,8 @@ export const ActiveLearningCard: React.FC<ActiveLearningCardProps> = ({
             src={HOME_COVER_ASSETS.uiUxStudio}
             alt=""
             aria-hidden="true"
+            width={104}
+            height={76}
             className="h-full w-full object-cover object-center"
           />
         </div>

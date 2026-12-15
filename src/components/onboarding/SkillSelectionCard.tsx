@@ -54,6 +54,8 @@ export const SkillSelectionCard: React.FC<SkillSelectionCardProps> = ({
         src={illustration}
         alt=""
         aria-hidden="true"
+        width={156}
+        height={128}
         className={cn(
           'h-[64px] w-[78px] object-contain',
           !reducedMotion && 'transition-transform duration-150 ease-out group-active:scale-95',

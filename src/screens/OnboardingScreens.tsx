@@ -280,7 +280,7 @@ export const CreateAccountScreen: React.FC = () => {
               type="text"
               value={college}
               onChange={(e) => setCollege(e.target.value)}
-              placeholder="e.g. Sreenidhi Institute of Science & Technology"
+              placeholder="e.g. Sreenidhi Institute"
               className="min-h-[48px] w-full rounded-[14px] border border-[#143A2B]/18 bg-[#F8F7F0] px-3.5 text-[16px] text-[#18251E]"
             />
           </FormField>

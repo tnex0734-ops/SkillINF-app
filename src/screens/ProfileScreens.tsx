@@ -181,7 +181,7 @@ export const ProfileScreen: React.FC = () => {
               </div>
               <div className="min-w-0">
                 <h3 className="si-h3 truncate text-[#F5F2E8]">{student.name}</h3>
-                <p className="mt-0.5 truncate text-[12.5px] text-[#D4E1CD]">
+                <p className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug text-[#D4E1CD]">
                   {student.college}
                 </p>
               </div>

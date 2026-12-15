@@ -2,7 +2,7 @@ import { chromium } from 'file:///C:/Users/TNEX/AppData/Local/npm-cache/_npx/e41
 import * as fs from 'fs';
 import * as path from 'path';
 
-const BASE_URL = 'http://127.0.0.1:5176';
+const BASE_URL = process.env.TARGET_URL || 'http://127.0.0.1:5176';
 const OUT_DIR = path.resolve('test-results', 'ss');
 fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -103,6 +103,7 @@ async function waitImages(page) {
     for (const vp of [
       { label: '06b-home-360x800.png', width: 360, height: 800, isMobile: true },
       { label: '06c-home-1366x768-desktop.png', width: 1366, height: 768, isMobile: false },
+      { label: '06d-home-1536x730-desktop.png', width: 1536, height: 730, isMobile: false },
     ]) {
       const ctx = await browser.newContext({
         viewport: { width: vp.width, height: vp.height },

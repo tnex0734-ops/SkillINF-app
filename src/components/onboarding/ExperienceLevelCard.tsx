@@ -39,6 +39,8 @@ export const ExperienceLevelCard: React.FC<ExperienceLevelCardProps> = ({
         src={option.illustration}
         alt=""
         aria-hidden="true"
+        width={192}
+        height={124}
         className={cn(
           'h-full w-full object-cover',
           !reducedMotion && 'transition-transform duration-150 ease-out group-active:scale-[0.98]',

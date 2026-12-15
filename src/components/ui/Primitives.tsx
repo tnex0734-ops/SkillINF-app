@@ -394,17 +394,19 @@ export const FormField: React.FC<FormFieldProps> = ({
       {label}
     </label>
     {children}
-    {error ? (
-      <p
-        role="alert"
-        className="si-shake flex items-center gap-1.5 text-[12.5px] font-medium text-[#7F2F23]"
-      >
-        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>{error}</span>
-      </p>
-    ) : hint ? (
-      <p className="text-[12px] text-[#5E6D63]">{hint}</p>
-    ) : null}
+    <div className="min-h-[18px]">
+      {error ? (
+        <p
+          role="alert"
+          className="si-shake flex items-center gap-1.5 text-[12.5px] font-medium leading-[1.35] text-[#7F2F23]"
+        >
+          <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </p>
+      ) : hint ? (
+        <p className="text-[12px] leading-[1.35] text-[#5E6D63]">{hint}</p>
+      ) : null}
+    </div>
   </div>
 );
 
