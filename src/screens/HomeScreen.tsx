@@ -43,7 +43,7 @@ export const HomeScreen: React.FC = () => {
   const recommendedCover = getHomeTrackCover(recommendedTrack.domain);
   const recommendedOutcome =
     recommendedTrack.domain === 'AI & ML'
-      ? 'Build, train and evaluate models.'
+      ? 'Build, train & evaluate models.'
       : recommendedTrack.outcome;
   const isEventRegistered = registeredEventIds.includes(featuredEvent.id);
 
@@ -59,14 +59,9 @@ export const HomeScreen: React.FC = () => {
       <main className="device-screen__content--home device-safe-top px-4 pt-3">
         {/* 1. Calm Content-Area Greeting (zero navbar clutter) */}
         <header className="flex items-center justify-between gap-3 pt-1">
-          <div className="min-w-0">
-            <h1 className="si-editorial-h1 text-[#0B2B1E]">
-              Good morning, {student.name.split(' ')[0]}.
-            </h1>
-            <p className="mt-0.5 text-[12.5px] font-medium text-[#435247]">
-              UI/UX Design Internship · Week 2
-            </p>
-          </div>
+          <h1 className="si-editorial-h1 min-w-0 text-[#0B2B1E]">
+            Good morning, {student.name.split(' ')[0]}.
+          </h1>
           <button
             type="button"
             onClick={() => switchTab('profile')}
@@ -94,7 +89,7 @@ export const HomeScreen: React.FC = () => {
           <h2 className="text-[14px] font-semibold text-[#0B2B1E]">
             Quick access
           </h2>
-          <div className="mt-1.5 grid grid-cols-2 gap-2">
+          <div className="mt-2 grid grid-cols-2 gap-2.5">
             {[
               {
                 label: 'Internships',

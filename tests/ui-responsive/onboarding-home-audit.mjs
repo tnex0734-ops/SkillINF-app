@@ -13,6 +13,7 @@ const VIEWPORTS = [
   { name: '768x1024', width: 768, height: 1024, isMobile: false },
   { name: '1366x768', width: 1366, height: 768, isMobile: false },
   { name: '1440x900', width: 1440, height: 900, isMobile: false },
+  { name: '1536x730', width: 1536, height: 730, isMobile: false },
 ];
 
 async function waitImages(page) {

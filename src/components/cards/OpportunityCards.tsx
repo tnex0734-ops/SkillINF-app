@@ -204,7 +204,7 @@ export const InternshipListItem: React.FC<InternshipListItemProps> = ({
           onClick={onOpen}
           className="group flex min-w-0 w-full items-center gap-2.5 p-2.5 text-left active:scale-[0.99] cursor-pointer"
         >
-          <div className="grid h-[62px] w-[82px] min-[380px]:h-[66px] min-[380px]:w-[88px] shrink-0 place-items-center overflow-hidden rounded-[14px] bg-[#E9EFE3]">
+          <div className="grid h-[58px] w-[74px] shrink-0 place-items-center overflow-hidden rounded-[12px] bg-[#E9EFE3]">
             {artUrl ? (
               <img
                 src={artUrl}
@@ -217,17 +217,17 @@ export const InternshipListItem: React.FC<InternshipListItemProps> = ({
           </div>
 
           <div className="min-w-0 flex-1 space-y-0.5">
-            <div className="flex min-w-0 items-start justify-between gap-2">
-              <h3 className="min-w-0 text-[14px] font-semibold leading-[1.2] text-[#1C2921]">
-                {program.title.replace(/\s+Track$/, '')}
-              </h3>
-              <span className="shrink-0 rounded-full bg-[#E7EDDF] px-2 py-0.5 text-[12px] font-medium leading-none text-[#31543D]">
+            <h3 className="text-[14px] font-semibold leading-[1.2] tracking-[-0.01em] text-[#1C2921]">
+              {program.title.replace(/\s+Track$/, '')}
+            </h3>
+            <p className="text-[12.5px] leading-[1.3] text-[#66736A]">
+              {description ?? program.outcome}
+            </p>
+            <div className="pt-0.5">
+              <span className="inline-flex items-center rounded-full bg-[#E7EDDF] px-2.5 py-0.5 text-[12px] font-medium leading-[1.15] text-[#31543D]">
                 {program.durationWeeks} weeks
               </span>
             </div>
-            <p className="text-[12.5px] leading-[1.35] text-[#66736A]">
-              {description ?? program.outcome}
-            </p>
           </div>
 
           <ArrowRight className="h-4 w-4 shrink-0 text-[#31543D]" aria-hidden="true" />
