@@ -41,21 +41,28 @@ export const DashboardScreen: React.FC = () => {
           reducedMotion={reducedMotion}
         />
 
-        {/* 6-Step Skillinf Path */}
+        {/* 6-Step Skillinf Path — Prioritized Vertical Stepper */}
         <section className="mt-5" aria-label="Six-step Skillinf journey">
           <h2 className="si-h3 text-[#143A2B]">
             Explore → Certify path
           </h2>
-          <ol className="mt-3 flex flex-col gap-2.5">
+          <ol className="relative mt-3 flex flex-col gap-2">
             {JOURNEY_STAGES.map((stage, idx) => {
               const state = getStageState(idx);
+              const isPrimaryActive = state === 'active' && idx === 2;
               return (
                 <li
                   key={stage.id}
-                  className="si-ivory-card flex items-start gap-3 rounded-[18px] p-3.5"
+                  className={
+                    isPrimaryActive
+                      ? 'flex items-start gap-3 rounded-[18px] border border-[#174832] bg-[#FAF8F2] p-3.5'
+                      : state === 'completed'
+                        ? 'flex items-center gap-3 rounded-[14px] bg-[#E3EBDD]/55 px-3 py-2.5'
+                        : 'si-card-neutral flex items-start gap-3 rounded-[16px] p-3'
+                  }
                 >
                   <span
-                    className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
                       state === 'completed'
                         ? 'bg-[#143A2B] text-[#C9EC50]'
                         : state === 'active'
@@ -65,27 +72,41 @@ export const DashboardScreen: React.FC = () => {
                     aria-hidden="true"
                   >
                     {state === 'completed' ? (
-                      <Check className="h-4 w-4" />
+                      <Check className="h-3.5 w-3.5" />
                     ) : state === 'active' ? (
-                      <CircleDot className="h-4 w-4" />
+                      <CircleDot className="h-3.5 w-3.5" />
                     ) : (
                       <Lock className="h-3.5 w-3.5" />
                     )}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="si-h4 text-[#143A2B]">
+                      <span
+                        className={`text-[14.5px] font-semibold leading-tight ${
+                          state === 'completed' ? 'text-[#43564A]' : 'text-[#143A2B]'
+                        }`}
+                      >
                         {idx + 1}. {stage.label}
                       </span>
-                      <span className="text-[11px] font-semibold text-[#43564A]">
+                      <span
+                        className={`text-[11.5px] font-semibold ${
+                          isPrimaryActive ? 'text-[#1D6844]' : 'text-[#55645A]'
+                        }`}
+                      >
                         {state === 'completed'
                           ? 'Done'
-                          : state === 'active'
-                            ? 'In progress'
-                            : 'Next'}
+                          : isPrimaryActive
+                            ? 'Current step'
+                            : state === 'active'
+                              ? 'In progress'
+                              : 'Next'}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[13px] text-[#43564A]">{stage.shortNote}</p>
+                    {state !== 'completed' && (
+                      <p className="mt-1 text-[13px] leading-snug text-[#43564A]">
+                        {stage.shortNote}
+                      </p>
+                    )}
                   </div>
                 </li>
               );

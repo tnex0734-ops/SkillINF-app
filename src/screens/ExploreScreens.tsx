@@ -50,9 +50,9 @@ export const ExploreHubScreen: React.FC = () => {
   const featuredEvent = SAMPLE_EVENTS[0];
   const quickList = useMemo(() => {
     return INTERNSHIP_PROGRAMS.filter((p) =>
-      exploreDomain === 'All' ? true : p.domain === exploreDomain,
+      exploreDomain === 'All' ? p.id !== featured.id : p.domain === exploreDomain,
     ).slice(0, 3);
-  }, [exploreDomain]);
+  }, [exploreDomain, featured.id]);
 
   return (
     <div className="device-screen flex flex-col bg-[#F3F1E7]">
@@ -393,13 +393,13 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
         }
       />
 
-      <main className="device-screen__content px-4 pt-3 pb-28">
+      <main className="device-screen__content px-4 pt-3">
         {/* Hero with domain-matched artwork */}
         <div className="si-card-featured si-dark-surface overflow-hidden rounded-[26px] text-[#F5F2E8]">
           <CardMedia
             src={getDomainCardArt(program.domain)}
             alt={`${program.domain} programme cover visual`}
-            aspect="wide"
+            aspect="compact"
             badge={
               <span className="inline-flex items-center rounded-full bg-[#071F16]/82 px-2.5 py-1 text-[11px] font-semibold text-[#DDF69C]">
                 {program.durationWeeks} weeks · Sample
@@ -580,35 +580,7 @@ export const ApplicationStateScreen: React.FC<{ programId?: string }> = ({ progr
           </p>
         </div>
 
-        {/* Sample state previewer for QA/evaluation */}
-        <section className="si-mint-panel mt-4 rounded-[20px] p-4" aria-label="Preview sample application states">
-          <p className="text-[13px] font-semibold text-[#2F6545]">
-            Preview sample state
-          </p>
-          <div className="mt-2.5 grid grid-cols-3 gap-2">
-            {(['submitted', 'under-review', 'accepted'] as const).map((stateKey) => (
-              <button
-                key={stateKey}
-                type="button"
-                onClick={() => cycleApplicationSampleState(program.id, stateKey)}
-                aria-pressed={currentStatus === stateKey}
-                className={`min-h-[42px] rounded-full border px-1.5 text-[11.5px] font-semibold whitespace-nowrap cursor-pointer ${
-                  currentStatus === stateKey
-                    ? 'border-[#143A2B] bg-[#143A2B] text-[#C9EC50]'
-                    : 'border-[#143A2B]/14 bg-[#F8F7F0] text-[#18251E]'
-                }`}
-              >
-                {stateKey === 'submitted'
-                  ? 'Submitted'
-                  : stateKey === 'under-review'
-                    ? 'In review'
-                    : 'Accepted'}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <div className="mt-5 flex flex-col gap-2.5 pb-2">
+        <div className="mt-5 flex flex-col gap-2.5">
           {currentStatus === 'accepted' ? (
             <Button variant="primary" fullWidth onClick={() => switchTab('my-work')}>
               Open My Work workspace
@@ -624,6 +596,37 @@ export const ApplicationStateScreen: React.FC<{ programId?: string }> = ({ progr
             Back to Explore
           </Button>
         </div>
+
+        {/* Quiet bottom prototype state previewer */}
+        <section
+          className="mt-6 rounded-[18px] border border-[#143A2B]/10 bg-[#E3EBDD]/55 p-3"
+          aria-label="Preview sample application states"
+        >
+          <p className="text-[12px] font-semibold text-[#43564A]">
+            Preview sample state
+          </p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {(['submitted', 'under-review', 'accepted'] as const).map((stateKey) => (
+              <button
+                key={stateKey}
+                type="button"
+                onClick={() => cycleApplicationSampleState(program.id, stateKey)}
+                aria-pressed={currentStatus === stateKey}
+                className={`min-h-[38px] rounded-full border px-1.5 text-[11.5px] font-semibold whitespace-nowrap cursor-pointer ${
+                  currentStatus === stateKey
+                    ? 'border-[#143A2B] bg-[#143A2B] text-[#C9EC50]'
+                    : 'border-[#143A2B]/14 bg-[#F8F7F0] text-[#18251E]'
+                }`}
+              >
+                {stateKey === 'submitted'
+                  ? 'Submitted'
+                  : stateKey === 'under-review'
+                    ? 'In review'
+                    : 'Accepted'}
+              </button>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );

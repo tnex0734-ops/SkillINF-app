@@ -402,7 +402,7 @@ export const SAMPLE_REVIEWS: Record<'revision-requested' | 'approved', ProjectRe
       'Include an explicit text label next to the amber status dot so colour is never the only signal.',
     ],
     actionableHint:
-      'Add `padding-bottom: 98px` inside the scrollable container and pair the status badge with a crisp Check or Clock icon.',
+      'Add bottom scroll clearance inside the content container and pair the status badge with a crisp Check or Clock icon.',
     nextActionLabel: 'Update & Resubmit',
   },
   approved: {

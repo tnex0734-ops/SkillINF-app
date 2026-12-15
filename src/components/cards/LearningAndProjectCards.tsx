@@ -175,6 +175,7 @@ interface ProjectShowcaseCardProps {
   statusLabel: string;
   statusTone?: 'success' | 'warning' | 'lime' | 'demo';
   dueLabel?: string;
+  compact?: boolean;
   reducedMotion?: boolean;
   actions?: React.ReactNode;
 }
@@ -186,10 +187,37 @@ export const ProjectShowcaseCard: React.FC<ProjectShowcaseCardProps> = ({
   statusLabel,
   statusTone = 'warning',
   dueLabel,
+  compact = false,
   reducedMotion = false,
   actions,
 }) => {
   const artUrl = getProjectCardArt(domain);
+
+  if (compact) {
+    return (
+      <CardShell variant="neutral" className="p-3.5">
+        <div className="flex items-start gap-3">
+          <CardMedia
+            src={artUrl}
+            alt={`${domain} project showcase visual`}
+            aspect="thumb"
+            reducedMotion={reducedMotion}
+            className="h-[60px] w-[76px] rounded-[12px]"
+          />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <StatusBadge tone={statusTone}>{statusLabel}</StatusBadge>
+              {dueLabel && (
+                <span className="text-[12px] font-medium text-[#536258]">{dueLabel}</span>
+              )}
+            </div>
+            <h3 className="si-h4 mt-1.5 text-[#0B2B1E] break-words">{title}</h3>
+          </div>
+        </div>
+        {actions && <div className="mt-3">{actions}</div>}
+      </CardShell>
+    );
+  }
 
   return (
     <CardShell variant="image-led" className="group">

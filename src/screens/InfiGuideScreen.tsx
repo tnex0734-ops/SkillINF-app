@@ -125,9 +125,9 @@ export const InfiGuideScreen: React.FC = () => {
           <h2 className="si-editorial-h1 relative z-10 mt-2 text-[#F5F2E8]">
             {stateHeadline}
           </h2>
-          <p className="relative z-10 mt-1 flex items-center justify-center gap-1.5 text-[11.5px] text-[#B9C8B2]">
+          <p className="relative z-10 mt-1 flex items-center justify-center gap-1.5 text-[12px] text-[#B9C8B2]">
             <Info className="h-3.5 w-3.5 shrink-0 text-[#DDF69C]" aria-hidden="true" />
-            <span>Infi Guide is a visual prototype. Responses are sample content.</span>
+            <span>Sample AI preview · responses use local prototype data.</span>
           </p>
         </section>
 

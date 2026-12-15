@@ -99,7 +99,6 @@ export const SignInScreen: React.FC = () => {
         dark
         onBack={goBack}
         title="Sign in"
-        subtitle="Local prototype session"
         className="relative z-10"
       />
       <div className="device-screen__content device-screen__content--no-nav relative z-10 px-5 pt-4">
@@ -155,28 +154,24 @@ export const SignInScreen: React.FC = () => {
             </div>
           </FormField>
 
-          <div className="flex items-center justify-between text-[12.5px]">
-            <button
-              type="button"
-              onClick={() => {
-                setIdentifier(student.email);
-                setPassword('SkillinfDemo#26');
-                setErrors({});
-              }}
-              className="font-semibold text-[#1D6844] hover:underline cursor-pointer"
-            >
-              Fill sample credentials
-            </button>
-            <span className="text-[#536258]">Demo only</span>
-          </div>
-
           <Button type="submit" variant="primary" fullWidth>
             Continue to Skillinf
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </form>
 
-        <div className="mt-5 border-t border-[#DDF69C]/15 pt-4 text-center">
+        <div className="mt-5 flex flex-col items-center gap-3 border-t border-[#DDF69C]/15 pt-4 text-center">
+          <button
+            type="button"
+            onClick={() => {
+              setIdentifier(student.email);
+              setPassword('SkillinfDemo#26');
+              setErrors({});
+            }}
+            className="inline-flex min-h-[38px] items-center rounded-full border border-[#DDF69C]/28 bg-[#0B2B1E]/85 px-4 text-[12.5px] font-medium text-[#DDF69C] hover:bg-[#123D2C] cursor-pointer"
+          >
+            Fill sample credentials (Demo)
+          </button>
           <p className="text-[14px] text-[#C7D8C0]">
             New to Skillinf?{' '}
             <button

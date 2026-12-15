@@ -63,3 +63,9 @@ Never use pure `#FFFFFF` or `#000000` as dominant backgrounds. Always pair seman
 - **Image Asset Hygiene (`public/assets/cards/`):** Use bespoke domain-matched `800×450` WebP artwork with zero baked text, logos, or UI labels; pair every image with an editorial CSS/HTML overlay only when needed and an accessible `onError` branded surface fallback inside `CardMedia`.
 - **Containment Rule:** Fix clipping/overflow inside flex/grid tracks (`min-width: 0`, `minmax(0, 1fr)`, responsive padding) rather than hiding cut-off controls with `overflow: hidden`.
 - **V10 Home 3D Product-Render Rules (`public/assets/quick-access/*.webp` & `home-covers/*.webp`):** Render transparent `512×512` 3D icons directly on `#FBFAF4` ivory tiles (`object-contain`, zero wrapper boxes, zero label ellipsis); reserve `ActiveLearningCard` as the sole forest-green Home card; avoid mascot stickers on Home tiles; use `getHomeTrackCover(domain)` only for matched domains and fall back to a neutral branded icon panel (`Sparkles`) rather than unrelated imagery.
+
+---
+
+## 6. V10 Global Spacing, Density & Progressive Disclosure Rules
+- **Extended Spacing Scale (`--si-space-*`):** `4, 8, 12, 16, 20, 24, 32, 40, 48, 64px` (`--si-space-1` through `--si-space-16`), with shared `@layer components` container clearance (`.device-screen__content` `96px`, `.device-screen--has-infi-fab .device-screen__content` `144px`) replacing per-screen `pb-*` overrides.
+- **Asset & Badge Restraint:** Never duplicate credential imagery across earned vs. in-progress wallet entries (`credential-seal.webp` vs. domain track cover); keep `Infi` out of formal `CertificateDetail` credential frames; avoid stamping repeating `New`/`Completed`/`Previewable` badge pills on list rows (use quiet `8px` unread dots or inline status labels); separate developer/prototype state toggles cleanly below primary CTAs.

@@ -142,6 +142,7 @@ export const MyWorkScreen: React.FC = () => {
               }
               statusTone={reviewOutcome === 'approved' ? 'success' : 'warning'}
               dueLabel={PROJECT_BRIEF_DATA.dueLabel}
+              compact
               reducedMotion={reducedMotion}
               actions={
                 <div className="grid grid-cols-3 gap-2">
@@ -217,7 +218,7 @@ export const LearningModuleScreen: React.FC = () => {
         subtitle={ACTIVE_MODULES[0].title}
       />
 
-      <main className="device-screen__content px-4 pt-3 pb-28">
+      <main className="device-screen__content px-4 pt-3">
         <div className="si-mint-panel rounded-[22px] p-4">
           <p className="text-[12px] font-semibold text-[#2F6545]">
             {ACTIVE_MODULES[0].weekLabel}
@@ -277,17 +278,17 @@ export const LearningModuleScreen: React.FC = () => {
                       <span className="font-mono-num text-[11.5px] font-semibold text-[#43564A]">
                         Lesson {idx + 1} · {lesson.durationMinutes} min
                       </span>
-                      <StatusBadge
-                        tone={
-                          isCompleted ? 'success' : isCurrent ? 'lime' : 'neutral'
-                        }
-                      >
-                        {isCompleted
-                          ? 'Completed'
-                          : isCurrent
-                            ? 'Up next'
-                            : 'Previewable'}
-                      </StatusBadge>
+                      {isCurrent ? (
+                        <StatusBadge tone="lime">Up next</StatusBadge>
+                      ) : (
+                        <span
+                          className={`text-[11.5px] font-semibold ${
+                            isCompleted ? 'text-[#1D6844]' : 'text-[#55645A]'
+                          }`}
+                        >
+                          {isCompleted ? 'Completed' : 'Previewable'}
+                        </span>
+                      )}
                     </div>
                     <h2 className="font-display mt-1.5 text-[15.5px] font-bold text-[#143A2B]">
                       {lesson.title}
@@ -350,7 +351,7 @@ export const LessonDetailScreen: React.FC<{ lessonId?: string }> = ({ lessonId }
         subtitle={`${lesson.durationMinutes} min reading`}
       />
 
-      <main className="device-screen__content px-5 pt-4 pb-28">
+      <main className="device-screen__content px-5 pt-4">
         {/* Clean editorial typography, no distracting mascot loop while reading */}
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge tone={isCompleted ? 'success' : 'lime'}>
@@ -478,7 +479,7 @@ export const ProjectBriefScreen: React.FC = () => {
         subtitle={PROJECT_BRIEF_DATA.programTitle}
       />
 
-      <main className="device-screen__content px-4 pt-3 pb-28">
+      <main className="device-screen__content px-4 pt-3">
         <div className="si-card-featured si-dark-surface overflow-hidden rounded-[24px] text-[#F5F2E8]">
           <CardMedia
             src={getProjectCardArt('UI/UX Design')}
@@ -603,7 +604,7 @@ export const ProjectSubmissionScreen: React.FC = () => {
         subtitle={submission.title}
       />
 
-      <main className="device-screen__content px-4 pt-3 pb-28">
+      <main className="device-screen__content px-4 pt-3">
         {submittedDone ? (
           <div className="si-ivory-card flex flex-col items-center rounded-[26px] p-5 text-center">
             <InfiCharacter
@@ -745,7 +746,7 @@ export const ReviewFeedbackScreen: React.FC = () => {
         subtitle={review.reviewerLabel}
       />
 
-      <main className="device-screen__content px-4 pt-3 pb-28">
+      <main className="device-screen__content px-4 pt-3">
         {/* Outcome card */}
         <div className="si-ivory-card flex items-center gap-3.5 rounded-[24px] p-4">
           <InfiCharacter
@@ -764,39 +765,6 @@ export const ReviewFeedbackScreen: React.FC = () => {
                 : 'Strong structure — one quick spacing fix'}
             </h2>
             <p className="mt-0.5 text-[12px] text-[#43564A]">{review.reviewedAt}</p>
-          </div>
-        </div>
-
-        {/* Toggle sample states for inspection */}
-        <div className="si-mint-panel mt-3 flex items-center justify-between gap-2 rounded-[16px] p-2.5">
-          <span className="pl-1 text-[12px] font-semibold text-[#143A2B]">
-            Sample state:
-          </span>
-          <div className="flex gap-1.5">
-            <button
-              type="button"
-              onClick={() => setReviewOutcome('revision-requested')}
-              aria-pressed={!isApproved}
-              className={`min-h-[36px] rounded-full px-3 text-[12px] font-semibold cursor-pointer ${
-                !isApproved
-                  ? 'bg-[#143A2B] text-[#C9EC50]'
-                  : 'bg-[#F8F7F0] text-[#43564A]'
-              }`}
-            >
-              Needs update
-            </button>
-            <button
-              type="button"
-              onClick={() => setReviewOutcome('approved')}
-              aria-pressed={isApproved}
-              className={`min-h-[36px] rounded-full px-3 text-[12px] font-semibold cursor-pointer ${
-                isApproved
-                  ? 'bg-[#143A2B] text-[#C9EC50]'
-                  : 'bg-[#F8F7F0] text-[#43564A]'
-              }`}
-            >
-              Approved
-            </button>
           </div>
         </div>
 
@@ -839,7 +807,7 @@ export const ReviewFeedbackScreen: React.FC = () => {
           </div>
         </section>
 
-        <div className="mt-5 flex flex-col gap-2.5 pb-12">
+        <div className="mt-5 flex flex-col gap-2.5">
           <Button
             variant="primary"
             fullWidth
@@ -853,6 +821,39 @@ export const ReviewFeedbackScreen: React.FC = () => {
           <Button variant="secondary" fullWidth onClick={() => navigate('infi-guide')}>
             Ask Infi to help plan this update
           </Button>
+        </div>
+
+        {/* Quiet bottom prototype outcome inspector */}
+        <div className="mt-5 flex items-center justify-between gap-2 rounded-[16px] border border-[#143A2B]/10 bg-[#E3EBDD]/55 p-2.5">
+          <span className="pl-1 text-[12px] font-semibold text-[#43564A]">
+            Preview state:
+          </span>
+          <div className="flex gap-1.5">
+            <button
+              type="button"
+              onClick={() => setReviewOutcome('revision-requested')}
+              aria-pressed={!isApproved}
+              className={`min-h-[34px] rounded-full px-3 text-[12px] font-semibold cursor-pointer ${
+                !isApproved
+                  ? 'bg-[#143A2B] text-[#C9EC50]'
+                  : 'bg-[#F8F7F0] text-[#43564A]'
+              }`}
+            >
+              Needs update
+            </button>
+            <button
+              type="button"
+              onClick={() => setReviewOutcome('approved')}
+              aria-pressed={isApproved}
+              className={`min-h-[34px] rounded-full px-3 text-[12px] font-semibold cursor-pointer ${
+                isApproved
+                  ? 'bg-[#143A2B] text-[#C9EC50]'
+                  : 'bg-[#F8F7F0] text-[#43564A]'
+              }`}
+            >
+              Approved
+            </button>
+          </div>
         </div>
       </main>
     </div>

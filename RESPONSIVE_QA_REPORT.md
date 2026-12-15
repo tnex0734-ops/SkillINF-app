@@ -16,3 +16,13 @@
 
 ## 7 End-to-End Functional Journeys (`390×844`)
 All 7 verified: Onboarding (`Splash → Welcome → Create Account → Interest Setup → Home`), Explore & Apply (`AI & Machine Learning` → `Apply now` → `Application status`), Learning (`Mark lesson complete`), Project (`Project Brief → Submit Project`), Connect (`Connect → Mutual → Chat` message send), Infi Guide (prompt → contextual reply), and Profile → Certificates.
+
+---
+
+## V10 Global Restructuring Verification (`http://127.0.0.1:4173/` Preview Build — Dec 15, 2026)
+- **Playwright Onboarding + Home Matrix (`tests/ui-responsive/onboarding-home-audit.mjs`):** Tested across `360×800`, `390×844`, `412×915`, `768×1024`, `1366×768`, `1440×900`, and `1536×730`. All 7 viewports passed with `errors: 0`, `overflowX: 0`, `homeOverflowY: 0`, `navGapPx: 4–10`, `brokenImgs: []`, `ellipsized: []`, `serifLoaded: true` (`Instrument Serif`), and `uiLoaded: true` (`Inter`).
+- **Facet (`npx @chandra14/facet-check http://127.0.0.1:4173/?screen=home -d phones --screenshots test-results/facet-v10`):** **6 devices · 0 errors · 0 warnings** (`iPhone SE`, `iPhone 17`, `iPhone 18 Pro Max`, `Galaxy S26`, `Pixel 11`, `Android 360×800`).
+- **Transitions.dev (`npx transitions-agent --json`):** **`score: 100` (`grade: "smooth"`)** across `79` scanned files, zero timing/off-scale violations.
+- **Impeccable (`impeccable.cmd detect --json src/screens/ src/components/cards/ src/styles/tokens.css`):** Zero error findings, zero ghost-card or animation findings (only 2 expected `overused-font` notices for the mandated `Instrument Serif` + `Inter` pairing).
+- **Build & Static Gate:** `npm run typecheck`, `npm run lint`, and `npm run build` exited `0`.
+- **Full 32-PNG Visual Inspection:** Regenerated [ss.zip](file:///C:/Users/TNEX/OneDrive/Desktop/skillinf/ss.zip) (`01`–`28` at `390×844` + `05a`/`05b` + `06b` `360×800` + `06c` `1366×768` + `06d` `1536×730`) and visually inspected all restructured screens.

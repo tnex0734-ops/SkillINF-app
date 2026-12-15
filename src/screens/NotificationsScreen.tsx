@@ -8,7 +8,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { EmptyState, FilterChip, StatusBadge } from '@/components/ui/Primitives';
+import { EmptyState, FilterChip } from '@/components/ui/Primitives';
 import { useAppState } from '@/state/AppStateContext';
 import type { AppNotification } from '@/types/skillinf';
 
@@ -65,7 +65,7 @@ export const NotificationsScreen: React.FC = () => {
                 }}
                 className={`si-hover-lift flex items-start gap-3 rounded-[20px] border p-3.5 text-left cursor-pointer ${
                   item.unread
-                    ? 'border-[#143A2B]/22 bg-[#F8F7F0] shadow-[0_8px_22px_rgba(16,48,34,0.07)]'
+                    ? 'border-[#143A2B]/22 bg-[#F8F7F0]'
                     : 'border-[#143A2B]/10 bg-[#F3F1E7]'
                 }`}
               >
@@ -81,15 +81,21 @@ export const NotificationsScreen: React.FC = () => {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       {item.unread && (
-                        <StatusBadge tone="lime" className="px-2 py-0 text-[12px]">
-                          New
-                        </StatusBadge>
+                        <span
+                          className="h-2 w-2 shrink-0 rounded-full bg-[#1D6844]"
+                          aria-label="Unread notification"
+                        />
                       )}
                       <span className="si-caption font-medium text-[#55645A]">
                         {item.timeAgo}
                       </span>
+                      {item.unread && (
+                        <span className="text-[11.5px] font-semibold text-[#1D6844]">
+                          · Unread
+                        </span>
+                      )}
                     </div>
                     <ChevronRight className="h-4 w-4 text-[#55645A]" aria-hidden="true" />
                   </div>

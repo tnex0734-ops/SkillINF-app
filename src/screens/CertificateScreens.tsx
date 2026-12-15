@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Clock, Copy, Download, Share2, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, Copy, Download, Share2, ShieldAlert } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { CertificateMiniCard } from '@/components/cards';
-import { InfiCharacter } from '@/components/InfiCharacter';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import {
   BottomSheet,
@@ -77,25 +76,13 @@ export const CertificateDetailScreen: React.FC<{ certId?: string }> = ({ certId 
               </StatusBadge>
             </div>
 
-            <div className="mt-4 flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-[12px] font-semibold text-[#536258]">
-                  Presented to (Sample)
-                </p>
-                <h2 className="si-display-l mt-1 text-[#0B2B1E]">
-                  {cert.recipientName}
-                </h2>
-              </div>
-              {isEarned ? (
-                <InfiCharacter
-                  pose="celebrate"
-                  size="sm"
-                  reducedMotion={reducedMotion}
-                  decorative
-                />
-              ) : (
-                <Clock className="h-8 w-8 text-[#6D4C0D]" aria-hidden="true" />
-              )}
+            <div className="mt-4">
+              <p className="text-[12px] font-semibold text-[#536258]">
+                Presented to (Sample)
+              </p>
+              <h2 className="si-display-l mt-1 text-[#0B2B1E]">
+                {cert.recipientName}
+              </h2>
             </div>
 
             <p className="mt-3 text-[13px] text-[#435247]">

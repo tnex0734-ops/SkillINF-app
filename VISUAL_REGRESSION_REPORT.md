@@ -45,3 +45,19 @@
 - [tests/ui-responsive/qa-run-config.json](file:///c:/Users/TNEX/OneDrive/Desktop/skillinf/tests/ui-responsive/qa-run-config.json)
 - Run command (with `--workers=1` once `@playwright/test` runner is installed):
   `npx playwright test tests/ui-responsive/skillinf-home.spec.ts --workers=1`
+
+---
+
+## 4. V10 Global Restructuring Visual Comparison (`test-results/ss/`)
+
+| Screen | V10 Restructuring Applied | Visual Evidence Verified |
+|---|---|---|
+| **03 Sign In** | Separated `"Fill sample credentials (Demo)"` outside the white login card | `test-results/ss/03-sign-in.png` |
+| **07 Journey Dashboard** | Compressed completed steps (`1. Explore`, `2. Apply`) and highlighted active Step `3. Learn` | `test-results/ss/07-dashboard.png` |
+| **08 Explore** | Excluded duplicate `UI/UX Design` card right beneath `Featured · UI/UX Design` | `test-results/ss/08-explore.png` |
+| **10 Internship Detail** | Compacted top hero `CardMedia` (`aspect="compact"`) & shared `@layer components` `144px` FAB clearance | `test-results/ss/10-internship-detail.png` |
+| **11 Application Status & 17 Review Feedback** | Moved prototype state toggles cleanly below primary actions & stripped raw backticks from hint prose | `test-results/ss/11-application-state.png`, `test-results/ss/17-review-feedback.png` |
+| **12 My Work & 13 Learning Module** | Used compact horizontal `ProjectShowcaseCard` (`thumb`) and demoted passive `Completed`/`Previewable` pill noise | `test-results/ss/12-my-work.png`, `test-results/ss/13-learning-module.png` |
+| **18 Events & 23 Infi Guide** | Trimmed repeated prototype caveats so events & contextual prompt chips breathe cleanly | `test-results/ss/18-events.png`, `test-results/ss/23-infi-guide.png` |
+| **24 Certificate Wallet & 25 Detail** | Differentiated earned `credential-seal.webp` from active track art (`uiux-design.webp`) and removed mascot clutter inside official credential frame | `test-results/ss/24-certificates.png`, `test-results/ss/25-certificate-detail.png` |
+| **27 Notifications** | Replaced stamped `New` badges with crisp `8px` unread indicator dot + `· Unread` metadata | `test-results/ss/27-notifications.png` |

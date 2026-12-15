@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { EventCard, HackathonCard } from '@/components/cards';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { Button, FilterChip, StatusBadge } from '@/components/ui/Primitives';
+import { Button, FilterChip } from '@/components/ui/Primitives';
 import { SAMPLE_EVENTS } from '@/data/mockData';
 import { useAppState } from '@/state/AppStateContext';
 import type { SkillinfEvent } from '@/types/skillinf';
@@ -32,12 +32,9 @@ export const EventsScreen: React.FC = () => {
       />
 
       <main className="device-screen__content px-4 pt-3">
-        <div className="si-card-soft rounded-[18px] px-4 py-3 text-[13px] leading-snug text-[#435247]">
-          <StatusBadge tone="demo">Sample events</StatusBadge>
-          <p className="mt-1.5">
-            Dates, deadlines, and formats below are labelled sample content for this prototype.
-          </p>
-        </div>
+        <p className="si-caption text-[#435247]">
+          Sample dates, formats, and schedules for prototype exploration.
+        </p>
 
         <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1">
           {(['All', 'Hackathons', 'Workshops', 'Feedback Jams'] as const).map((cat) => (

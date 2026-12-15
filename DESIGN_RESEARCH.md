@@ -199,3 +199,18 @@
   - **Step 2 (`ExperienceLevelCard`):** Replaced plain text bars with 3 horizontal illustrated cards (`Beginner friendly`, `Intermediate`, `Project track` using `public/assets/experience-levels/*-card.webp` inside rounded `16:10` frames) and removed `Primary learning goal (optional)` completely.
   - **Screen 3 (`HomeScreen`):** Retained `Good morning, Arjun.` in the content area with zero navbar notification/Infi clutter, integrated the 4 custom dimensional SVG icons (`public/assets/quick-access/*.svg` — headings only), mapped `Recommended track` dynamically to `/assets/home-covers/{ai-ml-lab,ui-ux-studio,web-development-lab}.webp`, and styled `Upcoming event` with `/assets/home-covers/skillinf-build-sprint.webp` on a subtle mint (`#E3EBDD`) card while preserving strict single-viewport fit (`homeOverflowY === 0`) across `360×800`, `390×844`, and `1366×768`.
 - **What Was Deliberately Not Copied:** Avoided dark-green card saturation across neutral grid/list tiles, forced selection thresholds that block Skip, and unverified prize/duration claims.
+
+---
+
+## 14. V10 Global Restructuring Research — Coursera, Linear & Luma Pattern Discipline (Dec 2026)
+
+- **Source URLs Inspected (Public Pattern Documentation & Local UI/UX Pro Max Search):**
+  - `https://mobbin.com/`, `https://refero.design/`, `https://60fps.design/`, `https://transitions.dev/`
+  - Public Coursera / Linear / Luma progressive-disclosure & card-hierarchy synthesis (`search_web`)
+  - Local UI/UX Pro Max design intelligence query (`python .agents/skills/ui-ux-pro-max/scripts/search.py "progressive disclosure mobile learning dashboard" --domain ux`)
+- **Three-Tier Mobile Hierarchy Studied (Coursera + Linear + Luma):**
+  1. **Coursera Mobile (Learning & Stepper Hierarchy):** Module timelines demote completed lessons/stages to compact checked lines while emphasizing only the current active unit; passive list rows use muted inline duration/status indicators instead of bright badges on every row.
+  2. **Linear Mobile (Issue / Notification Restraint):** Unread items rely on crisp dark icon contrast plus a single `8px` indicator dot and timestamp rather than repeating "New" pills across every list item.
+  3. **Luma Mobile (Event & Detail Disclosure):** Event and opportunity detail screens cap top hero media cleanly (`max-h-[124px]`–`132px`) so schedule, eligibility, and primary CTA surface early without excessive scrolling.
+- **Application to Skillinf V10:** Restructured `DashboardScreen` into a prioritized active-stage stepper, replaced repeated `New`/`Completed`/`Previewable` pill noise in `NotificationsScreen` & `LearningModuleScreen`, demoted prototype state toggles on `ApplicationState` and `ReviewFeedback`, differentiated `CertificateWallet` thumbnails (`credential-seal.webp` vs domain track art), and removed extra mascot decoration inside formal `CertificateDetail`.
+- **Honest Research Boundary:** Login-gated Mobbin screenshot galleries were not accessed behind authentication; all decisions cite verified public patterns, local UI/UX Pro Max rules, and live rendered captures inside this workspace.

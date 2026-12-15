@@ -210,8 +210,16 @@ export const CertificateMiniCard: React.FC<CertificateMiniCardProps> = ({
         className="flex w-full items-start gap-3.5 p-4 text-left cursor-pointer"
       >
         <CardMedia
-          src={CARD_ART_ASSETS.certificates.credentialSeal}
-          alt="Skillinf credential emblem"
+          src={
+            isEarned
+              ? CARD_ART_ASSETS.certificates.credentialSeal
+              : CARD_ART_ASSETS.internships['UI/UX Design']
+          }
+          alt={
+            isEarned
+              ? 'Skillinf earned credential emblem'
+              : `${certificate.programTitle} active track artwork`
+          }
           aspect="thumb"
           reducedMotion={reducedMotion}
           className="h-[68px] w-[72px] rounded-[14px]"

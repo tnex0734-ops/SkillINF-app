@@ -61,3 +61,20 @@ This report records every requested design, engineering, motion, responsive-QA, 
 | **Emil Kowalski Skills (`prototype`, `break-ui`, `mobile-native`, `animation-performance`, `learn-taste`)** | Prototyped Variant A vs Variant B quick-access/recommended cards in `CARD-DESIGN-RESEARCH.md`, verified `Space`/`Enter` keyboard toggles + narrow `360×800` & scaled `1366×768` zero-scroll fit (`homeOverflowY: 0`, `navGapPx >= 8`, zero label/title ellipsis), and updated `DESIGN.md`. | Eliminated `"Internshi..."` / `"Certifica..."` truncation risk and fixed `34px` vertical overflow on scaled `1366×768` desktop frame caused by initial `68px` panels. |
 | **UI/UX Pro Max & Transitions.dev (`transitions-agent 0.12.0`)** | Verified typographic hierarchy (`Instrument Serif` + `Inter` via `document.fonts.check`) and ran `npx --yes transitions-agent --json`. | `score: 100`, `grade: "smooth"`, `77` scanned files, zero timing violations. |
 | **UI Responsive Testing Skill & `@chandra14/facet-check`** | Ran 6-viewport Playwright suite (`onboarding-home-audit.mjs`) + Facet phone suite (`?screen=home`) in Chromium emulation. | Zero console errors, zero broken images, zero horizontal/vertical Home overflow across all 6 viewports (`360×800`, `390×844`, `412×915`, `768×1024`, `1366×768`, `1440×900`). *(Physical device testing remains separate from Chromium emulation.)* |
+
+---
+
+## 6. V10 Global Restructuring Pass (Dec 15, 2026)
+
+| Skill / Tool | Source & Install Status | Files Read / Workflow Invoked | Concrete Influence on V10 |
+|---|---|---|---|
+| **Frontend Design** | Installed via `npx --yes skills add anthropics/skills --skill frontend-design -a antigravity -y` | Read `.agents/skills/frontend-design/SKILL.md` (`1–71`) | Reduced template chrome: removed repeated badge pills (`Notifications`, `LearningModule`), unified typography rhythm, and prevented identical card stacks across `DashboardScreen`. |
+| **Web Design Guidelines** | Installed via `npx --yes skills add vercel-labs/agent-skills --skill web-design-guidelines -a antigravity -y` | Read `.agents/skills/web-design-guidelines/SKILL.md` & `references/command.md` (`1–120`) | Audited `width`/`height` image attributes (`0` missing across 14 asset routes), `tabular-nums`, form error preservation (`min-h-[18px]`), and curly/clean prose without raw markdown ticks. |
+| **Impeccable** | Pre-installed `v4.13.1` (`.agents/skills/impeccable/`) | Ran `impeccable.cmd context` + `impeccable.cmd detect --json` | Enforced single elevation (`border OR shadow`) on light card surfaces and verified 0 error findings across edited `src/` files. |
+| **Emil Kowalski Suite** | Installed (`.agents/skills/emil-design-eng/`, `fix-layout-shift/`, `learn-taste/`, `mobile-native/`, `animate/`, etc.) | Read `emil-design-eng`, `fix-layout-shift`, `learn-taste` | Eliminated Slow-4G CLS (`explore 0.11516 -> 0.00016`, `my-work 0.01192 -> 0.00003`), enforced `Ask Infi` FAB bottom clearance (`144px`), and tightened motion restraint across stepper/card transitions. |
+| **UI/UX Pro Max** | Installed (`.agents/skills/ui-ux-pro-max/`) | Ran `scripts/search.py "progressive disclosure mobile learning dashboard" --domain ux` | Applied heading balance (`text-wrap: balance`), mobile input attributes, and progressive disclosure of prototype/sample toggles & FAQ/step details. |
+| **Design Taste Frontend & Transitions.dev** | Installed (`.agents/skills/design-taste-frontend/`, `transitions-dev/`, `transitions-polish/`) | Read `design-taste-frontend/SKILL.md` (`1–80`); verified `tokens.css` & `presets.ts` timing | Maintained warm ivory predominance across discovery/learning lists and GPU-composited transitions. |
+| **Hallmark / Ponytail / Gravitas** | Installed in `.agents/skills/` | Applied minimal, scoped edits & full `typecheck`/`lint`/`build` verification gate | Preserved existing architecture & state; kept zero unrequested backend or feature additions. |
+
+### Unresolved Names (Verified Honest Status)
+- **State Show** & **ML Core:** Confirmed unresolved in workspace skill directories and `docs/SKILLS-AND-INSTALLATION.md`; not fabricated or aliased.
