@@ -6,7 +6,7 @@ export interface LanyardProps {
   imageFit?: 'cover' | 'contain';
   cardColor?: string;
   orientation?: 'portrait' | 'landscape';
-  finish?: 'glossy' | 'matte' | 'holographic' | 'metallic';
+  finish?: 'glossy' | 'matte' | 'satin' | 'holographic' | 'metallic';
   cornerRadius?: number;
   size?: number;
   anchor?: 'left' | 'center' | 'right';

@@ -7,7 +7,7 @@ import './Lanyard.css';
 
 const CARD_SIZES = {
   portrait: [1.6, 2.25],
-  landscape: [2.25, 1.6]
+  landscape: [2.48, 1.55]
 };
 const ANCHORS = { left: 0.27, center: 0.5, right: 0.73 };
 const THICKNESS = 0.018;
@@ -26,10 +26,11 @@ const CLAMP_BODY = 0.15;
 const FACE_WIDTH = 1024;
 
 const FINISHES = {
-  glossy: { roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, foil: 0, anisotropy: 0 },
-  matte: { roughness: 0.85, metalness: 0, clearcoat: 0, clearcoatRoughness: 0.6, foil: 0, anisotropy: 0 },
-  holographic: { roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, foil: 1, anisotropy: 0 },
-  metallic: { roughness: 0.36, metalness: 0.75, clearcoat: 0.5, clearcoatRoughness: 0.18, foil: 0, anisotropy: 0.7 }
+  glossy: { roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, foil: 0, anisotropy: 0, envMapIntensity: 1 },
+  matte: { roughness: 0.96, metalness: 0, clearcoat: 0, clearcoatRoughness: 0.85, foil: 0, anisotropy: 0, envMapIntensity: 0.12 },
+  satin: { roughness: 0.78, metalness: 0, clearcoat: 0.04, clearcoatRoughness: 0.56, foil: 0, anisotropy: 0, envMapIntensity: 0.38 },
+  holographic: { roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, foil: 1, anisotropy: 0, envMapIntensity: 1 },
+  metallic: { roughness: 0.36, metalness: 0.75, clearcoat: 0.5, clearcoatRoughness: 0.18, foil: 0, anisotropy: 0.7, envMapIntensity: 1 }
 };
 
 const BAND_COLUMNS = [0, 0.07, 0.93, 1];
@@ -313,14 +314,14 @@ const buildEnvironment = renderer => {
     mesh.rotateZ(rotation);
     scene.add(mesh);
   };
-  panel(2.6, [0, 4.5, 8], [9, 4]);
-  panel(6, [-5.5, 0.5, 7], [0.9, 14]);
-  panel(4, [5, -0.5, 8], [0.6, 14]);
-  panel(3.5, [0, -1, 9], [24, 0.35], Math.PI / 3);
-  panel(2.5, [1, 2.5, 9], [24, 0.2], Math.PI / 3);
-  panel(1.4, [0, 6, -6], [12, 4]);
-  panel(0.5, [0, -7, 1], [16, 6]);
-  panel(0.9, [8, 0, -2], [4, 10]);
+  panel(1.3, [0, 4.5, 8], [9, 4]);
+  panel(1.6, [-5.5, 0.5, 7], [0.9, 14]);
+  panel(1.2, [5, -0.5, 8], [0.6, 14]);
+  panel(1.0, [0, -1, 9], [24, 0.35], Math.PI / 3);
+  panel(0.9, [1, 2.5, 9], [24, 0.2], Math.PI / 3);
+  panel(1.1, [0, 6, -6], [12, 4]);
+  panel(0.6, [0, -7, 1], [16, 6]);
+  panel(0.8, [8, 0, -2], [4, 10]);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const target = pmrem.fromScene(scene, 0.035);
   pmrem.dispose();
@@ -793,9 +794,9 @@ const Lanyard = ({
     const environment = buildEnvironment(renderer);
     scene.environment = environment.texture;
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
     keyLight.position.set(-2.5, 4, 6);
-    const fillLight = new THREE.DirectionalLight(0xffffff, 0.35);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.72);
     fillLight.position.set(3, -1, 4);
     scene.add(keyLight, fillLight);
 
@@ -831,12 +832,12 @@ const Lanyard = ({
     const frontMaterial = new THREE.MeshPhysicalMaterial({
       map: frontTexture,
       normalMap: grain,
-      normalScale: new THREE.Vector2(0.06, 0.06)
+      normalScale: new THREE.Vector2(0.018, 0.018)
     });
     const backMaterial = new THREE.MeshPhysicalMaterial({
       map: backTexture,
       normalMap: grain,
-      normalScale: new THREE.Vector2(0.06, 0.06)
+      normalScale: new THREE.Vector2(0.018, 0.018)
     });
     frontMaterial.onBeforeCompile = injectFoil;
     backMaterial.onBeforeCompile = injectFoil;
@@ -929,7 +930,7 @@ const Lanyard = ({
       const s = settingsRef.current;
       const aspect = view.width / view.height;
       let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
-      const minimumWidth = layout.width / 0.72;
+      const minimumWidth = layout.width / 0.78;
       if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
       const viewWidth = viewHeight * aspect;
       camera.aspect = aspect;
@@ -1007,14 +1008,16 @@ const Lanyard = ({
         material.clearcoat = finish.clearcoat;
         material.clearcoatRoughness = finish.clearcoatRoughness;
         material.anisotropy = finish.anisotropy;
+        material.envMapIntensity = finish.envMapIntensity ?? 1;
       });
       foilUniforms.foilStrength.value = finish.foil;
       foilUniforms.foilAspect.value = layout.height / layout.width;
       edgeMaterial.color.setRGB(card[0] * 0.92, card[1] * 0.92, card[2] * 0.92, THREE.SRGBColorSpace);
-      edgeMaterial.roughness = Math.min(finish.roughness, 0.35);
+      edgeMaterial.roughness = Math.max(finish.roughness * 0.9, 0.35);
       edgeMaterial.metalness = finish.metalness;
-      edgeMaterial.clearcoat = 1;
-      edgeMaterial.clearcoatRoughness = 0.08;
+      edgeMaterial.clearcoat = finish.clearcoat;
+      edgeMaterial.clearcoatRoughness = finish.clearcoatRoughness;
+      edgeMaterial.envMapIntensity = finish.envMapIntensity ?? 1;
       const metalLook = METALS[s.metal] || METALS.silver;
       metalMaterial.color.set(metalLook.color);
       metalMaterial.roughness = metalLook.roughness;

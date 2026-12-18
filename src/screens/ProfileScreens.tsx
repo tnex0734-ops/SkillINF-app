@@ -83,8 +83,7 @@ export const ProfileScreen: React.FC = () => {
       ? `${earnedCount} Demo Certificate${earnedCount > 1 ? 's' : ''}`
       : 'In progress (Demo)';
 
-  const primaryPortfolio =
-    student.portfolioLinks[0]?.url ?? 'Local demo portfolio';
+  const primaryPortfolio = student.portfolioLinks[0]?.url ?? '';
 
   const passportFaceData = useMemo<MiniPassportFaceData>(
     () => ({
@@ -136,7 +135,7 @@ export const ProfileScreen: React.FC = () => {
           </div>
 
           {/* 3. Compact Landscape Lanyard Preview */}
-          <div className="mt-3">
+          <div data-guide-target="skill-passport" className="mt-3">
             <MiniSkillPassportCard
               data={passportFaceData}
               reducedMotion={reducedMotion}
@@ -171,6 +170,7 @@ export const ProfileScreen: React.FC = () => {
 
         {/* 5 & 6. Important Profile Details + Edit / Confirm Actions */}
         <section
+          data-guide-target="profile-summary"
           aria-label="Important profile details"
           className="si-hero-gloss si-dark-surface mt-3.5 rounded-[24px] p-4 text-[#F5F2E8]"
         >
@@ -258,7 +258,7 @@ export const ProfileScreen: React.FC = () => {
                 onClick={() =>
                   showToast(`Sample link preview: ${link.url}`, 'info')
                 }
-                className="flex min-h-[42px] items-center justify-between rounded-[12px] px-2.5 text-left text-[13.5px] font-semibold text-[#143A2B] hover:bg-[#E3EBDD]/70 cursor-pointer"
+                className="flex min-h-[44px] items-center justify-between rounded-[12px] px-2.5 text-left text-[13.5px] font-semibold text-[#143A2B] hover:bg-[#E3EBDD]/70 cursor-pointer"
               >
                 <span>{link.label}</span>
                 <ExternalLink className="h-4 w-4 text-[#2F6545]" aria-hidden="true" />

@@ -33,13 +33,15 @@ export const DashboardScreen: React.FC = () => {
       />
 
       <main className="device-screen__content px-4 pt-4">
-        <ProgressSummaryCard
+        <div data-guide-target="journey-progress">
+          <ProgressSummaryCard
           badgeLabel="Sample progress"
           title="You are building Week 2"
           subtitle={`${completedLessons}/${lessons.length} lessons · ${completedTasks}/${tasks.length} tasks done`}
           progressPct={Math.round((completedLessons / Math.max(1, lessons.length)) * 100)}
           reducedMotion={reducedMotion}
         />
+        </div>
 
         {/* 6-Step Skillinf Path — Prioritized Vertical Stepper */}
         <section className="mt-5" aria-label="Six-step Skillinf journey">
@@ -53,6 +55,7 @@ export const DashboardScreen: React.FC = () => {
               return (
                 <li
                   key={stage.id}
+                  data-guide-target={isPrimaryActive ? 'journey-current-stage' : undefined}
                   className={
                     isPrimaryActive
                       ? 'flex items-start gap-3 rounded-[18px] border border-[#174832] bg-[#FAF8F2] p-3.5'

@@ -56,6 +56,7 @@ interface CardMediaProps {
   aspect?: 'wide' | 'compact' | 'thumb';
   badge?: React.ReactNode;
   reducedMotion?: boolean;
+  loading?: 'lazy' | 'eager';
   className?: string;
 }
 
@@ -69,6 +70,7 @@ export const CardMedia: React.FC<CardMediaProps> = ({
   aspect = 'wide',
   badge,
   reducedMotion = false,
+  loading = 'eager',
   className,
 }) => {
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -86,8 +88,8 @@ export const CardMedia: React.FC<CardMediaProps> = ({
     aspect === 'thumb'
       ? 'h-[60px] w-[82px] shrink-0 rounded-[14px]'
       : aspect === 'compact'
-        ? 'aspect-[16/9] max-h-[124px] w-full'
-        : 'aspect-[16/9] max-h-[152px] w-full';
+        ? 'h-[126px] w-full'
+        : 'h-[148px] w-full';
 
   return (
     <div
@@ -104,6 +106,7 @@ export const CardMedia: React.FC<CardMediaProps> = ({
           alt={alt}
           width={aspect === 'thumb' ? 164 : 640}
           height={aspect === 'thumb' ? 120 : 360}
+          loading={loading}
           onError={() => setFailed(true)}
           className={cn(
             'h-full w-full object-cover opacity-100',

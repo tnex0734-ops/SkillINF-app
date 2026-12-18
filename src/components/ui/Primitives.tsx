@@ -1,6 +1,13 @@
 import React from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { animate, motion, useMotionValue, useTransform } from 'motion/react';
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useDragControls,
+  useMotionValue,
+  useTransform,
+} from 'motion/react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -89,7 +96,7 @@ export const FilterChip: React.FC<ChipProps> = ({
     type="button"
     aria-pressed={selected}
     className={cn(
-      'inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium transition-colors duration-150 active:scale-[0.98] cursor-pointer whitespace-nowrap',
+      'inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium transition-colors duration-150 active:scale-[0.98] cursor-pointer whitespace-nowrap',
       selected
         ? 'border-[#143A2B] bg-[#143A2B] text-[#F3F1E7]'
         : 'border-[#143A2B]/14 bg-[#F8F7F0] text-[#18251E] hover:bg-[#E3EBDD]',
@@ -152,7 +159,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold leading-4 whitespace-nowrap',
+        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[12px] font-semibold leading-4 whitespace-nowrap',
         toneStyles[tone],
         className,
       )}
@@ -279,6 +286,9 @@ interface BottomSheetProps {
   onOpenChange: (open: boolean) => void;
   title: string;
   description?: string;
+  variant?: 'light' | 'dark';
+  size?: 'auto' | 'assistant';
+  headerActions?: React.ReactNode;
   children: React.ReactNode;
   reducedMotion?: boolean;
 }
@@ -288,10 +298,14 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
   onOpenChange,
   title,
   description,
+  variant = 'light',
+  size = 'auto',
+  headerActions,
   children,
   reducedMotion = false,
 }) => {
   const [portalContainer, setPortalContainer] = React.useState<HTMLElement | null>(null);
+  const dragControls = useDragControls();
   const dragY = useMotionValue(0);
   const backdropOpacity = useTransform(dragY, [0, 220], [1, 0.15]);
 
@@ -300,75 +314,127 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
     if (open) dragY.set(0);
   }, [open, dragY]);
 
+  const isDark = variant === 'dark';
+  const isAssistant = size === 'assistant';
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal container={portalContainer ?? undefined}>
-        <Dialog.Overlay asChild>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            style={reducedMotion ? undefined : { opacity: backdropOpacity }}
-            transition={{
-              duration: reducedMotion ? 0.01 : siDuration.sheetClose,
-              ease: siEase.out,
-            }}
-            className="pointer-events-auto absolute inset-0 z-50 bg-[#071F16]/55"
-          />
-        </Dialog.Overlay>
-        <Dialog.Content asChild>
-          <motion.div
-            drag={reducedMotion ? false : 'y'}
-            dragConstraints={{ top: 0 }}
-            dragElastic={0.18}
-            dragMomentum={false}
-            style={reducedMotion ? undefined : { y: dragY, touchAction: 'pan-x' }}
-            onDragEnd={(_, info) => {
-              if (info.offset.y > 90 || info.velocity.y > 420) {
-                onOpenChange(false);
-              } else {
-                animate(dragY, 0, { ...siSpring.dragSettle, velocity: info.velocity.y });
-              }
-            }}
-            initial={reducedMotion ? { opacity: 0 } : { y: '100%', opacity: 0.96 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { y: '100%', opacity: 0.96 }}
-            transition={
-              reducedMotion
-                ? { duration: 0.01 }
-                : { duration: siDuration.sheetOpen, ease: siEase.drawer }
-            }
-            className="pointer-events-auto absolute right-0 bottom-0 left-0 z-50 rounded-t-[28px] border-t border-[#0B2B1E]/15 bg-[#F9F7F0] px-5 pt-3 pb-[calc(24px+env(safe-area-inset-bottom,0px))] shadow-[0_-16px_42px_rgba(7,31,22,0.28)] focus:outline-none"
-          >
-            <div
-              className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#B9C8B2]"
-              aria-hidden="true"
-            />
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <Dialog.Title className="si-h2 text-[#0B2B1E]">
-                  {title}
-                </Dialog.Title>
-                {description && (
-                  <Dialog.Description className="mt-0.5 text-[13px] text-[#43564A]">
-                    {description}
-                  </Dialog.Description>
+      <AnimatePresence>
+        {open && (
+          <Dialog.Portal forceMount container={portalContainer ?? undefined}>
+            <Dialog.Overlay forceMount asChild>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                style={reducedMotion ? undefined : { opacity: backdropOpacity }}
+                transition={{
+                  duration: reducedMotion ? 0.01 : siDuration.sheetClose,
+                  ease: siEase.out,
+                }}
+                className="pointer-events-auto absolute inset-0 z-50 bg-[#071F16]/58"
+              />
+            </Dialog.Overlay>
+            <Dialog.Content forceMount asChild>
+              <motion.div
+                drag={reducedMotion ? false : 'y'}
+                dragControls={dragControls}
+                dragListener={false}
+                dragConstraints={{ top: 0 }}
+                dragElastic={0.16}
+                dragMomentum={false}
+                style={reducedMotion ? undefined : { y: dragY }}
+                onDragEnd={(_, info) => {
+                  if (info.offset.y > 90 || info.velocity.y > 420) {
+                    onOpenChange(false);
+                  } else {
+                    animate(dragY, 0, { ...siSpring.dragSettle, velocity: info.velocity.y });
+                  }
+                }}
+                initial={reducedMotion ? { opacity: 0 } : { y: '100%', opacity: 0.96 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={reducedMotion ? { opacity: 0 } : { y: '100%', opacity: 0.96 }}
+                transition={
+                  reducedMotion
+                    ? { duration: 0.01 }
+                    : { duration: siDuration.sheetOpen, ease: siEase.drawer }
+                }
+                className={cn(
+                  'pointer-events-auto absolute right-0 bottom-0 left-0 z-50 flex flex-col overflow-hidden rounded-t-[26px] shadow-[0_-16px_42px_rgba(7,31,22,0.34)] focus:outline-none',
+                  isDark
+                    ? 'border-t border-[#B9ED49]/22 bg-[#071F16] text-[#F5F2E8]'
+                    : 'border-t border-[#0B2B1E]/15 bg-[#F9F7F0] text-[#0B2B1E]',
+                  isAssistant ? 'h-[76%] max-h-[590px] pt-2' : 'px-5 pt-3 pb-[calc(24px+env(safe-area-inset-bottom,0px))]',
                 )}
-              </div>
-              <Dialog.Close asChild>
-                <button
-                  type="button"
-                  aria-label="Close panel"
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E3EBDD] text-[#143A2B] hover:bg-[#d5e2cc] cursor-pointer"
+              >
+                <div
+                  onPointerDown={(e) => {
+                    if (!reducedMotion) dragControls.start(e);
+                  }}
+                  className={cn(
+                    'shrink-0 cursor-grab touch-none active:cursor-grabbing',
+                    isAssistant ? 'px-4 pb-2.5' : 'pb-1',
+                  )}
                 >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </Dialog.Close>
-            </div>
-            <div className="mt-4 max-h-[65dvh] overflow-y-auto pr-0.5">{children}</div>
-          </motion.div>
-        </Dialog.Content>
-      </Dialog.Portal>
+                  <div
+                    className={cn(
+                      'mx-auto mb-2.5 h-1 w-10 rounded-full',
+                      isDark ? 'bg-[#DDF69C]/35' : 'bg-[#B9C8B2]',
+                    )}
+                    aria-hidden="true"
+                  />
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="min-w-0 flex-1">
+                      <Dialog.Title
+                        className={cn(
+                          'si-h2 truncate',
+                          isDark ? 'text-[#F5F2E8]' : 'text-[#0B2B1E]',
+                        )}
+                      >
+                        {title}
+                      </Dialog.Title>
+                      {description && (
+                        <Dialog.Description
+                          className={cn(
+                            'mt-0.5 truncate text-[12px]',
+                            isDark ? 'text-[#B9C8B2]' : 'text-[#43564A]',
+                          )}
+                        >
+                          {description}
+                        </Dialog.Description>
+                      )}
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {headerActions}
+                      <Dialog.Close asChild>
+                        <button
+                          type="button"
+                          aria-label="Close panel"
+                          className={cn(
+                            'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full cursor-pointer transition-colors',
+                            isDark
+                              ? 'border border-[#F5F2E8]/14 bg-[#123D2C] text-[#F5F2E8] hover:bg-[#1D6844]'
+                              : 'bg-[#E3EBDD] text-[#143A2B] hover:bg-[#d5e2cc]',
+                          )}
+                        >
+                          <X className="h-5 w-5" aria-hidden="true" />
+                        </button>
+                      </Dialog.Close>
+                    </div>
+                  </div>
+                </div>
+                {isAssistant ? (
+                  <div className="flex min-h-0 flex-1 flex-col overflow-hidden">{children}</div>
+                ) : (
+                  <div className="mt-3 max-h-[65dvh] overflow-y-auto overscroll-contain pr-0.5">
+                    {children}
+                  </div>
+                )}
+              </motion.div>
+            </Dialog.Content>
+          </Dialog.Portal>
+        )}
+      </AnimatePresence>
     </Dialog.Root>
   );
 };
@@ -397,6 +463,7 @@ export const FormField: React.FC<FormFieldProps> = ({
     <div className="min-h-[18px]">
       {error ? (
         <p
+          id={`${id}-error`}
           role="alert"
           className="si-shake flex items-center gap-1.5 text-[12.5px] font-medium leading-[1.35] text-[#7F2F23]"
         >
@@ -404,7 +471,9 @@ export const FormField: React.FC<FormFieldProps> = ({
           <span>{error}</span>
         </p>
       ) : hint ? (
-        <p className="text-[12px] leading-[1.35] text-[#5E6D63]">{hint}</p>
+        <p id={`${id}-hint`} className="text-[12px] leading-[1.35] text-[#5E6D63]">
+          {hint}
+        </p>
       ) : null}
     </div>
   </div>

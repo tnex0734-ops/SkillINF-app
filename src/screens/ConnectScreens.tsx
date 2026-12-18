@@ -71,6 +71,7 @@ const LayeredConnectStage: React.FC<{
 
   return (
     <div
+      data-guide-target="peer-card"
       tabIndex={0}
       onKeyDown={handleKeyDown}
       aria-label="Intern profile discovery card deck. Use left arrow to pass or right arrow to connect."
@@ -224,7 +225,10 @@ const LayeredConnectStage: React.FC<{
                 </div>
 
                 {/* Highlighted Collaboration Goal + Full Profile */}
-                <div className="mt-2 rounded-[14px] bg-[#E2EBDD]/82 p-2.5">
+                <div
+                  data-guide-target={isActive ? 'collaboration-goal' : undefined}
+                  className="mt-2 rounded-[14px] bg-[#E2EBDD]/82 p-2.5"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <p className="si-caption min-w-0 truncate text-[#1D6844]">
                       Collaboration goal
@@ -407,7 +411,7 @@ export const ConnectScreen: React.FC = () => {
                 />
 
                 {/* Explicit Accessible Action Bar (Swipe Alternative) */}
-                <div className="mt-2.5 flex items-center justify-center gap-3">
+                <div data-guide-target="connect-actions" className="mt-2.5 flex items-center justify-center gap-3">
                   <Button
                     variant="secondary"
                     onClick={() => handlePeerDecision(currentPeer, 'pass')}
@@ -653,6 +657,7 @@ export const ConnectionResultScreen: React.FC<{ peerId?: string }> = ({ peerId }
           ease: siEase.smoothOut,
         }}
         className="flex flex-col items-center text-center"
+        data-guide-target="match-profile"
       >
         <InfiCharacter
           pose="celebrate"
@@ -686,7 +691,7 @@ export const ConnectionResultScreen: React.FC<{ peerId?: string }> = ({ peerId }
         </div>
       </motion.div>
 
-      <div className="device-safe-bottom flex flex-col gap-2.5 pb-2">
+      <div data-guide-target="start-chat" className="device-safe-bottom flex flex-col gap-2.5 pb-2">
         <Button
           variant="primary"
           fullWidth
@@ -752,7 +757,7 @@ export const ChatScreen: React.FC<{ peerId?: string }> = ({ peerId }) => {
         }
       />
 
-      <main className="device-screen__content device-screen__content--no-nav flex-1 px-4 pt-3 pb-4">
+      <main data-guide-target="chat-thread" className="device-screen__content device-screen__content--no-nav flex-1 px-4 pt-3 pb-4">
         <div className="mb-3 flex items-center justify-center">
           <StatusBadge tone="demo">Mutual connection · Simulated local messages</StatusBadge>
         </div>
@@ -821,6 +826,7 @@ export const ChatScreen: React.FC<{ peerId?: string }> = ({ peerId }) => {
 
       {/* Sticky Composer */}
       <form
+        data-guide-target="chat-composer"
         onSubmit={(e) => {
           e.preventDefault();
           handleSend();

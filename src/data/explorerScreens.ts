@@ -6,6 +6,7 @@ export interface ExplorerEntry {
   screen: ScreenId;
   paramId?: string;
   guideState?: 'home' | 'thinking' | 'speaking';
+  learningState?: 'active' | 'empty';
 }
 
 export interface ExplorerCategory {
@@ -30,11 +31,13 @@ export const EXPLORER_CATEGORIES: ExplorerCategory[] = [
     id: 'home-discovery',
     title: 'Home and Discovery',
     items: [
-      { id: 'home', label: 'Home', screen: 'home' },
+      { id: 'home', label: 'Home (Active learning)', screen: 'home', learningState: 'active' },
+      { id: 'home-empty-learning', label: 'Home (No active learning)', screen: 'home', learningState: 'empty' },
       { id: 'dashboard', label: 'Journey Dashboard', screen: 'dashboard' },
       { id: 'explore', label: 'Explore', screen: 'explore' },
       { id: 'internship-results', label: 'Internship Results', screen: 'internship-results' },
       { id: 'internship-detail', label: 'Internship Details', screen: 'internship-detail', paramId: 'uiux-design-internship' },
+      { id: 'internship-apply', label: 'Track Application Form', screen: 'internship-apply', paramId: 'ai-ml-internship' },
       { id: 'application-state', label: 'Application Status', screen: 'application-state', paramId: 'uiux-design-internship' },
       { id: 'events', label: 'Events', screen: 'events' },
       { id: 'event-detail', label: 'Event Details', screen: 'event-detail', paramId: 'evt-build-sprint' },

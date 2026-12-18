@@ -1,38 +1,45 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { BrandMark } from '@/components/BrandMark';
+import { ContinueLearningOverlay } from '@/components/ContinueLearningOverlay';
+import { ExploreMoreCards } from '@/components/ExploreMoreCards';
 import {
-  ActiveLearningCard,
-  EventCard,
+  EventBannerCarousel,
   InternshipListItem,
   QuickAccessTile,
 } from '@/components/cards';
-import {
-  getHomeTrackCover,
-  HOME_COVER_ASSETS,
-  QUICK_ACCESS_ICON_ASSETS,
-} from '@/data/assets';
-import { SAMPLE_EVENTS, INTERNSHIP_PROGRAMS } from '@/data/mockData';
+import { getHomeTrackCover, QUICK_ACCESS_ICON_ASSETS } from '@/data/assets';
+import { ACTIVE_MODULES, INTERNSHIP_PROGRAMS, SAMPLE_EVENTS } from '@/data/mockData';
 import { useAppState } from '@/state/AppStateContext';
+import { cn } from '@/utils/cn';
+import { resolveHomeState } from '@/utils/homeState';
 
 /**
- * 06. Home Screen — Compact One-Viewport Editorial Composition
- * Fits completely within 360x800 & 390x844 (and scaled desktop 1366x768)
- * with ZERO vertical scrolling and zero top-navbar clutter.
+ * 06. Home Screen — Single Data-Driven Architecture (v16)
+ * Shared: Centered original logo, full-width 1.62:1 event carousel, 2x2 Quick Access,
+ * neutral Recommended Track.
+ * Active state: Textured floating Continue dock fixed above BottomNav.
+ * No-active state: Conditional Explore More illustrated cards + natural scroll rhythm.
  */
 export const HomeScreen: React.FC = () => {
   const {
     student,
     navigate,
+    hasActiveLearning,
+    activeLearningProgram,
     lessons,
     reducedMotion,
-    registeredEventIds,
   } = useAppState();
 
-  const completedCount = lessons.filter((l) => l.status === 'completed').length;
-  const progressPct = Math.round((completedCount / Math.max(1, lessons.length)) * 100);
-  const currentLesson =
-    lessons.find((l) => l.status === 'current') ?? lessons[lessons.length - 1];
+  const homeEvents = useMemo(() => {
+    const order = ['evt-ai-weekend', 'evt-build-sprint', 'evt-design-jam'];
+    return [...SAMPLE_EVENTS].sort((a, b) => {
+      const ia = order.indexOf(a.id);
+      const ib = order.indexOf(b.id);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+  }, []);
 
-  const featuredEvent = SAMPLE_EVENTS[0];
   const preferredInterest =
     student.interests.includes('AI & ML')
       ? 'AI & ML'
@@ -42,36 +49,57 @@ export const HomeScreen: React.FC = () => {
   const recommendedCover = getHomeTrackCover(recommendedTrack.domain);
   const recommendedOutcome =
     recommendedTrack.domain === 'AI & ML'
-      ? 'Build, train & evaluate models.'
+      ? 'Build & evaluate AI models.'
       : recommendedTrack.outcome;
-  const isEventRegistered = registeredEventIds.includes(featuredEvent.id);
+
+  const activeModule = useMemo(() => {
+    if (!activeLearningProgram) return undefined;
+    return (
+      ACTIVE_MODULES.find((m) => m.programId === activeLearningProgram.id) ?? ACTIVE_MODULES[0]
+    );
+  }, [activeLearningProgram]);
+
+  const currentLesson =
+    lessons.find((l) => l.status === 'current') ?? lessons[lessons.length - 1];
+
+  const homeState = resolveHomeState(
+    hasActiveLearning && activeLearningProgram && activeModule && currentLesson
+      ? {
+          trackName:
+            activeLearningProgram.domain ?? activeLearningProgram.title.replace(/\s+Track$/, ''),
+          moduleNumber: activeModule.id.match(/\d+/)?.[0]?.padStart(2, '0') ?? '02',
+          lessonId: currentLesson.id,
+          href: `?screen=lesson-detail&lesson=${currentLesson.id}`,
+          isComplete: !hasActiveLearning,
+        }
+      : null,
+  );
+  const isActiveLearningState = homeState === 'active-learning';
 
   return (
-    <div className="device-screen flex flex-col bg-[#F5F2E8]">
-      <main className="device-screen__content--home device-safe-top px-4 pt-3.5">
-        {/* 1. Spacious Content-Area Greeting (zero navbar clutter) */}
-        <header className="pt-1.5">
-          <h1 className="si-editorial-h1 min-w-0 text-[#0B2B1E]">
-            Good morning, {student.name.split(' ')[0]}.
-          </h1>
+    <div
+      className={cn(
+        'device-screen flex flex-col bg-[#F6F3E8]',
+        isActiveLearningState && 'device-screen--has-continue-overlay',
+      )}
+    >
+      <main className="device-screen__content--home device-safe-top no-scrollbar px-5 pt-2">
+        {/* 1. Compact Centered Original Skillinf Identity */}
+        <header className="flex shrink-0 items-center justify-center py-0.5">
+          <BrandMark variant="compact" className="[&_img]:h-[30px]" />
         </header>
 
-        {/* 2. Compact Rectangular Active-Track Card (internal grid, zero orphan eyebrow break) */}
-        <section aria-label="Current learning track">
-          <ActiveLearningCard
-            programLabel="UI/UX DESIGN INTERNSHIP"
-            moduleTag="MODULE 02"
-            lessonTitle={currentLesson?.title ?? 'Mobile Layout, Safe Areas & Touch Targets'}
-            progressPct={progressPct}
-            onContinue={() => navigate('lesson-detail', currentLesson?.id)}
-            reducedMotion={reducedMotion}
-            compactHome
-          />
-        </section>
+        {/* 2. Full-Width Scroll-Snap Event Carousel (1.62:1 target, no arrows/dots) */}
+        <EventBannerCarousel
+          events={homeEvents}
+          onOpenEvent={(evt) => navigate('event-detail', evt.id)}
+          onExploreEvents={() => navigate('events')}
+          reducedMotion={reducedMotion}
+        />
 
-        {/* 3. Four Quick-Access Destinations (Custom 3D Icons + Headings only, zero truncation) */}
-        <section aria-label="Quick access">
-          <h2 className="text-[14px] font-semibold text-[#0B2B1E]">
+        {/* 3. Four Quick-Access Destinations */}
+        <section data-guide-target="quick-access" aria-label="Quick access" className="shrink-0">
+          <h2 className="text-[14px] font-semibold leading-tight text-[#15241C]">
             Quick access
           </h2>
           <div className="mt-2 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5">
@@ -107,11 +135,21 @@ export const HomeScreen: React.FC = () => {
           </div>
         </section>
 
-        {/* 4. Recommended Track (Compact Horizontal Image Row) */}
-        <section aria-label="Recommended track">
-          <h2 className="text-[14px] font-semibold text-[#0B2B1E]">
-            Recommended track
-          </h2>
+        {/* 4. Neutral Recommended Track Discovery Card */}
+        <section data-guide-target="recommended-track" aria-label="Recommended track" className="shrink-0">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-[14px] font-semibold leading-tight text-[#15241C]">
+              Recommended track
+            </h2>
+            <button
+              type="button"
+              onClick={() => navigate('internship-results')}
+              className="-my-2 inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-1 text-[13px] font-semibold text-[#15533A] hover:underline cursor-pointer"
+            >
+              <span>View all</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          </div>
           <div className="mt-1.5">
             <InternshipListItem
               program={recommendedTrack}
@@ -124,23 +162,17 @@ export const HomeScreen: React.FC = () => {
           </div>
         </section>
 
-        {/* 5. Upcoming Event (Compact Image-Led Soft Mint Card) */}
-        <section aria-label="Upcoming event">
-          <h2 className="text-[14px] font-semibold text-[#0B2B1E]">
-            Upcoming event
-          </h2>
-          <div className="mt-1.5">
-            <EventCard
-              event={featuredEvent}
-              registered={isEventRegistered}
-              coverSrc={HOME_COVER_ASSETS.buildSprint}
-              onOpen={() => navigate('event-detail', featuredEvent.id)}
-              reducedMotion={reducedMotion}
-              compactHome
-            />
-          </div>
-        </section>
+        {/* 5. No-Active-Learning Illustrated Discovery Cards */}
+        {homeState === 'no-active-learning' && (
+          <ExploreMoreCards
+            onOpenTracks={() => navigate('internship-results')}
+            onOpenProjects={() => navigate('project-brief')}
+          />
+        )}
       </main>
+
+      {/* 6. Textured Continue Dock (only when active learning is present & incomplete) */}
+      <ContinueLearningOverlay />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
   ArrowRight,
   Bookmark,
@@ -14,6 +14,7 @@ import {
   EventCard,
   FeaturedOpportunityCard,
   InternshipCard,
+  InternshipTrackShowcaseCard,
 } from '@/components/cards';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -25,9 +26,22 @@ import {
   StatusBadge,
 } from '@/components/ui/Primitives';
 import { getDomainCardArt } from '@/data/assets';
-import { DOMAIN_OPTIONS, INTERNSHIP_PROGRAMS, SAMPLE_EVENTS } from '@/data/mockData';
+import { INTERNSHIP_PROGRAMS, SAMPLE_EVENTS } from '@/data/mockData';
 import { useAppState } from '@/state/AppStateContext';
 import type { ApplicationStatus, DomainTag } from '@/types/skillinf';
+
+const TRACK_FILTER_DOMAINS: DomainTag[] = (
+  [
+    'UI/UX Design',
+    'Web Development',
+    'AI & ML',
+    'Python',
+    'Data Science',
+    'Data Analytics',
+    'Cloud Computing',
+    'Cybersecurity',
+  ] as DomainTag[]
+).filter((domain) => INTERNSHIP_PROGRAMS.some((p) => p.domain === domain));
 
 /* --------------------------- 08. Explore Hub ---------------------------- */
 export const ExploreHubScreen: React.FC = () => {
@@ -65,6 +79,7 @@ export const ExploreHubScreen: React.FC = () => {
       <main className="device-screen__content px-4 pt-3">
         {/* Search Entry */}
         <form
+          data-guide-target="explore-search"
           onSubmit={(e) => {
             e.preventDefault();
             navigate('internship-results');
@@ -82,15 +97,17 @@ export const ExploreHubScreen: React.FC = () => {
               aria-label="Search internships or skills"
               value={exploreQuery}
               onChange={(e) => setExploreQuery(e.target.value)}
-              placeholder="Search Python, UI/UX, AI..."
-              className="min-h-[48px] w-full rounded-full border border-[#143A2B]/14 bg-[#F8F7F0] pr-10 pl-10 text-[16px] text-[#18251E] placeholder:text-[#5E6D63]"
+              placeholder="Search Python, UI/UX, AI…"
+              className={`min-h-[48px] w-full rounded-full border border-[#143A2B]/14 bg-[#F8F7F0] pl-10 text-[16px] text-[#18251E] placeholder:text-[#5E6D63] ${
+                exploreQuery ? 'pr-12' : 'pr-4'
+              }`}
             />
             {exploreQuery && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setExploreQuery('')}
-                className="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[#43564A] hover:bg-[#E3EBDD] cursor-pointer"
+                className="absolute top-1/2 right-1.5 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[#43564A] hover:bg-[#E3EBDD] cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -108,11 +125,12 @@ export const ExploreHubScreen: React.FC = () => {
 
         {/* Scrollable Domain Chips */}
         <div
-          className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1"
+          data-guide-target="explore-filters"
+          className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1 [mask-image:linear-gradient(to_right,black_0%,black_90%,transparent_100%)]"
           role="group"
           aria-label="Filter by domain"
         >
-          {(['All', ...DOMAIN_OPTIONS] as (DomainTag | 'All')[]).map((domain) => (
+          {(['All', ...TRACK_FILTER_DOMAINS] as (DomainTag | 'All')[]).map((domain) => (
             <FilterChip
               key={domain}
               selected={exploreDomain === domain}
@@ -124,7 +142,7 @@ export const ExploreHubScreen: React.FC = () => {
         </div>
 
         {/* Featured Programme Hero */}
-        <section className="mt-4" aria-label="Featured programme">
+        <section data-guide-target="explore-featured" className="mt-4" aria-label="Featured programme">
           <FeaturedOpportunityCard
             program={featured}
             appStatus={applications[featured.id]}
@@ -146,6 +164,7 @@ export const ExploreHubScreen: React.FC = () => {
             <EventCard
               event={featuredEvent}
               registered={registeredEventIds.includes(featuredEvent.id)}
+              coverSrc={featuredEvent.cover}
               onOpen={() => navigate('events')}
               reducedMotion={reducedMotion}
               compactHome
@@ -165,15 +184,15 @@ export const ExploreHubScreen: React.FC = () => {
             onAction={() => navigate('internship-results')}
           />
           <div className="mt-2.5 flex flex-col gap-3">
-            {quickList.map((program) => (
+            {quickList.map((program, idx) => (
               <InternshipCard
                 key={program.id}
                 program={program}
                 saved={savedProgramIds.includes(program.id)}
-                appStatus={applications[program.id]}
                 onToggleSave={() => toggleSaveProgram(program.id)}
                 onOpen={() => navigate('internship-detail', program.id)}
                 reducedMotion={reducedMotion}
+                lazy={idx > 1}
               />
             ))}
             {quickList.length === 0 && (
@@ -200,20 +219,14 @@ export const InternshipResultsScreen: React.FC = () => {
     setExploreQuery,
     exploreDomain,
     setExploreDomain,
-    savedProgramIds,
-    toggleSaveProgram,
     navigate,
     reducedMotion,
   } = useAppState();
 
-  const [sortBy, setSortBy] = useState<'recommended' | 'shortest' | 'longest'>('recommended');
-  const [savedOnly, setSavedOnly] = useState(false);
-
   const filtered = useMemo(() => {
     const q = exploreQuery.trim().toLowerCase();
-    const list = INTERNSHIP_PROGRAMS.filter((p) => {
+    return INTERNSHIP_PROGRAMS.filter((p) => {
       if (exploreDomain !== 'All' && p.domain !== exploreDomain) return false;
-      if (savedOnly && !savedProgramIds.includes(p.id)) return false;
       if (!q) return true;
       return (
         p.title.toLowerCase().includes(q) ||
@@ -222,11 +235,9 @@ export const InternshipResultsScreen: React.FC = () => {
         p.skills.some((s) => s.toLowerCase().includes(q))
       );
     });
+  }, [exploreQuery, exploreDomain]);
 
-    if (sortBy === 'shortest') return [...list].sort((a, b) => a.durationWeeks - b.durationWeeks);
-    if (sortBy === 'longest') return [...list].sort((a, b) => b.durationWeeks - a.durationWeeks);
-    return list;
-  }, [exploreQuery, exploreDomain, savedOnly, savedProgramIds, sortBy]);
+  const hasActiveFilter = Boolean(exploreQuery.trim()) || exploreDomain !== 'All';
 
   return (
     <div className="device-screen flex flex-col bg-[#F3F1E7]">
@@ -240,7 +251,7 @@ export const InternshipResultsScreen: React.FC = () => {
         {/* Search */}
         <div className="relative">
           <Search
-            className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#43564A]"
+            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#43564A]"
             aria-hidden="true"
           />
           <input
@@ -249,91 +260,70 @@ export const InternshipResultsScreen: React.FC = () => {
             aria-label="Search internship tracks"
             value={exploreQuery}
             onChange={(e) => setExploreQuery(e.target.value)}
-            placeholder="Search track, domain, or skill"
-            className="min-h-[48px] w-full rounded-full border border-[#0B2B1E]/18 bg-[#FBFAF4] pr-11 pl-11 text-[16px] text-[#18251E] placeholder:text-[#536258] transition-colors focus:border-[#1D6844] focus:outline-none focus:ring-2 focus:ring-[#1D6844]/20"
+            placeholder="Search tracks or skills"
+            className={`min-h-[48px] w-full rounded-full border border-[#0B2B1E]/16 bg-[#FBFAF4] pl-10 text-[16px] text-[#18251E] placeholder:text-[#536258] transition-colors focus:border-[#1D6844] focus:outline-none focus:ring-2 focus:ring-[#1D6844]/20 ${
+              exploreQuery ? 'pr-12' : 'pr-4'
+            }`}
           />
           {exploreQuery && (
             <button
               type="button"
               aria-label="Clear search"
               onClick={() => setExploreQuery('')}
-              className="absolute top-1/2 right-2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-[#43564A] hover:bg-[#E2EBDD] cursor-pointer"
+              className="absolute top-1/2 right-1.5 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[#43564A] hover:bg-[#E2EBDD] cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </div>
 
-        {/* Dedicated Saved icon-only toggle + Horizontally Scrollable Category Chips */}
-        <div className="mt-3 flex items-center gap-2">
-          <button
-            type="button"
-            aria-label={`Filter saved tracks (${savedProgramIds.length})`}
-            aria-pressed={savedOnly}
-            onClick={() => setSavedOnly((v) => !v)}
-            className={`relative inline-flex h-[40px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-full border px-2.5 transition-colors cursor-pointer ${
-              savedOnly
-                ? 'border-[#0B2B1E] bg-[#0B2B1E] text-[#B9ED49]'
-                : 'border-[#0B2B1E]/14 bg-[#FBFAF4] text-[#0B2B1E] hover:bg-[#E2EBDD]'
-            }`}
-          >
-            <Bookmark
-              className={`h-4 w-4 ${savedOnly ? 'fill-[#B9ED49]' : ''}`}
-              aria-hidden="true"
-            />
-            {savedProgramIds.length > 0 && (
-              <span className="font-mono-num text-[12px] font-semibold leading-none">
-                {savedProgramIds.length}
-              </span>
-            )}
-          </button>
-
-          <span className="h-6 w-px shrink-0 bg-[#0B2B1E]/12" aria-hidden="true" />
-
-          <div
-            role="region"
-            aria-label="Filter by domain"
-            className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto py-1 pr-6 [mask-image:linear-gradient(to_right,black_0%,black_90%,transparent_100%)]"
-          >
-            {(['All', ...DOMAIN_OPTIONS] as (DomainTag | 'All')[]).map((d) => (
-              <FilterChip
-                key={d}
-                selected={exploreDomain === d}
-                onClick={() => setExploreDomain(d)}
-              >
-                {d}
-              </FilterChip>
-            ))}
-          </div>
-        </div>
-
-        {/* Dedicated Compact Sort Row */}
-        <div className="mt-2 flex items-center justify-end">
-          <label className="flex items-center gap-2 text-[12.5px] font-medium text-[#435247]">
-            <span>Sort</span>
-            <select
-              aria-label="Sort internship tracks"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-              className="min-h-[40px] rounded-full border border-[#0B2B1E]/16 bg-[#FBFAF4] px-3.5 text-[16px] font-semibold leading-none text-[#0B2B1E] cursor-pointer"
+        {/* Clean Uncluttered Horizontally Scrollable Domain Chips */}
+        <div
+          data-guide-target="internship-filters"
+          role="region"
+          aria-label="Filter by domain"
+          className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-0.5 [mask-image:linear-gradient(to_right,black_0%,black_90%,transparent_100%)]"
+        >
+          {(['All', ...TRACK_FILTER_DOMAINS] as (DomainTag | 'All')[]).map((d) => (
+            <FilterChip
+              key={d}
+              selected={exploreDomain === d}
+              onClick={() => setExploreDomain(d)}
             >
-              <option value="recommended">Recommended</option>
-              <option value="shortest">Shortest first</option>
-              <option value="longest">Longest first</option>
-            </select>
-          </label>
+              {d}
+            </FilterChip>
+          ))}
         </div>
 
-        <div className="mt-3 flex flex-col gap-3.5 pb-2">
+        {/* Minimal Track Count Status Row (No Saved / No Recommended Chrome) */}
+        <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5">
+          <span className="text-[12.5px] font-medium text-[#536258]">
+            {filtered.length} {filtered.length === 1 ? 'track' : 'tracks'}
+          </span>
+          {hasActiveFilter && (
+            <button
+              type="button"
+              onClick={() => {
+                setExploreQuery('');
+                setExploreDomain('All');
+              }}
+              className="-my-2 inline-flex min-h-[44px] items-center rounded-full px-1 text-[12.5px] font-semibold text-[#15533A] hover:underline cursor-pointer"
+            >
+              Show all
+            </button>
+          )}
+        </div>
+
+        {/* Dark-Plinth Image-Led Showcase Feed */}
+        <div data-guide-target="internship-list" className="mt-2.5 flex flex-col gap-3.5 pb-2">
           {filtered.length > 0 ? (
-            filtered.map((program) => (
-              <InternshipCard
+            filtered.map((program, idx) => (
+              <InternshipTrackShowcaseCard
                 key={program.id}
                 program={program}
-                saved={savedProgramIds.includes(program.id)}
-                onToggleSave={() => toggleSaveProgram(program.id)}
                 onOpen={() => navigate('internship-detail', program.id)}
                 reducedMotion={reducedMotion}
+                lazy={idx > 1}
               />
             ))
           ) : (
@@ -346,7 +336,6 @@ export const InternshipResultsScreen: React.FC = () => {
               onAction={() => {
                 setExploreQuery('');
                 setExploreDomain('All');
-                setSavedOnly(false);
               }}
             />
           )}
@@ -363,7 +352,6 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
     savedProgramIds,
     toggleSaveProgram,
     applications,
-    applyToProgram,
     navigate,
   } = useAppState();
 
@@ -397,7 +385,7 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
 
       <main className="device-screen__content px-4 pt-3">
         {/* Hero with domain-matched artwork */}
-        <div className="si-card-featured si-dark-surface overflow-hidden rounded-[26px] text-[#F5F2E8]">
+        <div data-guide-target="internship-overview" className="si-card-featured si-dark-surface overflow-hidden rounded-[26px] text-[#F5F2E8]">
           <CardMedia
             src={getDomainCardArt(program.domain)}
             alt={`${program.domain} programme cover visual`}
@@ -428,7 +416,7 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
         </div>
 
         {/* Sections */}
-        <section className="mt-4 flex flex-col gap-3">
+        <section data-guide-target="internship-outcomes" className="mt-4 flex flex-col gap-3">
           <div className="si-ivory-card rounded-[20px] p-4">
             <h3 className="si-h4 text-[#143A2B]">
               Outcome & Practical Project
@@ -489,20 +477,33 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
           </div>
         </section>
 
-        <div className="mt-5 flex flex-col gap-2.5 pb-10">
+        <div data-guide-target="internship-apply" className="mt-5 flex flex-col gap-2.5 pb-10">
           {appStatus === 'not-applied' ? (
-            <Button variant="primary" fullWidth onClick={() => applyToProgram(program.id)}>
-              Apply now (Demo)
+            <Button
+              variant="primary"
+              fullWidth
+              onClick={() => navigate('internship-apply', program.id)}
+            >
+              Apply for this track
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           ) : (
-            <Button
-              variant="dark"
-              fullWidth
-              onClick={() => navigate('application-state', program.id)}
-            >
-              View application status ({appStatus})
-            </Button>
+            <>
+              <Button
+                variant="dark"
+                fullWidth
+                onClick={() => navigate('application-state', program.id)}
+              >
+                View application status ({appStatus})
+              </Button>
+              <Button
+                variant="secondary"
+                fullWidth
+                onClick={() => navigate('internship-apply', program.id)}
+              >
+                Preview track application form
+              </Button>
+            </>
           )}
         </div>
       </main>
@@ -512,11 +513,18 @@ export const InternshipDetailScreen: React.FC<{ programId?: string }> = ({ progr
 
 /* ----------------------- 11. Application State -------------------------- */
 export const ApplicationStateScreen: React.FC<{ programId?: string }> = ({ programId }) => {
-  const { goBack, applications, cycleApplicationSampleState, switchTab, reducedMotion } =
-    useAppState();
+  const {
+    goBack,
+    applications,
+    submittedApplications,
+    cycleApplicationSampleState,
+    switchTab,
+    reducedMotion,
+  } = useAppState();
 
   const program =
     INTERNSHIP_PROGRAMS.find((p) => p.id === programId) ?? INTERNSHIP_PROGRAMS[0];
+  const submittedData = submittedApplications[program.id];
   const currentStatus: ApplicationStatus =
     applications[program.id] && applications[program.id] !== 'not-applied'
       ? applications[program.id]
@@ -527,18 +535,16 @@ export const ApplicationStateScreen: React.FC<{ programId?: string }> = ({ progr
       badge: 'Submitted (Demo)',
       tone: 'lime' as const,
       pose: 'encourage' as const,
-      headline: 'Application received in demo',
-      explain:
-        'Your track goals are logged locally. Next, a mentor reviews cohort timing and sends onboarding access.',
+      headline: 'Application submitted',
+      explain: 'Your application is under review.',
       icon: <FileCheck className="h-5 w-5 text-[#143A2B]" aria-hidden="true" />,
     },
     'under-review': {
       badge: 'Under review (Sample)',
       tone: 'warning' as const,
       pose: 'thinking' as const,
-      headline: 'Reviewing track fit & cohort',
-      explain:
-        'No action needed right now. You can browse Week 1 preparation concepts or meet peers in Connect.',
+      headline: 'Application submitted',
+      explain: 'Your application is under review.',
       icon: <Clock className="h-5 w-5 text-[#6D4C0D]" aria-hidden="true" />,
     },
     accepted: {
@@ -562,7 +568,7 @@ export const ApplicationStateScreen: React.FC<{ programId?: string }> = ({ progr
       />
 
       <main className="device-screen__content px-4 pt-4">
-        <div className="si-ivory-card flex flex-col items-center rounded-[26px] p-5 text-center">
+        <div data-guide-target="application-status" className="si-ivory-card flex flex-col items-center rounded-[26px] p-5 text-center">
           <InfiCharacter
             pose={statusConfig.pose}
             size="lg"
@@ -580,9 +586,25 @@ export const ApplicationStateScreen: React.FC<{ programId?: string }> = ({ progr
           <p className="mt-1.5 text-[14px] leading-relaxed text-[#43564A]">
             {statusConfig.explain}
           </p>
+
+          {submittedData && (
+            <div className="mt-4 w-full rounded-[16px] border border-[#0B2B1E]/10 bg-[#E6EFE4]/55 p-3 text-left text-[12.5px] text-[#435247]">
+              <p className="font-semibold text-[#0B2B1E]">
+                Submitted summary ({submittedData.experienceLevel})
+              </p>
+              {submittedData.resumeName && (
+                <p className="mt-1 truncate">Resume: {submittedData.resumeName}</p>
+              )}
+              {(submittedData.githubUrl || submittedData.portfolioUrl) && (
+                <p className="mt-0.5 truncate">
+                  Link: {submittedData.githubUrl || submittedData.portfolioUrl}
+                </p>
+              )}
+            </div>
+          )}
         </div>
 
-        <div className="mt-5 flex flex-col gap-2.5">
+        <div data-guide-target="application-next-steps" className="mt-5 flex flex-col gap-2.5">
           {currentStatus === 'accepted' ? (
             <Button variant="primary" fullWidth onClick={() => switchTab('my-work')}>
               Open My Work workspace
@@ -614,7 +636,7 @@ export const ApplicationStateScreen: React.FC<{ programId?: string }> = ({ progr
                 type="button"
                 onClick={() => cycleApplicationSampleState(program.id, stateKey)}
                 aria-pressed={currentStatus === stateKey}
-                className={`min-h-[38px] rounded-full border px-1.5 text-[11.5px] font-semibold whitespace-nowrap cursor-pointer ${
+                className={`min-h-[44px] rounded-full border px-1.5 text-[12px] font-semibold whitespace-nowrap cursor-pointer ${
                   currentStatus === stateKey
                     ? 'border-[#143A2B] bg-[#143A2B] text-[#C9EC50]'
                     : 'border-[#143A2B]/14 bg-[#F8F7F0] text-[#18251E]'

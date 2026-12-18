@@ -36,10 +36,12 @@ export const WelcomeScreen: React.FC = () => {
             </p>
           </div>
 
-          <FeatureDeck reducedMotion={reducedMotion} className="mt-2.5" />
+          <div data-guide-target="welcome-feature-deck">
+            <FeatureDeck reducedMotion={reducedMotion} className="mt-2.5" />
+          </div>
         </div>
 
-        <div className="mt-3 flex flex-col gap-2 px-5 pb-2">
+        <div data-guide-target="welcome-primary-action" className="mt-3 flex flex-col gap-2 px-5 pb-2">
           <Button
             variant="primary"
             fullWidth
@@ -109,7 +111,7 @@ export const SignInScreen: React.FC = () => {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 rounded-[24px] border border-[#DDF69C]/25 bg-[#F9F7F0]/96 p-4 shadow-[0_24px_56px_rgba(3,18,12,0.45)]">
+        <form data-guide-target="auth-form" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 rounded-[24px] border border-[#DDF69C]/25 bg-[#F9F7F0]/96 p-4 shadow-[0_24px_56px_rgba(3,18,12,0.45)]">
           <FormField
             id="signin-identifier"
             label="Email or mobile number"
@@ -154,10 +156,12 @@ export const SignInScreen: React.FC = () => {
             </div>
           </FormField>
 
-          <Button type="submit" variant="primary" fullWidth>
-            Continue to Skillinf
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
+          <div data-guide-target="auth-primary-action">
+            <Button type="submit" variant="primary" fullWidth>
+              Continue to Skillinf
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
         </form>
 
         <div className="mt-5 flex flex-col items-center gap-3 border-t border-[#DDF69C]/15 pt-4 text-center">
@@ -237,7 +241,7 @@ export const CreateAccountScreen: React.FC = () => {
           </p>
         </div>
 
-        <form onSubmit={handleCreate} noValidate className="flex flex-col gap-3 rounded-[24px] border border-[#DDF69C]/25 bg-[#F9F7F0]/96 p-4 shadow-[0_24px_56px_rgba(3,18,12,0.45)]">
+        <form data-guide-target="account-form" onSubmit={handleCreate} noValidate className="flex flex-col gap-3 rounded-[24px] border border-[#DDF69C]/25 bg-[#F9F7F0]/96 p-4 shadow-[0_24px_56px_rgba(3,18,12,0.45)]">
           <FormField id="reg-name" label="Full name" error={errors.name}>
             <input
               id="reg-name"
@@ -330,7 +334,7 @@ export const CreateAccountScreen: React.FC = () => {
             )}
           </div>
 
-          <div className="pt-1">
+          <div data-guide-target="account-primary-action" className="pt-1">
             <Button type="submit" variant="primary" fullWidth>
               Continue to interests
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -403,7 +407,7 @@ export const InterestSetupScreen: React.FC = () => {
           </div>
 
           {step === 1 ? (
-            <section className="mt-4" aria-label="Domain selection">
+            <section data-guide-target="domain-grid" className="mt-4" aria-label="Domain selection">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-[18px] font-semibold leading-tight text-[#0B2B1E]">
                   Choose domains
@@ -426,7 +430,7 @@ export const InterestSetupScreen: React.FC = () => {
               </div>
             </section>
           ) : (
-            <section className="mt-4" aria-label="Current experience level">
+            <section data-guide-target="experience-options" className="mt-4" aria-label="Current experience level">
               <h2 className="text-[18px] font-semibold leading-tight text-[#0B2B1E]">
                 Current experience level
               </h2>

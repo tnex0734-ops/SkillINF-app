@@ -33,6 +33,11 @@ const InternshipResultsScreen = lazy(() =>
 const InternshipDetailScreen = lazy(() =>
   import('@/screens/ExploreScreens').then((m) => ({ default: m.InternshipDetailScreen })),
 );
+const TrackApplicationScreen = lazy(() =>
+  import('@/screens/TrackApplicationScreen').then((m) => ({
+    default: m.TrackApplicationScreen,
+  })),
+);
 const ApplicationStateScreen = lazy(() =>
   import('@/screens/ExploreScreens').then((m) => ({ default: m.ApplicationStateScreen })),
 );
@@ -120,6 +125,8 @@ const ScreenRouter: React.FC = () => {
         return <InternshipResultsScreen />;
       case 'internship-detail':
         return <InternshipDetailScreen programId={paramId} />;
+      case 'internship-apply':
+        return <TrackApplicationScreen programId={paramId} />;
       case 'application-state':
         return <ApplicationStateScreen programId={paramId} />;
       case 'my-work':

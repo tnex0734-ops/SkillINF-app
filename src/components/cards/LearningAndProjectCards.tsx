@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { CardMedia, CardShell } from '@/components/cards/CardShell';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { Button, ProgressBar, StatusBadge } from '@/components/ui/Primitives';
-import { CARD_ART_ASSETS, getProjectCardArt, HOME_COVER_ASSETS } from '@/data/assets';
+import { CARD_ART_ASSETS, getProjectCardArt } from '@/data/assets';
 import type { DomainTag } from '@/types/skillinf';
 
 /* ------------------------ C1. Active Learning Card ------------------------ */
@@ -31,52 +31,71 @@ export const ActiveLearningCard: React.FC<ActiveLearningCardProps> = ({
   secondaryLabel,
   reducedMotion = false,
   compactHome = false,
-}) => (
-  <CardShell
-    variant="featured"
-    className={compactHome ? 'rounded-[22px] p-4 min-[375px]:px-[18px] min-[375px]:py-4' : 'rounded-[24px] p-[18px]'}
-  >
-    {/* TOP: Full-width compact metadata eyebrow so module number never breaks awkwardly */}
-    <div className="flex items-center justify-between gap-2">
-      <p className="si-active-eyebrow min-w-0 truncate text-[12px] font-semibold uppercase tracking-[0.03em] text-[#DDF69C]">
-        {programLabel}
-      </p>
-      {moduleTag && (
-        <span className="si-active-moduletag font-mono-num shrink-0 whitespace-nowrap rounded-full bg-[#F5F2E8]/12 px-2 py-0.5 text-[12px] font-semibold tracking-[0.02em] text-[#DDF69C]">
-          {moduleTag}
-        </span>
-      )}
-    </div>
+}) => {
+  if (compactHome) {
+    // Thumb-zone Home continuation card: visually secondary to top Featured Event hero
+    return (
+      <CardShell
+        variant="soft"
+        className="rounded-[20px] border-[#0B2B1E]/14 bg-[#E6EFE4] px-3.5 py-2.5 text-[#0B2B1E]"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.02em] text-[#1D6844]">
+              <span className="si-active-eyebrow min-w-0 truncate">{programLabel}</span>
+              {moduleTag && (
+                <span className="si-active-moduletag font-mono-num shrink-0 whitespace-nowrap rounded-full bg-[#0B2B1E]/10 px-2 py-0.5 text-[12px] font-semibold text-[#0B2B1E]">
+                  {moduleTag}
+                </span>
+              )}
+            </div>
+            <h2 className="mt-0.5 text-[14px] font-semibold leading-[1.22] text-[#0B2B1E]">
+              {lessonTitle}
+            </h2>
+            <div className="mt-1.5 flex items-center gap-2">
+              <div className="min-w-0 flex-1">
+                <ProgressBar value={progressPct} label={programLabel} reducedMotion={reducedMotion} />
+              </div>
+              <span className="font-mono-num shrink-0 text-[12px] font-semibold text-[#1D6844]">
+                {progressPct}%
+              </span>
+            </div>
+          </div>
 
-    {/* MIDDLE: Full module heading left + restrained visual right */}
-    <div className={compactHome ? 'mt-2 flex items-start justify-between gap-3' : 'mt-2.5 flex items-start justify-between gap-3'}>
-      <div className="min-w-0 flex-1">
-        <h2
-          className={
-            compactHome
-              ? 'text-[15px] font-semibold leading-[1.3] text-[#F5F2E8]'
-              : 'si-h2 text-[#F5F2E8]'
-          }
-        >
-          {lessonTitle}
-        </h2>
-        {progressText && !compactHome && (
-          <p className="mt-1 text-[12.5px] text-[#C7D8C0]">{progressText}</p>
+          <button
+            type="button"
+            onClick={onContinue}
+            className="si-continue-btn inline-flex min-h-[44px] min-w-[108px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#0B2B1E] px-4 text-[13.5px] font-semibold text-[#F5F2E8] transition-transform duration-150 hover:bg-[#123D2C] active:scale-[0.98] cursor-pointer"
+          >
+            <span>Continue</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </button>
+        </div>
+      </CardShell>
+    );
+  }
+
+  return (
+    <CardShell variant="featured" className="rounded-[24px] p-[18px]">
+      <div className="flex items-center justify-between gap-2">
+        <p className="si-active-eyebrow min-w-0 truncate text-[12px] font-semibold uppercase tracking-[0.03em] text-[#DDF69C]">
+          {programLabel}
+        </p>
+        {moduleTag && (
+          <span className="si-active-moduletag font-mono-num shrink-0 whitespace-nowrap rounded-full bg-[#F5F2E8]/12 px-2 py-0.5 text-[12px] font-semibold tracking-[0.02em] text-[#DDF69C]">
+            {moduleTag}
+          </span>
         )}
       </div>
 
-      {compactHome ? (
-        <div className="h-[40px] w-[54px] shrink-0 overflow-hidden rounded-[10px] border border-[#DDF69C]/22 bg-[#0F402B]">
-          <img
-            src={HOME_COVER_ASSETS.uiUxStudio}
-            alt=""
-            aria-hidden="true"
-            width={108}
-            height={80}
-            className="h-full w-full object-cover object-center"
-          />
+      <div className="mt-2.5 flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <h2 className="si-h2 text-[#F5F2E8]">{lessonTitle}</h2>
+          {progressText && (
+            <p className="mt-1 text-[12.5px] text-[#C7D8C0]">{progressText}</p>
+          )}
         </div>
-      ) : (
+
         <InfiCharacter
           pose="working"
           size="sm"
@@ -84,39 +103,18 @@ export const ActiveLearningCard: React.FC<ActiveLearningCardProps> = ({
           reducedMotion={reducedMotion}
           decorative
         />
-      )}
-    </div>
+      </div>
 
-    {/* BOTTOM: Module progress left + optically centered Continue CTA right */}
-    <div className={compactHome ? 'mt-3 flex items-center justify-between gap-3.5' : 'mt-3'}>
-      <div className="min-w-0 flex-1">
+      <div className="mt-3">
         <div className="mb-1 flex items-center justify-between gap-2 text-[12px] text-[#B9C8B2]">
           <span className="truncate">Module progress</span>
           <span className="font-mono-num shrink-0 font-semibold text-[#DDF69C]">
             {progressPct}%
           </span>
         </div>
-        <ProgressBar
-          value={progressPct}
-          dark
-          label={programLabel}
-          reducedMotion={reducedMotion}
-        />
+        <ProgressBar value={progressPct} dark label={programLabel} reducedMotion={reducedMotion} />
       </div>
 
-      {compactHome && (
-        <button
-          type="button"
-          onClick={onContinue}
-          className="si-continue-btn inline-flex min-h-[44px] min-w-[116px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#B9ED49] px-4 text-[13.5px] font-semibold text-[#071F16] transition-transform duration-150 active:scale-[0.98] hover:bg-[#CEF378] cursor-pointer"
-        >
-          <span>Continue</span>
-          <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        </button>
-      )}
-    </div>
-
-    {!compactHome && (
       <div className="mt-3.5 flex items-center gap-2">
         <Button variant="primary" size="sm" className="flex-1" onClick={onContinue}>
           Continue lesson
@@ -128,9 +126,9 @@ export const ActiveLearningCard: React.FC<ActiveLearningCardProps> = ({
           </Button>
         )}
       </div>
-    )}
-  </CardShell>
-);
+    </CardShell>
+  );
+};
 
 /* ----------------------- C2. Unstarted Learning Track --------------------- */
 interface LearningTrackCardProps {

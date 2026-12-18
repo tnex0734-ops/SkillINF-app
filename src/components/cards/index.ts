@@ -3,6 +3,7 @@ export {
   FeaturedOpportunityCard,
   InternshipCard,
   InternshipListItem,
+  InternshipTrackShowcaseCard,
 } from './OpportunityCards';
 export {
   ActiveLearningCard,
@@ -16,4 +17,5 @@ export {
   ProgressSummaryCard,
   QuickAccessTile,
 } from './EventAndCredentialCards';
+export { EventBannerCarousel } from './EventBannerCarousel';
 export { ConnectProfileCard } from '@/screens/ConnectScreens';

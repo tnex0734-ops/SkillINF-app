@@ -240,14 +240,44 @@ export const ACTIVE_MODULES: LearningModule[] = [
         status: 'completed',
         summary:
           'Why warm ivory canvases, muted mint containers, and restrained accent colours outperform noisy dashboards.',
+        learningObjective:
+          'Learn how a calm neutral foundation makes one primary accent action unmistakable on small screens.',
+        keyIdeas: [
+          {
+            id: 'ki-contrast-1',
+            icon: 'contrast',
+            title: 'Restrained surface hierarchy',
+            description: 'Keep warm ivory for most cards and reserve deep forest for one primary focus.',
+          },
+          {
+            id: 'ki-badge-1',
+            icon: 'badge',
+            title: 'Icons paired with status labels',
+            description: 'Combine colour with crisp wording and icons so states stay clear in any lighting.',
+          },
+          {
+            id: 'ki-state-1',
+            icon: 'touch',
+            title: 'Single clear focal action',
+            description: 'Use lime exclusively for the key step rather than highlighting every button equally.',
+          },
+        ],
+        exampleCallout: {
+          title: 'Action contrast check',
+          goodLabel: 'Clear hierarchy',
+          goodDetail: 'One lime primary CTA paired with muted outlined secondary actions.',
+          avoidLabel: 'Equal weight',
+          avoidDetail: 'Stacking two loud full-width buttons that compete for attention.',
+          whyItMatters: 'Separating visual weight cuts scan time so students know their next step immediately.',
+        },
         sections: [
           {
             heading: 'Separate background from interactive accent',
-            body: 'Use one calm base canvas (like warm ivory) and reserve your highest-contrast accent (lime on forest ink) for the single primary action per viewport. When everything shouts, nothing reads as urgent.',
+            body: 'Use one calm base canvas and reserve your highest-contrast accent for the single primary action per viewport.',
           },
           {
             heading: 'Pair colour with text and icons',
-            body: 'Status badges for Submitted, Needs Revision, and Approved must remain unambiguous even in greyscale. Always combine colour with a crisp label and consistent icon.',
+            body: 'Always combine status colour with a crisp label and consistent icon.',
           },
         ],
         takeaways: [
@@ -271,19 +301,46 @@ export const ACTIVE_MODULES: LearningModule[] = [
         durationMinutes: 18,
         status: 'current',
         summary:
-          'Structure mobile content inside 390×844 viewports so scrolling, safe areas, and 48×48px controls feel native.',
+          'Design mobile views across 360×800 to 412×915 viewports so safe areas, thumb reach, and controls stay comfortable.',
+        learningObjective:
+          'Structure mobile screens so safe-area insets protect edges, primary actions sit within natural thumb reach, and controls stay easy to tap.',
+        keyIdeas: [
+          {
+            id: 'ki-safe-area',
+            icon: 'safe-area',
+            title: 'Respect safe-area insets',
+            description: 'Pad scrollable containers above bottom navigation and home-indicator bars using env(safe-area-inset-bottom).',
+          },
+          {
+            id: 'ki-thumb',
+            icon: 'thumb',
+            title: 'Build for natural thumb reach',
+            description: 'Keep primary actions near the lower half of the viewport while reserving clearance below the last card.',
+          },
+          {
+            id: 'ki-touch',
+            icon: 'touch',
+            title: 'Minimum 48×48px touch targets',
+            description: 'Ensure buttons, icons, and interactive controls hit 44–48px tap area with clear spacing between neighbors.',
+          },
+        ],
+        exampleCallout: {
+          title: 'Practical layout check',
+          goodLabel: 'Clear clearance',
+          goodDetail: 'Reserve dedicated footer/padding above the floating navbar so the last card and CTA stay unobstructed.',
+          avoidLabel: 'Crowded scroll',
+          avoidDetail: 'Letting sticky pills or nav bars sit over readable lesson copy or input resize corners.',
+          whyItMatters:
+            'Real phone viewports vary from 360×800 to 412×915 plus shifting browser bars, so explicit safe-area clearance prevents cut-off controls.',
+        },
         sections: [
           {
             heading: 'Design for real thumbs and real heights',
-            body: 'Mobile screens vary from 360×800 to 412×915 plus browser toolbars. Fixed bottom navigation bars need bottom padding that respects safe-area insets and never hides the final list card.',
+            body: 'Mobile screens vary from 360×800 to 412×915 plus browser toolbars. Fixed bottom navigation bars need bottom padding that respects safe-area insets.',
           },
           {
             heading: 'Optical alignment over naive centering',
-            body: 'A play icon or directional arrow inside a circle often looks left-heavy if centered purely by bounding box. Nudge asymmetrically by 1–2px and ensure interactive hit zones reach 48×48 CSS px.',
-          },
-          {
-            heading: 'Plan empty, loading, and error states upfront',
-            body: 'A card list only works if you design what happens when filters match zero results, when a URL field is invalid, or when a peer has not sent a message yet.',
+            body: 'Directional icons often look left-heavy by bounding box; nudge 1–2px optically and keep hit targets at 44–48px.',
           },
         ],
         takeaways: [
@@ -308,10 +365,39 @@ export const ACTIVE_MODULES: LearningModule[] = [
         status: 'upcoming',
         summary:
           'Package your prototype link, edge-case screenshots, and brief reflection so reviewers can give focused feedback.',
+        learningObjective:
+          'Present your finished flow, constraints verified, and one specific question so review turns around crisper guidance.',
+        keyIdeas: [
+          {
+            id: 'ki-state-2',
+            icon: 'state',
+            title: 'Cover edge and empty states',
+            description: 'Include empty filter states, error validation, and narrow 360px views before sharing.',
+          },
+          {
+            id: 'ki-badge-2',
+            icon: 'badge',
+            title: 'Keep demo data transparent',
+            description: 'Label sample items honestly so reviewers know what is live vs. prototype.',
+          },
+          {
+            id: 'ki-thumb-2',
+            icon: 'thumb',
+            title: 'Write a 2-line reviewer note',
+            description: 'Call out the primary user flow and one specific area where critique helps most.',
+          },
+        ],
+        exampleCallout: {
+          title: 'Submission framing check',
+          goodLabel: 'Specific note',
+          goodDetail: 'Summarise what changed on mobile and ask about feedback hierarchy.',
+          avoidLabel: 'Bare link',
+          avoidDetail: 'Sending an unlabelled URL with zero explanation of test coverage.',
+        },
         sections: [
           {
             heading: 'Write a concise reviewer context note',
-            body: 'Explain what user journey you focused on, which constraints you respected, and one area where you want critique. Clear framing earns much sharper feedback.',
+            body: 'Explain what user journey you focused on and one area where you want critique.',
           },
         ],
         takeaways: [
@@ -360,64 +446,66 @@ export const PROJECT_BRIEF_DATA = {
   id: 'proj-mobile-case-study',
   title: 'Mobile Learning Workspace Flow',
   programTitle: 'UI/UX Design Internship',
-  dueLabel: 'Week 2 Deliverable (Sample)',
+  weekLabel: 'Week 2',
+  statusLabel: 'In progress',
+  dueLabel: 'Week 2 Deliverable',
   scope:
-    'Design a focused mobile flow for students tracking lessons and submitting project milestones, covering default, empty, and feedback states on a 390×844 grid.',
+    'Design a focused mobile flow for tracking lessons and submitting project milestones across default, empty, and feedback states.',
   deliverables: [
-    'Interactive prototype link (Figma or web preview)',
-    '4 core screens including empty & validation states',
-    'Short 3-sentence reflection on spacing & touch targets',
+    { id: 'd1', label: 'Interactive prototype link (Figma or web preview)', status: 'Ready' as const },
+    { id: 'd2', label: '4 core screens including empty & validation states', status: 'Pending' as const },
+    { id: 'd3', label: 'Short 3-sentence reflection on spacing & touch targets', status: 'Pending' as const },
   ],
   rubric: [
-    { criterion: 'Hierarchy & Restraint', detail: 'Clear primary CTA per screen, calm ivory/mint surfaces.' },
-    { criterion: 'Touch & Accessibility', detail: '48px target sizing, text+icon status badges, readable type.' },
-    { criterion: 'Edge-Case Coverage', detail: 'Handles invalid submission input and empty search states.' },
+    { criterion: 'Hierarchy & Restraint', detail: 'One clear primary CTA per screen on calm ivory/mint surfaces.' },
+    { criterion: 'Touch & Accessibility', detail: '44–48px hit targets, icon + label statuses, and legible body copy.' },
+    { criterion: 'Edge-Case Coverage', detail: 'Handles invalid links, upload errors, and empty search states.' },
   ],
-  exampleNote:
-    'Sample tip: Look at how My Work isolates one next learning action at the top instead of showing six equal buttons.',
+  sampleSummary:
+    'Annotated reference showing 1 dark emphasis banner, grouped deliverables checklist, secondary resource actions, and bottom CTA clearance.',
 };
 
 export const INITIAL_SUBMISSION: ProjectSubmissionData = {
   projectId: 'proj-mobile-case-study',
   title: 'Mobile Learning Workspace Flow',
-  repoOrDesignUrl: 'https://www.figma.com/file/sample-skillinf-mobile-flow',
-  demoUrl: 'https://prototype.example.com/arjun-mobile-flow',
-  attachmentName: 'arjun-mobile-flow-specs-v1.pdf',
-  reflection:
-    'Kept 20px page margins, reserved lime for the primary Continue action, and added 48px button alternatives alongside swipe.',
-  submittedAt: 'Sample submission · Today',
+  repoOrDesignUrl: '',
+  demoUrl: '',
+  attachmentName: '',
+  attachmentSizeLabel: '',
+  reflection: '',
+  submittedAt: '',
 };
 
 export const SAMPLE_REVIEWS: Record<'revision-requested' | 'approved', ProjectReview> = {
   'revision-requested': {
     outcome: 'revision-requested',
-    reviewerLabel: 'Skillinf Design Review (Sample)',
-    reviewedAt: 'Updated today · Sample feedback',
+    reviewerLabel: 'Skillinf Design Review · Sample',
+    reviewedAt: 'Demo feedback · Sample milestone',
     whatWorked: [
-      'Clean visual hierarchy between the active module hero card and the task checklist.',
-      'Readable 16px body copy and thoughtful empty-state illustration pairing.',
+      'Clear hierarchy between the active workspace card and weekly checklist.',
+      'Readable typography and balanced illustration spacing.',
     ],
     whatToImprove: [
-      'Your submission form button sits too close to the bottom floating nav on 360px screens — add extra bottom scroll clearance.',
-      'Include an explicit text label next to the amber status dot so colour is never the only signal.',
+      'Add bottom scroll clearance so form buttons sit clear of bottom navigation at 360px.',
+      'Pair every status indicator with an icon and text label rather than colour alone.',
     ],
     actionableHint:
-      'Add bottom scroll clearance inside the content container and pair the status badge with a crisp Check or Clock icon.',
+      'Reserve explicit footer padding above the floating navigation bar and verify at 360×800.',
     nextActionLabel: 'Update & Resubmit',
   },
   approved: {
     outcome: 'approved',
-    reviewerLabel: 'Skillinf Design Review (Sample)',
-    reviewedAt: 'Approved · Sample milestone',
+    reviewerLabel: 'Skillinf Design Review · Sample',
+    reviewedAt: 'Demo feedback · Approved milestone',
     whatWorked: [
-      'Excellent bottom clearance above the floating nav across 360×800 and 390×844 viewports.',
-      'All status badges combine icon + text cleanly, and form errors explain exactly how to recover.',
+      'Clean bottom clearance above floating navigation at 360×800 and 390×844.',
+      'Status indicators pair icon + text cleanly and error messages explain recovery.',
     ],
     whatToImprove: [
-      'Optional polish: consider documenting your spacing tokens in your portfolio case study summary.',
+      'Optional: summarise your spacing tokens inside your portfolio case study.',
     ],
     actionableHint:
-      'Your project milestone is marked complete! You can now preview your demo certificate in the Certificate Wallet.',
+      'This milestone is marked complete in prototype state. Inspect your credential inside Certificate Wallet.',
     nextActionLabel: 'Open Certificate Wallet',
   },
 };
@@ -427,13 +515,20 @@ export const SAMPLE_EVENTS: SkillinfEvent[] = [
     id: 'evt-build-sprint',
     title: 'Skillinf Build Sprint',
     category: 'Hackathons',
-    dateLabel: 'Sample Date · Weekend Sprint (24 hrs)',
-    deadlineLabel: 'Registration closes: Sample Friday',
+    featured: true,
+    cover: '/assets/events/build-sprint-trophy-banner.jpg',
+    dateLabel: 'Jan 9 – 10, 2027 (Demo)',
+    startsAt: '2027-01-09T09:30:00+05:30',
+    endsAt: '2027-01-10T18:00:00+05:30',
+    registrationDeadline: '2027-01-07T23:59:00+05:30',
+    deadlineLabel: 'Closes Jan 7 (Demo)',
+    formatLabel: 'Online',
     mode: 'Online (Demo)',
     teamSize: '1–3 interns',
     eligibility: 'Open to active Skillinf learners (Demo)',
     summary:
       'Collaborate in small teams to scope, design, or prototype a student productivity micro-tool over one focused weekend.',
+    shortBenefit: 'Prototype a student tool in small teams.',
     timeline: [
       { time: 'Day 1 · Morning', step: 'Problem framing & team pairing via Skillinf Connect' },
       { time: 'Day 1 · Evening', step: 'Checkpoint clinic & mentor Q&A (Sample)' },
@@ -443,47 +538,65 @@ export const SAMPLE_EVENTS: SkillinfEvent[] = [
       'Working clickable prototype or live web link',
       '3-minute walkthrough summary & team credits',
     ],
-    prizeLabel: 'Prize details to be announced',
+    prizeLabel: '₹50,000 prize pool',
+    registrationState: 'open',
+    ctaLabel: 'Register',
     isDemoEvent: true,
   },
   {
     id: 'evt-design-jam',
     title: 'Design Feedback Jam',
     category: 'Feedback Jams',
-    dateLabel: 'Sample Date · Thursday Evening (90 min)',
-    deadlineLabel: 'RSVP open (Demo)',
+    featured: true,
+    cover: '/assets/cards/events/feedback-jam.webp',
+    dateLabel: 'Jan 14, 2027 (Demo)',
+    startsAt: '2027-01-14T18:00:00+05:30',
+    registrationDeadline: '2027-01-13T21:00:00+05:30',
+    deadlineLabel: 'RSVP until Jan 13 (Demo)',
+    formatLabel: 'Online',
     mode: 'Online (Demo)',
     teamSize: 'Individual',
     eligibility: 'UI/UX & Frontend interns (Demo)',
     summary:
       'Bring one screen or component flow you are working on and trade structured, kind critique with peers.',
+    shortBenefit: 'Trade structured mobile critique with peers.',
     timeline: [
       { time: '00:00', step: 'Warm-up critique framework (What works / What to clarify)' },
       { time: '00:20', step: 'Small breakout rounds with 3 peers each' },
       { time: '01:10', step: 'Summary takeaways & next-step pledges' },
     ],
     deliverables: ['1 Figma frame or preview URL to discuss'],
-    prizeLabel: 'Prize details to be announced',
+    prizeLabel: '₹15,000 prize pool',
+    registrationState: 'registered',
+    ctaLabel: 'View event',
     isDemoEvent: true,
   },
   {
     id: 'evt-ai-weekend',
     title: 'AI Project Weekend',
     category: 'Workshops',
-    dateLabel: 'Sample Date · Saturday (3 hrs)',
-    deadlineLabel: 'Seats open (Demo)',
+    cover: '/assets/event-banner/ai-project-weekend-bg.webp',
+    dateLabel: 'Dec 26 – 27, 2026 (Demo)',
+    startsAt: '2026-12-26T10:00:00+05:30',
+    endsAt: '2026-12-27T18:00:00+05:30',
+    registrationDeadline: '2026-12-25T20:00:00+05:30',
+    deadlineLabel: 'Closes Dec 25 (Demo)',
+    formatLabel: 'Hybrid',
     mode: 'Hybrid (Demo)',
     teamSize: 'Solo or Duo',
     eligibility: 'Python, Data & AI/ML learners (Demo)',
     summary:
       'Hands-on guided session turning a messy dataset into an honest, well-documented baseline model.',
+    shortBenefit: 'Build and document a baseline AI model.',
     timeline: [
       { time: 'Hour 1', step: 'Dataset hygiene & avoiding leakage' },
       { time: 'Hour 2', step: 'Baseline metrics & error buckets' },
       { time: 'Hour 3', step: 'Writing a crisp model summary card' },
     ],
     deliverables: ['Shared notebook with 1 documented error analysis'],
-    prizeLabel: 'Prize details to be announced',
+    prizeLabel: '₹25,000 prize pool',
+    registrationState: 'open',
+    ctaLabel: 'Register',
     isDemoEvent: true,
   },
 ];
@@ -590,23 +703,29 @@ export const INITIAL_CHATS: Record<string, ChatMessage[]> = {
 export const INITIAL_CERTIFICATES: CertificateItem[] = [
   {
     id: 'cert-web-foundations',
-    programTitle: 'Responsive Frontend Foundations (Demo)',
+    programTitle: 'Responsive Frontend Foundations',
+    issuer: 'Skillinf',
     recipientName: 'Arjun Sharma',
-    issuedDateLabel: 'Sample Date · Completed Track',
+    issuedDateLabel: 'Completed Track · Sample Date',
     status: 'earned-demo',
     progressPct: 100,
-    sampleVerificationCode: 'DEMO-SKL-2026-0419',
+    completionStatement:
+      'For completing practical deliverables, responsive layout checks, and peer review milestones in:',
+    sampleVerificationCode: 'DEMO-LOCAL-ONLY',
     skillsVerified: ['Semantic HTML', 'Responsive CSS', 'Accessible Forms'],
     isDemoCredential: true,
   },
   {
     id: 'cert-uiux-active',
     programTitle: 'UI/UX Design Internship',
+    issuer: 'Skillinf',
     recipientName: 'Arjun Sharma',
-    issuedDateLabel: 'In progress · Week 2 of 4',
+    issuedDateLabel: 'Week 2 of 4 · In progress',
     status: 'in-progress',
     progressPct: 62,
-    sampleVerificationCode: 'PENDING-SAMPLE-002',
+    completionStatement:
+      'Active internship modules and project deliverables currently underway in:',
+    sampleVerificationCode: 'IN-PROGRESS-LOCAL',
     skillsVerified: ['Design Tokens', 'Mobile Hierarchy', 'Prototype Review'],
     isDemoCredential: true,
   },
@@ -701,7 +820,7 @@ export const INITIAL_GUIDE_MESSAGES: GuideMessage[] = [
     id: 'g-welcome',
     sender: 'infi',
     pose: 'idea',
-    text: 'Hi Arjun! I am Infi, your prototype learning guide. Pick a prompt below or ask about your Week 2 UI/UX Design module — all answers here are simulated locally.',
+    text: 'Hi Arjun! Pick a prompt below or ask a question about your active track, lesson, or project milestone.',
     actionLink: {
       label: 'Open current lesson',
       screen: 'lesson-detail',
@@ -711,58 +830,93 @@ export const INITIAL_GUIDE_MESSAGES: GuideMessage[] = [
   },
 ];
 
-export function generateSimulatedGuideReply(prompt: string): {
+export function generateSimulatedGuideReply(
+  prompt: string,
+  context?: { screen?: string; paramId?: string },
+): {
   text: string;
   pose: 'thinking' | 'idea' | 'working' | 'encourage';
   actionLink?: GuideMessage['actionLink'];
 } {
   const lower = prompt.toLowerCase();
-  if (lower.includes('simpler') || lower.includes('concept') || lower.includes('safe area')) {
+  const originProgram = context?.paramId
+    ? INTERNSHIP_PROGRAMS.find((p) => p.id === context.paramId)
+    : undefined;
+  const originLesson = context?.paramId
+    ? ACTIVE_MODULES.flatMap((m) => m.lessons).find((l) => l.id === context.paramId)
+    : undefined;
+
+  if (
+    lower.includes('track scope') ||
+    lower.includes('this track') ||
+    lower.includes('what project will i build') ||
+    lower.includes('weekly time') ||
+    ((context?.screen === 'internship-detail' || context?.screen === 'internship-apply') &&
+      originProgram)
+  ) {
+    const track = originProgram ?? INTERNSHIP_PROGRAMS[1];
     return {
       pose: 'idea',
-      text: 'Think of safe areas and bottom clearance like margins in a printed notebook: you never write right up to the spiral binding. On mobile, leaving ~96px below scrollable cards keeps your last button comfortably above the floating pill nav.',
+      text: `${track.title} (${track.durationWeeks} weeks · ${track.level}) focuses on: ${track.outcome}\n\nPractical build: ${track.practicalProject}`,
       actionLink: {
-        label: 'Review Mobile Layout lesson',
-        screen: 'lesson-detail',
-        paramId: 'lesson-mobile-layout',
+        label: `Open ${track.domain} track`,
+        screen: 'internship-detail',
+        paramId: track.id,
       },
     };
   }
-  if (lower.includes('break') || lower.includes('steps') || lower.includes('project')) {
+
+  if (lower.includes('simpler') || lower.includes('concept') || lower.includes('safe area') || lower.includes('module')) {
+    const lesson = originLesson ?? ACTIVE_MODULES[0].lessons[1];
+    return {
+      pose: 'idea',
+      text: `${lesson.title}: think of safe areas and bottom clearance like margins in a printed notebook—leave clean space above floating navigation bars so buttons and inputs remain easy to tap on 360px and 390px screens.`,
+      actionLink: {
+        label: 'Review current lesson',
+        screen: 'lesson-detail',
+        paramId: lesson.id,
+      },
+    };
+  }
+
+  if (lower.includes('break') || lower.includes('steps') || lower.includes('guidance') || lower.includes('assignment')) {
     return {
       pose: 'working',
-      text: 'Let’s break your Week 2 Mobile Workspace brief into 3 doable steps:\n1. Sketch the hierarchy: 1 dominant hero card + quiet secondary rows.\n2. Check every button hit area (aim for 48×48px) and pair status colour with icon + label.\n3. Add empty and error states before exporting your link.',
+      text: 'Break the Week 2 Mobile Workspace brief into three manageable steps:\n1. Establish clear hierarchy with one dominant focus card.\n2. Verify every touch target is 44–48px with text + icon state labels.\n3. Add validation, empty states, and bottom nav clearance before exporting your link.',
       actionLink: {
         label: 'Open Project Brief',
         screen: 'project-brief',
       },
     };
   }
-  if (lower.includes('revise') || lower.includes('submit') || lower.includes('feedback')) {
+
+  if (lower.includes('revise') || lower.includes('submit') || lower.includes('feedback') || lower.includes('improve')) {
     return {
       pose: 'encourage',
-      text: 'Before resubmitting, check two quick details from your sample review: add bottom scroll clearance on 360px widths so the floating nav never overlaps the CTA, and pair every status dot with text + icon.',
+      text: 'Before resubmitting, verify bottom scroll clearance at 360×800 so controls sit cleanly above navigation, and include a 2–3 sentence reflection noting one area where you want reviewer critique.',
       actionLink: {
-        label: 'View Review Notes',
+        label: 'View Review Feedback',
         screen: 'review-feedback',
       },
     };
   }
+
   if (lower.includes('message') || lower.includes('teammate') || lower.includes('polite')) {
     return {
       pose: 'idea',
-      text: 'Here is a calm, clear draft you can adapt:\n“Hi Meera! I liked your React project focus on Connect. Would you like to pair up for the Skillinf Build Sprint? I can handle the mobile UI flow and design tokens if you want to collaborate on frontend wiring.”',
+      text: 'Here is a clear outreach message you can adapt:\n“Hi! I noticed our tracks overlap for the Skillinf Build Sprint. Would you like to pair up this weekend? I can help map the mobile screens while we coordinate handoff cleanly.”',
       actionLink: {
         label: 'Open Connect',
         screen: 'connect',
       },
     };
   }
+
   return {
     pose: 'idea',
-    text: `Great question about “${prompt.trim()}”. For your current UI/UX Design Internship (Week 2), focus on keeping one clear primary action per screen and testing at both 360×800 and 390×844. (Simulated local prototype guidance.)`,
+    text: `For “${prompt.trim()}”: stay focused on one clear user flow, verify spacing and readability at 360×800 and 390×844, and check your active milestone in My Work.`,
     actionLink: {
-      label: 'Jump to My Work',
+      label: 'Open My Work',
       screen: 'my-work',
     },
   };

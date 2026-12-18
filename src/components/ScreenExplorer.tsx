@@ -15,7 +15,7 @@ import { useAppState } from '@/state/AppStateContext';
 import { cn } from '@/utils/cn';
 
 export const ScreenExplorer: React.FC = () => {
-  const { currentRoute, guidePreviewState, previewFromExplorer } = useAppState();
+  const { currentRoute, guidePreviewState, hasActiveLearning, previewFromExplorer } = useAppState();
   const [collapsed, setCollapsed] = useState(false);
   const [query, setQuery] = useState('');
   const [openCategories, setOpenCategories] = useState<Record<string, boolean>>(() =>
@@ -45,6 +45,9 @@ export const ScreenExplorer: React.FC = () => {
 
   const isItemActive = (item: ExplorerEntry) => {
     if (item.screen !== currentRoute.screen) return false;
+    if (item.screen === 'home' && item.learningState) {
+      return item.learningState === (hasActiveLearning ? 'active' : 'empty');
+    }
     if (item.screen === 'infi-guide') {
       if (guidePreviewState === 'auto') return item.guideState === 'home';
       return item.guideState === guidePreviewState;
@@ -90,7 +93,7 @@ export const ScreenExplorer: React.FC = () => {
               Screen Explorer
             </p>
             <p className="truncate text-[11px] text-[#B9C8B2]">
-              Desktop preview switcher
+              Desktop screen guide
             </p>
           </div>
         </div>
@@ -186,6 +189,7 @@ export const ScreenExplorer: React.FC = () => {
                               previewFromExplorer(item.screen, {
                                 paramId: item.paramId,
                                 guideState: item.guideState,
+                                learningState: item.learningState,
                               })
                             }
                             className={cn(

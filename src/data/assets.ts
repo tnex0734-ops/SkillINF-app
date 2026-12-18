@@ -80,8 +80,8 @@ export const CARD_ART_ASSETS = {
     data: '/assets/cards/internships/data-science.webp',
   },
   events: {
-    Hackathons: '/assets/cards/events/hackathon-sprint.webp',
-    Workshops: '/assets/cards/events/feedback-jam.webp',
+    Hackathons: '/assets/home-covers/skillinf-build-sprint.webp',
+    Workshops: '/assets/event-banner/ai-project-weekend-bg.webp',
     'Feedback Jams': '/assets/cards/events/feedback-jam.webp',
   } satisfies Record<SkillinfEvent['category'], string>,
   certificates: {
@@ -124,7 +124,7 @@ export const GLASS_COINS_PRESETS: Record<'splash' | 'welcome' | 'auth', GlassCoi
     backgroundColor: 'transparent',
     pattern: 'stream',
     count: 7,
-    size: 0.22,
+    size: 0.28,
     speed: 0.42,
     glow: 0.58,
     interactive: false,
@@ -202,11 +202,66 @@ export const QUICK_ACCESS_ICON_ASSETS = {
   certificates: '/assets/quick-access/certificates-credential.webp',
 } as const;
 
+export const EVENT_COVER_ASSETS = {
+  buildSprintBanner: '/assets/events/build-sprint-trophy-banner.jpg',
+  aiMlChallenge: '/assets/events/ai-ml-challenge-cover.webp',
+  buildLab: '/assets/events/build-lab-cover.webp',
+  feedbackJam: '/assets/cards/events/feedback-jam.webp',
+} as const;
+
+export const LEARNING_DIAGRAM_ASSETS = {
+  mobileLayoutSafeAreas: '/assets/learning/mobile-layout-safe-areas.svg',
+} as const;
+
+export const PROJECT_ART_ASSETS = {
+  briefWorkspace: '/assets/projects/project-brief-workspace.svg',
+} as const;
+
+export const SUBMISSION_ART_ASSETS = {
+  uploadIllustration: '/assets/submission/project-upload-illustration.svg',
+} as const;
+
+export const CERTIFICATE_ART_ASSETS = {
+  formalFrame: '/assets/certificates/certificate-frame.svg',
+  walletIllustration: '/assets/certificates/certificate-wallet-illustration.svg',
+} as const;
+
+export const HOME_EVENT_BANNER_ASSETS = {
+  aiProjectWeekend: '/assets/events/ai-project-weekend.webp',
+  skillinfBuildSprint: '/assets/events/skillinf-build-sprint.webp',
+  designSystemsSprint: '/assets/events/design-systems-sprint.webp',
+} as const;
+
+export const HOME_OVERLAY_ASSETS = {
+  continueDockTextureSvg: '/assets/overlay/continue-dock-texture.svg',
+  continueDockTexturePng: '/assets/overlay/continue-dock-texture.png',
+} as const;
+
+export const HOME_EXPLORE_MORE_ASSETS = {
+  browseTracks: '/assets/explore/browse-tracks-product-render.webp',
+  exploreProjects: '/assets/explore/explore-projects.webp',
+} as const;
+
 export const HOME_COVER_ASSETS = {
-  aiMlLab: '/assets/home-covers/ai-ml-lab.webp',
+  aiMlLab: '/assets/tracks/ai-ml-lab.webp',
   uiUxStudio: '/assets/home-covers/ui-ux-studio.webp',
   webDevLab: '/assets/home-covers/web-development-lab.webp',
-  buildSprint: '/assets/home-covers/skillinf-build-sprint.webp',
+  buildSprint: '/assets/events/skillinf-build-sprint.webp',
+} as const;
+
+export const DESKTOP_GUIDE_ASSETS = {
+  mark: '/assets/desktop-guide/guide-mode-mark.svg',
+  spotlight: '/assets/desktop-guide/guide-spotlight.svg',
+  poses: {
+    welcome: '/assets/desktop-guide/infi-welcome.webp',
+    welcomeFallback: '/assets/desktop-guide/infi-welcome.png',
+    explaining: '/assets/desktop-guide/infi-explaining.webp',
+    explainingFallback: '/assets/desktop-guide/infi-explaining.png',
+    thinking: '/assets/desktop-guide/infi-thinking.webp',
+    thinkingFallback: '/assets/desktop-guide/infi-thinking.png',
+    celebrating: '/assets/desktop-guide/infi-celebrating.webp',
+    celebratingFallback: '/assets/desktop-guide/infi-celebrating.png',
+  },
 } as const;
 
 /**

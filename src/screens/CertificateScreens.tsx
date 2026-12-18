@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Copy, Download, Share2, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, Download, Share2, ShieldAlert } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { CertificateMiniCard } from '@/components/cards';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -8,11 +8,14 @@ import {
   Button,
   StatusBadge,
 } from '@/components/ui/Primitives';
+import { CERTIFICATE_ART_ASSETS } from '@/data/assets';
 import { useAppState } from '@/state/AppStateContext';
 
 /* ----------------------- 24. Certificate Wallet ------------------------- */
 export const CertificateWalletScreen: React.FC = () => {
-  const { goBack, certificates, navigate, reducedMotion } = useAppState();
+  const { goBack, certificates, navigate, showToast, reducedMotion } = useAppState();
+  const earned = certificates.filter((c) => c.status === 'earned-demo');
+  const inProgress = certificates.filter((c) => c.status !== 'earned-demo');
 
   return (
     <div className="device-screen flex flex-col bg-[#F3F1E7]">
@@ -20,27 +23,81 @@ export const CertificateWalletScreen: React.FC = () => {
         showBack
         onBack={goBack}
         title="Certificate Wallet"
-        subtitle="Demo credentials showcase"
+        subtitle="Credentials & active tracks"
       />
 
       <main className="device-screen__content px-4 pt-3">
-        <div className="si-card-soft rounded-[18px] px-4 py-3 text-[13px] leading-snug text-[#435247]">
+        <div className="si-card-soft rounded-[16px] px-3.5 py-2.5 text-[12.5px] leading-snug text-[#435247]">
           <StatusBadge tone="demo">Sample credentials</StatusBadge>
-          <p className="mt-1.5">
-            Select any card below to inspect Skillinf’s completion layout using demo IDs.
+          <p className="mt-1">
+            Local prototype records — not linked to a live verification registry.
           </p>
         </div>
 
-        <div className="mt-3.5 flex flex-col gap-3 pb-2">
-          {certificates.map((cert) => (
-            <CertificateMiniCard
-              key={cert.id}
-              certificate={cert}
-              onOpen={() => navigate('certificate-detail', cert.id)}
-              reducedMotion={reducedMotion}
-            />
-          ))}
-        </div>
+        {/* Group 1: Earned certificates */}
+        <section data-guide-target="certificate-wallet" className="mt-4" aria-label="Earned certificates">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="si-h4 text-[#0B2B1E]">Earned certificates</h2>
+            <span className="font-mono-num text-[12px] font-medium text-[#536258]">
+              {earned.length}
+            </span>
+          </div>
+
+          <div data-guide-target="certificate-items" className="mt-2.5 flex flex-col gap-3">
+            {earned.length > 0 ? (
+              earned.map((cert) => (
+                <CertificateMiniCard
+                  key={cert.id}
+                  certificate={cert}
+                  onOpen={() => navigate('certificate-detail', cert.id)}
+                  onDownload={() => showToast('Demo PDF export simulated locally', 'success')}
+                  reducedMotion={reducedMotion}
+                />
+              ))
+            ) : (
+              <div className="flex items-center gap-3 rounded-[22px] border border-[#0B2B1E]/12 bg-[#FAF8F2] p-4">
+                <div className="flex h-[74px] w-[92px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-[#E3EBDD]/75 p-1.5">
+                  <img
+                    src={CERTIFICATE_ART_ASSETS.walletIllustration}
+                    alt=""
+                    aria-hidden="true"
+                    width={720}
+                    height={460}
+                    className="h-full w-full object-contain opacity-85"
+                  />
+                </div>
+                <p className="text-[13px] leading-[1.4] text-[#435247]">
+                  Complete a learning track and project review to unlock your first certificate preview.
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Group 2: In-progress learning or internships (never labelled certificates) */}
+        {inProgress.length > 0 && (
+          <section className="mt-5 pb-3" aria-label="In progress programmes">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="si-h4 text-[#0B2B1E]">In progress</h2>
+              <span className="font-mono-num text-[12px] font-medium text-[#536258]">
+                {inProgress.length}
+              </span>
+            </div>
+            <p className="mt-0.5 text-[12.5px] text-[#536258]">
+              Complete module deliverables to unlock a completion certificate.
+            </p>
+            <div className="mt-2 flex flex-col gap-2.5">
+              {inProgress.map((item) => (
+                <CertificateMiniCard
+                  key={item.id}
+                  certificate={item}
+                  onOpen={() => navigate('learning-module')}
+                  reducedMotion={reducedMotion}
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </main>
     </div>
   );
@@ -49,8 +106,10 @@ export const CertificateWalletScreen: React.FC = () => {
 /* ----------------------- 25. Certificate Detail ------------------------- */
 export const CertificateDetailScreen: React.FC<{ certId?: string }> = ({ certId }) => {
   const { goBack, certificates, showToast, reducedMotion } = useAppState();
-  const cert = certificates.find((c) => c.id === certId) ?? certificates[0];
-  const isEarned = cert.status === 'earned-demo';
+  const cert =
+    certificates.find((c) => c.id === certId && c.status === 'earned-demo') ??
+    certificates.find((c) => c.status === 'earned-demo') ??
+    certificates[0];
   const [shareOpen, setShareOpen] = useState(false);
 
   return (
@@ -58,90 +117,91 @@ export const CertificateDetailScreen: React.FC<{ certId?: string }> = ({ certId 
       <ScreenHeader
         showBack
         onBack={goBack}
-        title="Certificate Preview"
-        subtitle="Sample / Demo Credential"
+        title="Certificate Detail"
+        subtitle="Formal credential preview"
       />
 
       <main className="device-screen__content px-4 pt-3">
-        {/* Paper-like editorial certificate card */}
+        {/* Formal landscape certificate frame using container-scaled geometry so small desktop shells stay collision-free */}
         <article
-          aria-label="Sample certificate preview"
-          className="relative overflow-hidden rounded-[26px] border-2 border-[#143A2B]/20 bg-[#F8F7F0] p-5 shadow-[0_14px_34px_rgba(16,48,34,0.1)]"
+          aria-label="Formal certificate preview"
+          className="overflow-hidden rounded-[22px] border border-[#0B2B1E]/18 bg-[#FAF8F0] shadow-[0_14px_34px_rgba(16,48,34,0.1)]"
         >
-          <div className="rounded-[18px] border border-[#0B2B1E]/14 p-4">
-            <div className="flex items-center justify-between gap-2">
-              <BrandMark className="[&_img]:h-[26px]" />
-              <StatusBadge tone={isEarned ? 'success' : 'warning'}>
-                {isEarned ? 'Demo Earned' : 'Preview Only'}
-              </StatusBadge>
+          <div data-guide-target="certificate-preview" className="relative @container">
+            <img
+              src={CERTIFICATE_ART_ASSETS.formalFrame}
+              alt=""
+              aria-hidden="true"
+              width={1200}
+              height={840}
+              className="pointer-events-none block aspect-[10/7] w-full object-fill"
+            />
+
+            {/* Top header corners proportionally positioned below lime corner brackets and clear of center medallion */}
+            <div className="pointer-events-none absolute top-[15.2%] right-[10%] left-[10%] flex items-center justify-between gap-2">
+              <BrandMark
+                variant="compact"
+                className="[&_img]:h-[clamp(11px,4.2cqw,16px)] [&_img]:w-auto"
+              />
+              <span className="text-[clamp(9px,2.8cqw,11.5px)] font-semibold uppercase tracking-[0.06em] text-[#1D6844]">
+                {cert.issuer}
+              </span>
             </div>
 
-            <div className="mt-4">
-              <p className="text-[12px] font-semibold text-[#536258]">
-                Presented to (Sample)
+            {/* Central manuscript area scaled in cqw so text never clips or collides at narrow desktop scales */}
+            <div className="absolute inset-x-[13.5%] top-[27%] bottom-[21.5%] flex flex-col items-center justify-center gap-[0.8cqw] text-center">
+              <p className="text-[clamp(9px,2.8cqw,11.5px)] font-semibold uppercase tracking-[0.06em] leading-none text-[#1D6844]">
+                Certificate of Completion
               </p>
-              <h2 className="si-display-l mt-1 text-[#0B2B1E]">
+              <h2 className="font-editorial max-w-full truncate text-[clamp(18px,6.8cqw,27px)] leading-[1.05] text-[#0B2B1E]">
                 {cert.recipientName}
               </h2>
+              <p className="text-[clamp(9.5px,3cqw,12px)] leading-[1.15] text-[#435247]">
+                Awarded for completing
+              </p>
+              <p className="line-clamp-2 max-w-[92%] text-[clamp(11px,3.7cqw,14.5px)] font-semibold leading-[1.18] text-[#0B2B1E]">
+                {cert.programTitle}
+              </p>
+              <p className="text-[clamp(8.5px,2.7cqw,11px)] leading-[1.15] text-[#536258]">
+                {cert.issuedDateLabel}
+              </p>
             </div>
+          </div>
 
-            <p className="mt-3 text-[13px] text-[#435247]">
-              For completing practical deliverables in:
-            </p>
-            <p className="si-editorial-h1 mt-1 text-[#0B2B1E]">
-              {cert.programTitle}
-            </p>
-
-            {/* Sample Fake Verification Strip */}
-            <div className="mt-4 flex items-center justify-between gap-3 rounded-[14px] bg-[#E3EBDD]/75 p-3">
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-[#43564A]">
-                  Sample Verification ID (Not live)
-                </p>
-                <p className="font-mono-num truncate text-[12.5px] font-bold text-[#143A2B]">
-                  {cert.sampleVerificationCode}
-                </p>
-              </div>
-              {/* Crisp decorative fake sample QR grid */}
-              <svg
-                viewBox="0 0 36 36"
-                className="h-11 w-11 shrink-0 rounded-lg bg-[#F8F7F0] p-1"
-                aria-label="Decorative sample QR code"
-              >
-                <rect x="2" y="2" width="10" height="10" rx="2" fill="#143A2B" />
-                <rect x="24" y="2" width="10" height="10" rx="2" fill="#143A2B" />
-                <rect x="2" y="24" width="10" height="10" rx="2" fill="#143A2B" />
-                <rect x="15" y="5" width="6" height="4" fill="#2F6545" />
-                <rect x="15" y="14" width="7" height="7" rx="1.5" fill="#143A2B" />
-                <rect x="25" y="16" width="8" height="4" fill="#2F6545" />
-                <rect x="16" y="25" width="9" height="8" rx="1.5" fill="#143A2B" />
-              </svg>
-            </div>
+          {/* Clean credential metadata footer below seal artwork */}
+          <div data-guide-target="certificate-metadata" className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0B2B1E]/12 bg-[#F5F2E8] px-4 py-2.5 text-[12px] text-[#435247]">
+            <span>Issued: {cert.issuedDateLabel}</span>
+            {cert.verificationUrl ? (
+              <a href={cert.verificationUrl} className="font-semibold text-[#1D6844] underline">
+                Verify credential
+              </a>
+            ) : (
+              <span className="font-medium text-[#536258]">Demo preview record</span>
+            )}
           </div>
         </article>
 
+        {/* Single honest prototype disclosure outside formal frame */}
         <div className="si-mint-panel mt-3 flex items-start gap-2.5 rounded-[16px] p-3 text-[12.5px] text-[#43564A]">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6545]" aria-hidden="true" />
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#1D6844]" aria-hidden="true" />
           <span>
-            This credential preview uses local prototype data and is not verified against
-            Skillinf’s live verification registry.
+            Sample preview generated from local prototype progress. Verified credential IDs and
+            external QR links apply only when live programme certification is enabled.
           </span>
         </div>
 
-        <div className="mt-4 flex flex-col gap-2.5 pb-2">
-          <Button variant="primary" fullWidth onClick={() => setShareOpen(true)}>
-            <Share2 className="h-4 w-4" aria-hidden="true" />
-            Share demo preview
-          </Button>
+        <div data-guide-target="certificate-actions" className="mt-4 flex flex-col gap-2.5 pb-3">
           <Button
-            variant="secondary"
+            variant="primary"
             fullWidth
-            onClick={() =>
-              showToast('Demo PDF export simulated locally', 'success')
-            }
+            onClick={() => showToast('Demo PDF export simulated locally', 'success')}
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            Save sample PDF
+            Download PDF (Demo)
+          </Button>
+          <Button variant="secondary" fullWidth onClick={() => setShareOpen(true)}>
+            <Share2 className="h-4 w-4" aria-hidden="true" />
+            Share credential summary
           </Button>
         </div>
       </main>
@@ -149,15 +209,15 @@ export const CertificateDetailScreen: React.FC<{ certId?: string }> = ({ certId 
       <BottomSheet
         open={shareOpen}
         onOpenChange={setShareOpen}
-        title="Share certificate preview"
-        description="Prototype share sheet (sample link only)"
+        title="Share credential summary"
+        description="Local prototype preview — no live verification URL is claimed"
         reducedMotion={reducedMotion}
       >
         <div className="flex flex-col gap-3">
-          <div className="rounded-[14px] border border-[#143A2B]/14 bg-[#F3F1E7] p-3">
-            <p className="text-[11px] font-semibold text-[#55645A]">Sample link</p>
-            <p className="font-mono-num mt-0.5 truncate text-[12.5px] text-[#143A2B]">
-              https://skillinf.example/demo-verify/{cert.sampleVerificationCode}
+          <div className="rounded-[14px] border border-[#143A2B]/14 bg-[#F3F1E7] p-3 text-[13px] text-[#18251E]">
+            <p className="font-semibold text-[#0B2B1E]">{cert.programTitle}</p>
+            <p className="mt-0.5 text-[#435247]">
+              Recipient: {cert.recipientName} · {cert.issuer} ({cert.issuedDateLabel})
             </p>
           </div>
           <Button
@@ -165,15 +225,14 @@ export const CertificateDetailScreen: React.FC<{ certId?: string }> = ({ certId 
             fullWidth
             onClick={() => {
               setShareOpen(false);
-              showToast('Sample verification link copied', 'success');
+              showToast('Credential summary copied (Demo)', 'success');
             }}
           >
-            <Copy className="h-4 w-4" aria-hidden="true" />
-            Copy sample link
+            Copy summary text
           </Button>
           <div className="flex items-center gap-2 text-[12.5px] text-[#43564A]">
-            <CheckCircle2 className="h-4 w-4 text-[#2F6545]" aria-hidden="true" />
-            <span>Badge displays clear “Demo” context when shared.</span>
+            <CheckCircle2 className="h-4 w-4 text-[#1D6844]" aria-hidden="true" />
+            <span>Keeps sample status transparent when sharing.</span>
           </div>
         </div>
       </BottomSheet>

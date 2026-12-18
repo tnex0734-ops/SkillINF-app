@@ -11,6 +11,7 @@ export type ScreenId =
   | 'explore'
   | 'internship-results'
   | 'internship-detail'
+  | 'internship-apply'
   | 'application-state'
   | 'my-work'
   | 'learning-module'
@@ -86,6 +87,22 @@ export interface InternshipProgram {
   isDemoData: true;
 }
 
+export interface LessonKeyIdea {
+  id: string;
+  icon: 'safe-area' | 'thumb' | 'touch' | 'contrast' | 'badge' | 'state';
+  title: string;
+  description: string;
+}
+
+export interface LessonExampleCallout {
+  title: string;
+  goodLabel: string;
+  goodDetail: string;
+  avoidLabel: string;
+  avoidDetail: string;
+  whyItMatters?: string;
+}
+
 export interface LessonItem {
   id: string;
   moduleId: string;
@@ -93,6 +110,9 @@ export interface LessonItem {
   durationMinutes: number;
   status: 'completed' | 'current' | 'upcoming';
   summary: string;
+  learningObjective?: string;
+  keyIdeas?: LessonKeyIdea[];
+  exampleCallout?: LessonExampleCallout;
   sections: {
     heading: string;
     body: string;
@@ -122,17 +142,32 @@ export interface WorkTask {
   targetId?: string;
 }
 
+export interface TrackApplicationData {
+  programId: string;
+  programTitle: string;
+  domain: DomainTag;
+  experienceLevel: ExperienceLevel;
+  resumeName?: string;
+  resumeSizeLabel?: string;
+  githubUrl?: string;
+  portfolioUrl?: string;
+  notebookOrCaseStudyUrl?: string;
+  note?: string;
+  submittedAt: string;
+}
+
 export interface ProjectSubmissionData {
   projectId: string;
   title: string;
   repoOrDesignUrl: string;
   demoUrl: string;
   attachmentName: string;
+  attachmentSizeLabel?: string;
   reflection: string;
   submittedAt: string;
 }
 
-export type ReviewOutcome = 'revision-requested' | 'approved';
+export type ReviewOutcome = 'pending' | 'revision-requested' | 'approved';
 
 export interface ProjectReview {
   outcome: ReviewOutcome;
@@ -144,19 +179,30 @@ export interface ProjectReview {
   nextActionLabel: string;
 }
 
+export type EventRegistrationState = 'open' | 'registered' | 'closed';
+
 export interface SkillinfEvent {
   id: string;
   title: string;
   category: 'Hackathons' | 'Workshops' | 'Feedback Jams';
+  featured?: boolean;
+  cover: string;
   dateLabel: string;
+  startsAt?: string;
+  endsAt?: string;
+  registrationDeadline?: string;
   deadlineLabel: string;
+  formatLabel: 'Online' | 'Hybrid' | 'In-person';
   mode: 'Online (Demo)' | 'Hybrid (Demo)';
   teamSize: string;
   eligibility: string;
   summary: string;
+  shortBenefit: string;
   timeline: { time: string; step: string }[];
   deliverables: string[];
   prizeLabel?: string;
+  registrationState: EventRegistrationState;
+  ctaLabel?: string;
   isDemoEvent: true;
 }
 
@@ -202,10 +248,13 @@ export interface GuideMessage {
 export interface CertificateItem {
   id: string;
   programTitle: string;
+  issuer: string;
   recipientName: string;
   issuedDateLabel: string;
   status: 'earned-demo' | 'in-progress';
   progressPct: number;
+  completionStatement: string;
+  verificationUrl?: string;
   sampleVerificationCode: string;
   skillsVerified: string[];
   isDemoCredential: true;

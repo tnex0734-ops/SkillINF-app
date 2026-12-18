@@ -32,6 +32,7 @@ export const SplashScreen: React.FC = () => {
       <div className="device-safe-top relative z-20 flex w-full items-center justify-end pt-1">
         <button
           type="button"
+          data-guide-target="splash-primary-action"
           onClick={() => navigate('welcome')}
           className="inline-flex min-h-[44px] items-center rounded-full border border-[#DDF69C]/25 bg-[#071F16]/60 px-4 text-[13px] font-medium text-[#DDF69C] backdrop-blur-sm hover:bg-[#123D2C] cursor-pointer"
         >
@@ -42,6 +43,7 @@ export const SplashScreen: React.FC = () => {
       {/* Central zone: Official Skillinf logo plate + editorial tagline */}
       <div className="relative z-10 flex flex-col items-center gap-4 text-center">
         <motion.div
+          data-guide-target="brand-mark"
           initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{

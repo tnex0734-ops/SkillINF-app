@@ -76,7 +76,7 @@ export const SupportScreen: React.FC = () => {
         </div>
 
         {/* FAQ Filters */}
-        <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 py-1">
+        <div data-guide-target="support-search" className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 py-1">
           {(
             ['All', 'Internships', 'Projects & Reviews', 'Certificates', 'Connect & Safety'] as const
           ).map((cat) => (
@@ -91,7 +91,7 @@ export const SupportScreen: React.FC = () => {
         </div>
 
         {/* FAQ Accordion */}
-        <section className="mt-3 flex flex-col gap-2" aria-label="Frequently asked questions">
+        <section data-guide-target="support-faq" className="mt-3 flex flex-col gap-2" aria-label="Frequently asked questions">
           {faqs.map((faq) => {
             const expanded = openFaqId === faq.id;
             return (
@@ -126,7 +126,7 @@ export const SupportScreen: React.FC = () => {
         </section>
 
         {/* Direct support form */}
-        <section className="si-ivory-card mt-5 rounded-[22px] p-4 pb-5" aria-label="Contact support form">
+        <section data-guide-target="support-contact" className="si-ivory-card mt-5 rounded-[22px] p-4 pb-5" aria-label="Contact support form">
           <div className="flex items-center justify-between gap-2">
             <h2 className="si-h4 text-[#143A2B]">
               Send an issue or note

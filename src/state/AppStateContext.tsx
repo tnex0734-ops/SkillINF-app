@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ACTIVE_MODULES,
   CONNECT_PEERS,
@@ -22,12 +22,14 @@ import type {
   DomainTag,
   ExperienceLevel,
   GuideMessage,
+  InternshipProgram,
   LessonItem,
   ProjectSubmissionData,
   ReviewOutcome,
   RootTab,
   ScreenId,
   StudentProfile,
+  TrackApplicationData,
   WorkTask,
 } from '@/types/skillinf';
 
@@ -78,12 +80,18 @@ interface AppStateContextValue {
   savedProgramIds: string[];
   toggleSaveProgram: (id: string) => void;
   applications: Record<string, ApplicationStatus>;
+  submittedApplications: Record<string, TrackApplicationData>;
+  hasActiveLearning: boolean;
+  activeLearningProgram: InternshipProgram | undefined;
   applyToProgram: (id: string) => void;
+  submitTrackApplication: (data: TrackApplicationData) => void;
   cycleApplicationSampleState: (id: string, status: ApplicationStatus) => void;
 
   // Events
   registeredEventIds: string[];
+  closedEventIds: string[];
   toggleRegisterEvent: (id: string) => void;
+  toggleEventClosedDemo: (id: string) => void;
 
   // My Work, Learning & Projects
   tasks: WorkTask[];
@@ -109,15 +117,26 @@ interface AppStateContextValue {
   sendChatMessage: (peerId: string, text: string) => void;
 
   // Infi Guide & Desktop Explorer preview state
+  guideOrigin: RouteEntry;
   guideMessages: GuideMessage[];
+  guideDraft: string;
+  setGuideDraft: (draft: string) => void;
   isGuideThinking: boolean;
-  sendGuidePrompt: (prompt: string) => void;
+  sendGuidePrompt: (prompt: string, contextOverride?: RouteEntry) => void;
+  infiSheetOpen: boolean;
+  setInfiSheetOpen: (open: boolean) => void;
+  openInfiSheet: (prompt?: string) => void;
+  expandInfiToFullScreen: () => void;
   guidePreviewState: 'auto' | 'home' | 'thinking' | 'speaking' | 'celebrating';
   setGuidePreviewState: (mode: 'auto' | 'home' | 'thinking' | 'speaking' | 'celebrating') => void;
   splashPausedForPreview: boolean;
   previewFromExplorer: (
     screen: ScreenId,
-    options?: { paramId?: string; guideState?: 'auto' | 'home' | 'thinking' | 'speaking' | 'celebrating' },
+    options?: {
+      paramId?: string;
+      guideState?: 'auto' | 'home' | 'thinking' | 'speaking' | 'celebrating';
+      learningState?: 'active' | 'empty';
+    },
   ) => void;
 
   // Certificates
@@ -146,11 +165,11 @@ const TAB_ROOT_SCREENS: Record<RootTab, ScreenId> = {
 const SCREEN_TO_TAB: Partial<Record<ScreenId, RootTab>> = {
   home: 'home',
   dashboard: 'home',
-  'infi-guide': 'home',
   notifications: 'home',
   explore: 'explore',
   'internship-results': 'explore',
   'internship-detail': 'explore',
+  'internship-apply': 'explore',
   'application-state': 'explore',
   events: 'explore',
   'event-detail': 'explore',
@@ -191,6 +210,7 @@ const VALID_SCREENS = new Set<ScreenId>([
   'explore',
   'internship-results',
   'internship-detail',
+  'internship-apply',
   'application-state',
   'my-work',
   'learning-module',
@@ -211,12 +231,28 @@ const VALID_SCREENS = new Set<ScreenId>([
   'support',
 ]);
 
+function isEmptyLearningUrl(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  const queryScreen = params.get('screen');
+  const pathScreen = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  return (
+    queryScreen === 'home-empty-learning' ||
+    pathScreen === 'home-empty-learning' ||
+    params.get('learning') === 'empty'
+  );
+}
+
 function getInitialRouteFromLocation(): RouteEntry {
   if (typeof window === 'undefined') return { screen: 'splash' };
   const params = new URLSearchParams(window.location.search);
   const queryScreen = params.get('screen') as ScreenId | null;
   const pathScreen = window.location.pathname.replace(/^\/+|\/+$/g, '') as ScreenId;
-  const candidate = queryScreen || pathScreen;
+  const rawCandidate = queryScreen || pathScreen;
+  if ((rawCandidate as string) === 'home-empty-learning') {
+    return { screen: 'home' };
+  }
+  const candidate = rawCandidate;
   if (candidate && VALID_SCREENS.has(candidate)) {
     const paramId = params.get('id') ?? undefined;
     return { screen: candidate, paramId };
@@ -272,17 +308,23 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   }, [currentRoute]);
 
-  const navigate = useCallback((screen: ScreenId, paramId?: string) => {
-    const inferredTab = SCREEN_TO_TAB[screen];
-    if (inferredTab) {
-      setActiveTab(inferredTab);
-    }
-    setHistory((prev) => {
-      const top = prev[prev.length - 1];
-      if (top && top.screen === screen && top.paramId === paramId) return prev;
-      return [...prev.slice(-24), { screen, paramId }];
-    });
-  }, []);
+  const navigate = useCallback(
+    (screen: ScreenId, paramId?: string) => {
+      const inferredTab = SCREEN_TO_TAB[screen];
+      if (inferredTab) {
+        setActiveTab(inferredTab);
+      }
+      setHistory((prev) => {
+        const top = prev[prev.length - 1];
+        if (screen === 'infi-guide' && top && top.screen !== 'infi-guide') {
+          setGuideOrigin(top);
+        }
+        if (top && top.screen === screen && top.paramId === paramId) return prev;
+        return [...prev.slice(-24), { screen, paramId }];
+      });
+    },
+    [],
+  );
 
   const goBack = useCallback(() => {
     setHistory((prev) => {
@@ -363,9 +405,18 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [exploreQuery, setExploreQuery] = useState('');
   const [exploreDomain, setExploreDomain] = useState<DomainTag | 'All'>('All');
   const [savedProgramIds, setSavedProgramIds] = useState<string[]>(['ai-ml-internship']);
-  const [applications, setApplications] = useState<Record<string, ApplicationStatus>>({
-    'uiux-design-internship': 'accepted',
-  });
+  const [applications, setApplications] = useState<Record<string, ApplicationStatus>>(
+    (): Record<string, ApplicationStatus> =>
+      isEmptyLearningUrl() ? {} : { 'uiux-design-internship': 'accepted' },
+  );
+  const [submittedApplications, setSubmittedApplications] = useState<
+    Record<string, TrackApplicationData>
+  >({});
+
+  const activeLearningProgram = useMemo(
+    () => INTERNSHIP_PROGRAMS.find((p) => applications[p.id] === 'accepted'),
+    [applications],
+  );
 
   const toggleSaveProgram = useCallback(
     (id: string) => {
@@ -381,9 +432,17 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const applyToProgram = useCallback(
     (id: string) => {
-      setApplications((prev) => ({ ...prev, [id]: 'submitted' }));
-      navigate('application-state', id);
-      showToast('Demo application submitted', 'success');
+      navigate('internship-apply', id);
+    },
+    [navigate],
+  );
+
+  const submitTrackApplication = useCallback(
+    (data: TrackApplicationData) => {
+      setSubmittedApplications((prev) => ({ ...prev, [data.programId]: data }));
+      setApplications((prev) => ({ ...prev, [data.programId]: 'under-review' }));
+      navigate('application-state', data.programId);
+      showToast('Application submitted', 'success');
     },
     [navigate, showToast],
   );
@@ -397,8 +456,13 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   // Events
   const [registeredEventIds, setRegisteredEventIds] = useState<string[]>(['evt-design-jam']);
+  const [closedEventIds, setClosedEventIds] = useState<string[]>([]);
   const toggleRegisterEvent = useCallback(
     (id: string) => {
+      if (closedEventIds.includes(id)) {
+        showToast('Registration is closed for this demo preview', 'warning');
+        return;
+      }
       const evt = SAMPLE_EVENTS.find((e) => e.id === id);
       setRegisteredEventIds((prev) => {
         const exists = prev.includes(id);
@@ -411,7 +475,16 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         return exists ? prev.filter((item) => item !== id) : [...prev, id];
       });
     },
-    [showToast],
+    [closedEventIds, showToast],
+  );
+
+  const toggleEventClosedDemo = useCallback(
+    (id: string) => {
+      setClosedEventIds((prev) =>
+        prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+      );
+    },
+    [],
   );
 
   // My Work, Learning & Projects
@@ -421,6 +494,16 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   );
   const [submission, setSubmission] = useState<ProjectSubmissionData>(INITIAL_SUBMISSION);
   const [reviewOutcome, setReviewOutcome] = useState<ReviewOutcome>('revision-requested');
+
+  const isDefaultModuleComplete = useMemo(
+    () => lessons.length > 0 && lessons.every((lesson) => lesson.status === 'completed'),
+    [lessons],
+  );
+
+  const hasActiveLearning = Boolean(
+    activeLearningProgram &&
+      (activeLearningProgram.id !== INTERNSHIP_PROGRAMS[0].id || !isDefaultModuleComplete),
+  );
 
   const toggleTask = useCallback((taskId: string) => {
     setTasks((prev) =>
@@ -538,8 +621,15 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   // Infi Guide
+  const [guideOrigin, setGuideOrigin] = useState<RouteEntry>(() => getInitialRouteFromLocation());
   const [guideMessages, setGuideMessages] = useState<GuideMessage[]>(INITIAL_GUIDE_MESSAGES);
+  const [guideDraft, setGuideDraft] = useState('');
   const [isGuideThinking, setIsGuideThinking] = useState(false);
+  const [infiSheetOpen, setInfiSheetOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('sheet') === 'infi';
+  });
+  const guideTimerRef = useRef<number | null>(null);
   const [guidePreviewState, setGuidePreviewState] = useState<
     'auto' | 'home' | 'thinking' | 'speaking' | 'celebrating'
   >('auto');
@@ -548,16 +638,38 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return new URLSearchParams(window.location.search).get('screen') === 'splash';
   });
 
+  useEffect(() => {
+    return () => {
+      if (guideTimerRef.current !== null) window.clearTimeout(guideTimerRef.current);
+    };
+  }, []);
+
   const previewFromExplorer = useCallback(
     (
       screen: ScreenId,
       options?: {
         paramId?: string;
         guideState?: 'auto' | 'home' | 'thinking' | 'speaking' | 'celebrating';
+        learningState?: 'active' | 'empty';
       },
     ) => {
       setSplashPausedForPreview(screen === 'splash');
       setGuidePreviewState(options?.guideState ?? 'auto');
+      setInfiSheetOpen(false);
+      if (options?.learningState === 'empty') {
+        setApplications((prev) => {
+          const next: Record<string, ApplicationStatus> = { ...prev };
+          for (const key of Object.keys(next)) {
+            if (next[key] === 'accepted') next[key] = 'under-review';
+          }
+          return next;
+        });
+      } else if (options?.learningState === 'active') {
+        setApplications((prev) => ({
+          ...prev,
+          [INTERNSHIP_PROGRAMS[0].id]: 'accepted',
+        }));
+      }
       const inferredTab = SCREEN_TO_TAB[screen];
       if (inferredTab) setActiveTab(inferredTab);
       setHistory([{ screen, paramId: options?.paramId }]);
@@ -565,33 +677,59 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     [],
   );
 
-  const sendGuidePrompt = useCallback((prompt: string) => {
-    const trimmed = prompt.trim();
-    if (!trimmed) return;
-    setGuidePreviewState('auto');
-    const userMsg: GuideMessage = {
-      id: `g-u-${Date.now()}`,
-      sender: 'user',
-      text: trimmed,
-      timestamp: 'Just now',
-    };
-    setGuideMessages((prev) => [...prev, userMsg]);
-    setIsGuideThinking(true);
-
-    window.setTimeout(() => {
-      const generated = generateSimulatedGuideReply(trimmed);
-      const replyMsg: GuideMessage = {
-        id: `g-i-${Date.now()}`,
-        sender: 'infi',
-        pose: generated.pose,
-        text: generated.text,
-        actionLink: generated.actionLink,
-        timestamp: 'Simulated reply',
+  const sendGuidePrompt = useCallback(
+    (prompt: string, contextOverride?: RouteEntry) => {
+      const trimmed = prompt.trim();
+      if (!trimmed) return;
+      setGuidePreviewState('auto');
+      const originCtx = contextOverride ?? guideOrigin;
+      const userMsg: GuideMessage = {
+        id: `g-u-${Date.now()}`,
+        sender: 'user',
+        text: trimmed,
+        timestamp: 'Just now',
       };
-      setGuideMessages((prev) => [...prev, replyMsg]);
-      setIsGuideThinking(false);
-    }, 450);
-  }, []);
+      setGuideMessages((prev) => [...prev, userMsg]);
+      setIsGuideThinking(true);
+
+      if (guideTimerRef.current !== null) {
+        window.clearTimeout(guideTimerRef.current);
+      }
+      guideTimerRef.current = window.setTimeout(() => {
+        const generated = generateSimulatedGuideReply(trimmed, originCtx);
+        const replyMsg: GuideMessage = {
+          id: `g-i-${Date.now()}`,
+          sender: 'infi',
+          pose: generated.pose,
+          text: generated.text,
+          actionLink: generated.actionLink,
+          timestamp: 'Simulated reply',
+        };
+        setGuideMessages((prev) => [...prev, replyMsg]);
+        setIsGuideThinking(false);
+        guideTimerRef.current = null;
+      }, 450);
+    },
+    [guideOrigin],
+  );
+
+  const openInfiSheet = useCallback(
+    (prompt?: string) => {
+      setGuideOrigin(currentRoute);
+      setInfiSheetOpen(true);
+      if (prompt?.trim()) {
+        sendGuidePrompt(prompt, currentRoute);
+      }
+    },
+    [currentRoute, sendGuidePrompt],
+  );
+
+  const expandInfiToFullScreen = useCallback(() => {
+    const originRoute = currentRoute.screen !== 'infi-guide' ? currentRoute : guideOrigin;
+    setGuideOrigin(originRoute);
+    setInfiSheetOpen(false);
+    navigate('infi-guide');
+  }, [currentRoute, guideOrigin, navigate]);
 
   // Certificates (reflects approval if reviewOutcome === 'approved')
   const certificates = useMemo<CertificateItem[]>(() => {
@@ -633,7 +771,9 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setExploreDomain('All');
     setSavedProgramIds(['ai-ml-internship']);
     setApplications({ [INTERNSHIP_PROGRAMS[0].id]: 'accepted' });
+    setSubmittedApplications({});
     setRegisteredEventIds(['evt-design-jam']);
+    setClosedEventIds([]);
     setTasks(INITIAL_TASKS);
     setLessons(ACTIVE_MODULES.flatMap((m) => m.lessons));
     setSubmission(INITIAL_SUBMISSION);
@@ -643,7 +783,14 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setPassedPeerIds([]);
     setBlockedPeerIds([]);
     setChats(INITIAL_CHATS);
+    if (guideTimerRef.current !== null) {
+      window.clearTimeout(guideTimerRef.current);
+      guideTimerRef.current = null;
+    }
     setGuideMessages(INITIAL_GUIDE_MESSAGES);
+    setGuideDraft('');
+    setIsGuideThinking(false);
+    setInfiSheetOpen(false);
     setNotifications(INITIAL_NOTIFICATIONS);
     showToast('Prototype demo data reset', 'success');
   }, [showToast]);
@@ -675,10 +822,16 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     savedProgramIds,
     toggleSaveProgram,
     applications,
+    submittedApplications,
+    hasActiveLearning,
+    activeLearningProgram,
     applyToProgram,
+    submitTrackApplication,
     cycleApplicationSampleState,
     registeredEventIds,
+    closedEventIds,
     toggleRegisterEvent,
+    toggleEventClosedDemo,
     tasks,
     toggleTask,
     lessons,
@@ -698,9 +851,16 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     chats,
     isPeerTyping,
     sendChatMessage,
+    guideOrigin,
     guideMessages,
+    guideDraft,
+    setGuideDraft,
     isGuideThinking,
     sendGuidePrompt,
+    infiSheetOpen,
+    setInfiSheetOpen,
+    openInfiSheet,
+    expandInfiToFullScreen,
     guidePreviewState,
     setGuidePreviewState,
     splashPausedForPreview,

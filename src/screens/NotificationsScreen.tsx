@@ -136,7 +136,7 @@ export const NotificationsScreen: React.FC = () => {
       />
 
       <main className="device-screen__content px-4 pt-3 pb-4">
-        <div className="flex gap-2">
+        <div data-guide-target="notification-actions" className="flex gap-2">
           <FilterChip selected={filter === 'all'} onClick={() => setFilter('all')}>
             All ({notifications.length})
           </FilterChip>
@@ -160,10 +160,10 @@ export const NotificationsScreen: React.FC = () => {
             />
           </div>
         ) : (
-          <>
+          <div data-guide-target="notification-list">
             {renderGroup('Today', grouped.today)}
             {renderGroup('Earlier', grouped.earlier)}
-          </>
+          </div>
         )}
       </main>
     </div>

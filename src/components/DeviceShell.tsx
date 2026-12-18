@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { AlertTriangle, CheckCircle2, Info, RotateCcw, X } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Info, Sparkles, X } from 'lucide-react';
 import { CONTEXTUAL_SCREENS, ContextualInfiFab } from '@/components/ContextualInfiFab';
+import { DesktopGuideOverlay } from '@/components/desktop-guide/DesktopGuideOverlay';
+import { DesktopGuidePanel } from '@/components/desktop-guide/DesktopGuidePanel';
 import { FloatingNav } from '@/components/FloatingNav';
 import { IPhoneStatusBar } from '@/components/IPhoneStatusBar';
 import { ScreenExplorer } from '@/components/ScreenExplorer';
-import { EXPLORER_CATEGORIES } from '@/data/explorerScreens';
-import { siEase } from '@/motion/presets';
+import { useDesktopGuide } from '@/hooks/useDesktopGuide';
+import { siDuration, siEase } from '@/motion/presets';
 import { useAppState } from '@/state/AppStateContext';
 import { cn } from '@/utils/cn';
 
@@ -26,6 +28,7 @@ export const DeviceShell: React.FC<DeviceShellProps> = ({ children }) => {
   const {
     currentRoute,
     guidePreviewState,
+    hasActiveLearning,
     activeTab,
     switchTab,
     showFloatingNav,
@@ -36,15 +39,21 @@ export const DeviceShell: React.FC<DeviceShellProps> = ({ children }) => {
     resetAllDemoData,
   } = useAppState();
 
-  const activeMeta = EXPLORER_CATEGORIES.flatMap((c) =>
-    c.items.map((item) => ({ ...item, category: c.title })),
-  ).find((item) => {
-    if (item.screen !== currentRoute.screen) return false;
-    if (item.screen === 'infi-guide') {
-      const targetState = guidePreviewState === 'auto' ? 'home' : guidePreviewState;
-      return item.guideState === targetState;
-    }
-    return true;
+  const homeHasVisibleOverlay =
+    currentRoute.screen === 'home' && hasActiveLearning;
+
+  const shellRef = useRef<HTMLDivElement | null>(null);
+
+  const guideContextKey = `${currentRoute.screen}:${currentRoute.paramId ?? ''}:${
+    hasActiveLearning ? 'learning' : 'empty'
+  }:${guidePreviewState}`;
+
+  const desktopGuide = useDesktopGuide({
+    screenId: currentRoute.screen,
+    activeTab,
+    contextKey: guideContextKey,
+    shellRef,
+    reducedMotion,
   });
 
   return (
@@ -57,6 +66,7 @@ export const DeviceShell: React.FC<DeviceShellProps> = ({ children }) => {
 
         {/* Center: Primary 390:844 Mobile Frame / Edge-to-Edge App */}
         <div
+          ref={shellRef}
           className="device-shell"
           role="application"
           aria-label="Skillinf mobile prototype"
@@ -102,9 +112,11 @@ export const DeviceShell: React.FC<DeviceShellProps> = ({ children }) => {
                   }
                   className={cn(
                     'absolute left-4 right-4 z-40 flex items-center justify-between gap-2.5 rounded-2xl border px-3.5 py-2.5 text-[13px] font-medium shadow-[0_12px_28px_rgba(3,22,14,0.22)]',
-                    showFloatingNav
-                      ? 'bottom-[calc(86px+env(safe-area-inset-bottom))]'
-                      : 'bottom-[calc(18px+env(safe-area-inset-bottom))]',
+                    homeHasVisibleOverlay
+                      ? 'bottom-[calc(162px+env(safe-area-inset-bottom))]'
+                      : showFloatingNav
+                        ? 'bottom-[calc(86px+env(safe-area-inset-bottom))]'
+                        : 'bottom-[calc(18px+env(safe-area-inset-bottom))]',
                     toast.tone === 'success'
                       ? 'border-[#B9ED49]/35 bg-[#0B2B1E] text-[#F5F2E8]'
                       : toast.tone === 'warning'
@@ -145,39 +157,70 @@ export const DeviceShell: React.FC<DeviceShellProps> = ({ children }) => {
 
             <div id="si-shell-portal" className="pointer-events-none absolute inset-0 z-50" />
           </div>
+
+          {desktopGuide.guideEnabled && (
+            <DesktopGuideOverlay
+              visible={desktopGuide.tourStatus === 'active'}
+              spotlightRect={desktopGuide.spotlightRect}
+              reducedMotion={reducedMotion}
+            />
+          )}
         </div>
 
-        {/* Right: Minimal balanced desktop info panel (desktop >= 1121px only) */}
+        {/* Right: Contextual Desktop Guide & Overview rail (wide fine-pointer desktop >= 1121px only) */}
         <div className="si-meta-slot">
-          <aside
-            aria-label="Prototype viewport info"
-            className="si-dark-surface w-[228px] rounded-[20px] border border-[#DDF69C]/14 bg-[#0B2B1E]/86 p-4 text-[#F5F2E8] shadow-[0_18px_40px_rgba(3,18,12,0.4)]"
-          >
-            <p className="text-[11px] font-semibold tracking-wide text-[#DDF69C]">
-              Active screen
-            </p>
-            <p className="font-editorial mt-1 text-[22px] leading-tight text-[#F5F2E8]">
-              {activeMeta?.label ?? 'Skillinf'}
-            </p>
-            <p className="mt-0.5 text-[12px] text-[#B9C8B2]">
-              {activeMeta?.category ?? 'Prototype'} · 390:844 frame
-            </p>
+          {desktopGuide.guideEnabled && desktopGuide.isWideDesktop && (
+            <DesktopGuidePanel
+              guideController={desktopGuide}
+              onResetDemo={resetAllDemoData}
+              reducedMotion={reducedMotion}
+              variant="rail"
+            />
+          )}
+        </div>
 
-            <div className="mt-3.5 border-t border-[#F5F2E8]/10 pt-3">
-              <p className="text-[11.5px] leading-relaxed text-[#B9C8B2]">
-                Mobile viewports automatically hide this desktop explorer and render edge-to-edge.
-              </p>
+        {/* Compact Desktop (601px-1120px fine pointer): non-blocking Guide trigger + collapsible right drawer */}
+        {desktopGuide.guideEnabled && desktopGuide.isCompactDesktop && (
+          <>
+            {!desktopGuide.drawerOpen && (
               <button
                 type="button"
-                onClick={resetAllDemoData}
-                className="mt-3 inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#DDF69C]/20 bg-[#123D2C] px-3 text-[12px] font-semibold text-[#DDF69C] hover:bg-[#1D6844] cursor-pointer"
+                onClick={desktopGuide.openDrawer}
+                aria-expanded={false}
+                aria-label="Open Skillinf Guide drawer"
+                data-testid="compact-desktop-guide-trigger"
+                className="si-guide-compact-trigger fixed top-4 right-4 z-[60] inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#DDF69C]/25 bg-[#0B2B1E]/94 px-3.5 text-[12.5px] font-semibold text-[#F5F2E8] shadow-[0_12px_30px_rgba(4,16,11,0.42)] backdrop-blur-md hover:border-[#B9ED49]/50 hover:bg-[#123D2C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B9ED49] cursor-pointer"
               >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                Reset sample data
+                <Sparkles className="h-3.5 w-3.5 text-[#B9ED49]" aria-hidden="true" />
+                <span>Guide</span>
               </button>
-            </div>
-          </aside>
-        </div>
+            )}
+
+            <AnimatePresence>
+              {desktopGuide.drawerOpen && (
+                <motion.div
+                  key="compact-guide-drawer"
+                  initial={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 24 }}
+                  transition={{
+                    duration: reducedMotion ? 0.01 : siDuration.state,
+                    ease: siEase.smoothOut,
+                  }}
+                  data-testid="compact-desktop-guide-drawer"
+                  className="si-guide-drawer fixed top-4 right-4 bottom-4 z-[70] w-[304px] max-w-[calc(100vw-24px)] overflow-hidden rounded-[22px] border border-[#F5F2E8]/14 shadow-[0_24px_64px_rgba(3,16,11,0.55)]"
+                >
+                  <DesktopGuidePanel
+                    guideController={desktopGuide}
+                    onResetDemo={resetAllDemoData}
+                    reducedMotion={reducedMotion}
+                    variant="drawer"
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </>
+        )}
       </div>
     </MotionConfig>
   );

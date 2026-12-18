@@ -390,12 +390,23 @@ body {
   .device-screen__content--home {
     flex: 1;
     min-height: 0;
-    overflow-y: hidden;
+    overflow-y: auto;
     overflow-x: clip;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    justify-content: flex-start;
+    gap: 14px;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .device-screen__content--home::-webkit-scrollbar {
+    display: none;
+  }
+
+  .device-screen--has-continue-overlay .device-screen__content--home {
+    padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px));
   }
 
   .device-screen__content--no-nav {
@@ -408,11 +419,13 @@ body {
 }
 
 .device-safe-top {
-  padding-top: calc(var(--si-statusbar-reserve, 0px) + 6px + env(safe-area-inset-top, 0px));
+  padding-top: calc(var(--si-statusbar-reserve, 0px) + 10px + env(safe-area-inset-top, 0px));
 }
 
-.device-safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+@layer utilities {
+  .device-safe-bottom {
+    padding-bottom: calc(var(--si-safe-bottom, 0px) + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 .device-screen__content::-webkit-scrollbar {
@@ -428,6 +441,35 @@ body {
   margin-inline: auto;
   bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   min-height: 60px;
+}
+
+.si-continue-overlay {
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+
+.si-dock-compact,
+.si-dock-tight {
+  display: none;
+}
+
+@container device (max-width: 405px) and (min-width: 350px) {
+  .si-dock-full,
+  .si-dock-tight {
+    display: none;
+  }
+  .si-dock-compact {
+    display: inline;
+  }
+}
+
+@container device (max-width: 349px) {
+  .si-dock-full,
+  .si-dock-compact {
+    display: none;
+  }
+  .si-dock-tight {
+    display: inline;
+  }
 }
 
 .no-scrollbar {
@@ -557,7 +599,9 @@ body {
 
   .si-explorer-slot,
   .si-meta-slot,
-  .si-iphone-statusbar {
+  .si-iphone-statusbar,
+  .si-guide-compact-trigger,
+  .si-guide-drawer {
     display: none !important;
   }
 
@@ -584,7 +628,11 @@ body {
   }
 
   .device-screen__content--home {
-    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .device-screen--has-continue-overlay .device-screen__content--home {
+    padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px));
   }
 
   .floating-nav {
@@ -594,8 +642,8 @@ body {
   }
 }
 
-/* Compact desktop height adjustment (e.g. 1536x730 scaled device frame ~698px) */
-@media (min-width: 601px) and (max-height: 760px) {
+/* Compact desktop height adjustment (e.g. 1366x768 -> 734px frame, 1536x730 -> 698px frame) */
+@media (min-width: 601px) and (pointer: fine) and (max-height: 820px) {
   :root {
     --si-statusbar-reserve: 28px;
   }
@@ -605,7 +653,18 @@ body {
   }
 
   .device-screen__content--home {
-    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+    padding-top: calc(var(--si-statusbar-reserve, 0px) + 4px);
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .device-screen--has-continue-overlay .device-screen__content--home {
+    padding-bottom: calc(154px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .si-event-slide-card {
+    height: 184px !important;
+    min-height: 184px !important;
   }
 
   .device-screen__content--home .si-editorial-h1 {
@@ -615,6 +674,10 @@ body {
   .floating-nav {
     min-height: 54px;
     bottom: 8px;
+  }
+
+  .si-continue-overlay {
+    bottom: 76px;
   }
 }
 
@@ -635,22 +698,6 @@ body {
   .si-qa-label {
     font-size: 13px;
   }
-  .si-continue-btn {
-    min-width: 108px;
-    padding-inline: 12px;
-    font-size: 13px;
-  }
-}
-
-@container device (max-width: 350px) {
-  .si-active-eyebrow {
-    font-size: 10.5px;
-    letter-spacing: 0.01em;
-  }
-  .si-active-moduletag {
-    font-size: 10.5px;
-    padding-inline: 6px;
-  }
 }
 
 @media (min-width: 600px) and (pointer: coarse) and (max-width: 1180px) {
@@ -662,8 +709,25 @@ body {
   }
 }
 
-/* Short-screen fallback (e.g. 320x568 / 375x667) so rotated or compact phones never clip Home sections */
-@media (max-height: 700px) {
+/* Short-screen adaptation (e.g. 320x720 / 375x667 iPhone SE) so compact phones scroll comfortably without overlay overlap */
+@media (max-height: 730px) and (max-width: 600px) {
+  .device-safe-top {
+    padding-top: calc(var(--si-statusbar-reserve, 0px) + 4px + env(safe-area-inset-top, 0px));
+  }
+
+  .device-screen__content--home {
+    overflow-y: auto;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .device-screen__content--home .si-qa-tile {
+    padding-block: 8px;
+    min-height: 48px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 601px) {
   .device-screen__content--home {
     overflow-y: auto;
     justify-content: flex-start;
