@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "tabs": [
+    {
+      "id": "home",
+      "title": "Home",
+      "purpose": "A student's starting point for opportunities and the next learning action.",
+      "highlights": [
+        "Featured events",
+        "Quick Access",
+        "Recommended Track",
+        "Continue Learning when active"
+      ]
+    },
+    {
+      "id": "explore",
+      "title": "Explore",
+      "purpose": "Discover internships, learning tracks and events, then compare details.",
+      "highlights": [
+        "Search and filters",
+        "Programme cards",
+        "Event discovery"
+      ]
+    },
+    {
+      "id": "connect",
+      "title": "Connect",
+      "purpose": "Discover peers and opt into professional collaboration.",
+      "highlights": [
+        "Peer discovery",
+        "Collaboration goals",
+        "Mutual matches and local demo chat"
+      ]
+    },
+    {
+      "id": "my-work",
+      "title": "My Work",
+      "purpose": "Manage active learning, projects, submissions and feedback.",
+      "highlights": [
+        "Current learning",
+        "Project and review",
+        "Weekly checklist"
+      ]
+    },
+    {
+      "id": "profile",
+      "title": "Profile",
+      "purpose": "Manage the student profile and review Skill Passport and account information.",
+      "highlights": [
+        "Student identity",
+        "Skill Passport",
+        "Settings and support"
+      ]
+    }
+  ]
+}
