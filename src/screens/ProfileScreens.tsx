@@ -252,17 +252,19 @@ export const ProfileScreen: React.FC = () => {
           {/* Portfolio Links */}
           <div className="mt-3.5 flex flex-col gap-1.5 border-t border-[#143A2B]/10 pt-3">
             {student.portfolioLinks.map((link) => (
-              <button
+              <a
                 key={link.label}
-                type="button"
-                onClick={() =>
-                  showToast(`Sample link preview: ${link.url}`, 'info')
-                }
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex min-h-[44px] items-center justify-between rounded-[12px] px-2.5 text-left text-[13.5px] font-semibold text-[#143A2B] hover:bg-[#E3EBDD]/70 cursor-pointer"
               >
-                <span>{link.label}</span>
+                <span>
+                  {link.label}
+                  <span className="sr-only"> (opens in new tab)</span>
+                </span>
                 <ExternalLink className="h-4 w-4 text-[#2F6545]" aria-hidden="true" />
-              </button>
+              </a>
             ))}
           </div>
         </section>

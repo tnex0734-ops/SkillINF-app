@@ -1,7 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { motion } from 'motion/react';
 import { GLASS_COINS_PRESETS } from '@/data/assets';
-import { siEase } from '@/motion/presets';
 import { cn } from '@/utils/cn';
 
 interface SkillinfGlassCoinsBackgroundProps {
@@ -220,7 +218,7 @@ export const SkillinfGlassCoinsBackground: React.FC<SkillinfGlassCoinsBackground
       ref={hostRef}
       aria-hidden="true"
       data-glass-coins-variant={variant}
-      data-glass-coins-mode={webglReady ? 'bevelled-svg-fallback' : 'static-no-webgl'}
+      data-glass-coins-mode={webglReady ? 'bevelled-svg-gpu' : 'css-gpu-fallback'}
       data-glass-coins-paused={paused ? 'true' : 'false'}
       data-glass-coins-count={placements.length}
       data-glass-coins-preset-count={preset.count}
@@ -230,79 +228,24 @@ export const SkillinfGlassCoinsBackground: React.FC<SkillinfGlassCoinsBackground
       )}
     >
       {placements.map((coin, index) => (
-        <motion.div
+        <div
           key={coin.id}
-          initial={
-            paused
-              ? { opacity: coin.opacityRange[1], x: 0, y: 0, rotate: coin.baseRotate }
-              : {
-                  opacity: 0,
-                  x: coin.driftX[0],
-                  y: 10,
-                  scale: 0.9,
-                  rotate: coin.baseRotate - 4,
-                }
-          }
-          animate={
-            paused
-              ? {
-                  opacity: coin.opacityRange[1],
-                  x: 0,
-                  y: 0,
-                  scale: 1,
-                  rotate: coin.baseRotate,
-                }
-              : {
-                  opacity: coin.opacityRange,
-                  x: coin.driftX,
-                  y: coin.driftY,
-                  rotate: [
-                    coin.baseRotate + coin.rockRange[0],
-                    coin.baseRotate + coin.rockRange[1],
-                    coin.baseRotate + coin.rockRange[0],
-                  ],
-                  scale: 1,
-                }
-          }
-          transition={
-            paused
-              ? { duration: 0.01 }
-              : {
-                  opacity: {
-                    delay: coin.delay,
-                    duration: coin.floatDuration,
-                    repeat: Infinity,
-                    ease: siEase.inOut,
-                  },
-                  scale: { delay: coin.delay, duration: 0.65, ease: siEase.smoothOut },
-                  x: {
-                    delay: coin.delay,
-                    duration: coin.floatDuration * 1.25,
-                    repeat: Infinity,
-                    ease: siEase.inOut,
-                  },
-                  y: {
-                    delay: coin.delay,
-                    duration: coin.floatDuration,
-                    repeat: Infinity,
-                    ease: siEase.inOut,
-                  },
-                  rotate: {
-                    delay: coin.delay,
-                    duration: coin.floatDuration * 1.15,
-                    repeat: Infinity,
-                    ease: siEase.inOut,
-                  },
-                }
-          }
+          data-splash-coin-id={coin.id}
+          style={{
+            transform: paused ? `rotate(${coin.baseRotate}deg)` : undefined,
+            opacity: paused ? coin.opacityRange[0] : undefined,
+            animationPlayState: paused ? 'paused' : 'running',
+            willChange: paused ? 'auto' : 'transform, opacity',
+          }}
           className={cn(
             'absolute scale-[0.86] min-[380px]:scale-100',
             coin.positionClass,
             coin.depthBlur && 'blur-[1.6px]',
+            !paused && `si-coin-drift-${index % 4}`,
           )}
         >
           <BevelledGlassInfinityCoin size={coin.size} uid={`${uid}-${index}`} />
-        </motion.div>
+        </div>
       ))}
     </div>
   );

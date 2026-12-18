@@ -254,7 +254,7 @@ function getInitialRouteFromLocation(): RouteEntry {
   }
   const candidate = rawCandidate;
   if (candidate && VALID_SCREENS.has(candidate)) {
-    const paramId = params.get('id') ?? undefined;
+    const paramId = params.get('id') ?? params.get('event') ?? params.get('lesson') ?? undefined;
     return { screen: candidate, paramId };
   }
   return { screen: 'splash' };

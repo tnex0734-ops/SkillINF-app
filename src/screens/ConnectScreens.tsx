@@ -417,7 +417,7 @@ export const ConnectScreen: React.FC = () => {
         onOpenNotifications={() => navigate('notifications')}
       />
 
-      <main className="device-screen__content px-4 pt-2.5">
+      <main className="device-screen__content flex flex-col px-4 pt-2.5">
         {/* Compact Discover vs Inbox segmented control */}
         <div
           className="mx-auto grid max-w-[304px] grid-cols-2 gap-1 rounded-full border border-[#0B2B1E]/12 bg-[#E2EBDD] p-0.5"
@@ -453,7 +453,7 @@ export const ConnectScreen: React.FC = () => {
         </div>
 
         {viewMode === 'discover' ? (
-          <div className="mt-2 flex flex-col pb-2">
+          <div className="my-auto flex flex-col py-1">
             {/* Count indicator only */}
             <div className="mb-1.5 flex justify-end px-1">
               <span className="font-mono-num rounded-full bg-[#E2EBDD] px-2.5 py-0.5 text-[12px] font-semibold text-[#1D6844]">
@@ -819,13 +819,13 @@ export const ChatScreen: React.FC<{ peerId?: string }> = ({ peerId }) => {
         }
       />
 
-      <main data-guide-target="chat-thread" className="device-screen__content device-screen__content--no-nav flex-1 px-4 pt-3 pb-4">
+      <main data-guide-target="chat-thread" className="device-screen__content device-screen__content--no-nav flex-1 flex flex-col px-4 pt-3 pb-4">
         <div className="mb-3 flex items-center justify-center">
           <StatusBadge tone="demo">Mutual connection · Simulated local messages</StatusBadge>
         </div>
 
         {messages.length === 0 ? (
-          <div className="si-mint-panel flex flex-col items-center rounded-[24px] p-5 text-center">
+          <div className="si-mint-panel my-auto flex flex-col items-center rounded-[24px] p-5 text-center">
             <InfiCharacter
               pose="connect"
               size="md"

@@ -567,7 +567,8 @@ export const ApplicationStateScreen: React.FC<{ programId?: string }> = ({ progr
         subtitle={program.title}
       />
 
-      <main className="device-screen__content px-4 pt-4">
+      <main className="device-screen__content flex flex-col px-4 pt-3">
+        <div className="my-auto py-1">
         <div data-guide-target="application-status" className="si-ivory-card flex flex-col items-center rounded-[26px] p-5 text-center">
           <InfiCharacter
             pose={statusConfig.pose}
@@ -651,6 +652,7 @@ export const ApplicationStateScreen: React.FC<{ programId?: string }> = ({ progr
             ))}
           </div>
         </section>
+        </div>
       </main>
     </div>
   );

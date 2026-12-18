@@ -408,6 +408,7 @@ interface QuickAccessTileProps {
   label: string;
   illustration?: string;
   icon?: React.ReactNode;
+  href?: string;
   onClick: () => void;
   className?: string;
 }
@@ -416,38 +417,61 @@ export const QuickAccessTile: React.FC<QuickAccessTileProps> = ({
   label,
   illustration,
   icon,
+  href,
   onClick,
   className,
-}) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className={cn(
-      'si-qa-tile si-hover-lift flex min-h-[50px] min-w-0 w-full items-center gap-2.5 min-[370px]:gap-3 rounded-[16px] border border-[#D8DED0] bg-[#FBFAF4] px-2.5 min-[370px]:px-3.5 py-2 text-left transition-colors duration-150 hover:bg-[#E3EBDD]/55 active:scale-[0.98] cursor-pointer',
-      className,
-    )}
-  >
-    {illustration ? (
-      <span className="si-qa-icon flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden">
-        <img
-          src={illustration}
-          alt=""
-          aria-hidden="true"
-          width={32}
-          height={32}
-          className={cn(
-            'h-8 w-8 object-contain',
-            illustration.includes('projects-layers') && 'scale-[1.06]',
-          )}
-        />
+}) => {
+  const sharedClassName = cn(
+    'si-qa-tile si-hover-lift flex min-h-[50px] min-w-0 w-full items-center gap-2.5 min-[370px]:gap-3 rounded-[16px] border border-[#D8DED0] bg-[#FBFAF4] px-2.5 min-[370px]:px-3.5 py-2 text-left transition-colors duration-150 hover:bg-[#E3EBDD]/55 active:scale-[0.98] cursor-pointer',
+    className,
+  );
+
+  const innerContent = (
+    <>
+      {illustration ? (
+        <span className="si-qa-icon flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden">
+          <img
+            src={illustration}
+            alt=""
+            aria-hidden="true"
+            width={32}
+            height={32}
+            className={cn(
+              'h-8 w-8 object-contain',
+              illustration.includes('projects-layers') && 'scale-[1.06]',
+            )}
+          />
+        </span>
+      ) : (
+        <span className="si-qa-icon grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-[#E3EBDD] text-[#0B2B1E]">
+          {icon}
+        </span>
+      )}
+      <span className="si-qa-label min-w-0 whitespace-nowrap text-[13.5px] min-[380px]:text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#1C2921]">
+        {label}
       </span>
-    ) : (
-      <span className="si-qa-icon grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-[#E3EBDD] text-[#0B2B1E]">
-        {icon}
-      </span>
-    )}
-    <span className="si-qa-label min-w-0 whitespace-nowrap text-[13.5px] min-[380px]:text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#1C2921]">
-      {label}
-    </span>
-  </button>
-);
+    </>
+  );
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          onClick();
+        }}
+        className={sharedClassName}
+      >
+        {innerContent}
+      </a>
+    );
+  }
+
+  return (
+    <button type="button" onClick={onClick} className={sharedClassName}>
+      {innerContent}
+    </button>
+  );
+};

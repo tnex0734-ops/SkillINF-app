@@ -245,6 +245,7 @@ interface InternshipListItemProps {
   program: InternshipProgram;
   description?: string;
   imageSrc?: string;
+  href?: string;
   onOpen: () => void;
   reducedMotion?: boolean;
   compactHome?: boolean;
@@ -254,6 +255,7 @@ export const InternshipListItem: React.FC<InternshipListItemProps> = ({
   program,
   description,
   imageSrc,
+  href,
   onOpen,
   reducedMotion = false,
   compactHome = false,
@@ -261,47 +263,67 @@ export const InternshipListItem: React.FC<InternshipListItemProps> = ({
   const artUrl = compactHome ? imageSrc : imageSrc ?? getDomainCardArt(program.domain);
 
   if (compactHome) {
+    const compactBody = (
+      <>
+        <div className="grid h-[58px] w-[74px] shrink-0 place-items-center overflow-hidden rounded-[12px] bg-[#E9EFE3]">
+          {artUrl ? (
+            <img
+              src={artUrl}
+              alt={`${program.domain} artwork`}
+              width={148}
+              height={116}
+              className="h-full w-full object-cover object-center scale-[1.06] transition-transform duration-200 ease-out group-hover:scale-[1.08]"
+            />
+          ) : (
+            <Sparkles className="h-5 w-5 text-[#174832]" aria-hidden="true" />
+          )}
+        </div>
+
+        <div className="min-w-0 flex-1 space-y-0.5">
+          <h3 className="text-[14px] font-semibold leading-[1.2] tracking-[-0.01em] text-[#1C2921]">
+            {program.title.replace(/\s+Track$/, '')}
+          </h3>
+          <p className="text-[12.5px] leading-[1.3] text-[#526056]">
+            {description ?? program.outcome}
+          </p>
+          <div className="pt-0.5">
+            <span className="inline-flex items-center rounded-full bg-[#E7EDDF] px-2.5 py-0.5 text-[12px] font-medium leading-[1.15] text-[#31543D]">
+              {program.durationWeeks} weeks
+            </span>
+          </div>
+        </div>
+
+        <ArrowRight className="h-4 w-4 shrink-0 text-[#31543D]" aria-hidden="true" />
+      </>
+    );
+
     return (
       <CardShell
         variant="neutral"
         interactive
         className="rounded-[20px] border-[#D8DED0] bg-[#FBFAF4]"
       >
-        <button
-          type="button"
-          onClick={onOpen}
-          className="group flex min-w-0 w-full items-center gap-3 p-2.5 text-left active:scale-[0.99] cursor-pointer"
-        >
-          <div className="grid h-[58px] w-[74px] shrink-0 place-items-center overflow-hidden rounded-[12px] bg-[#E9EFE3]">
-            {artUrl ? (
-              <img
-                src={artUrl}
-                alt={`${program.domain} artwork`}
-                width={148}
-                height={116}
-                className="h-full w-full object-cover object-center scale-[1.06] transition-transform duration-200 ease-out group-hover:scale-[1.08]"
-              />
-            ) : (
-              <Sparkles className="h-5 w-5 text-[#174832]" aria-hidden="true" />
-            )}
-          </div>
-
-          <div className="min-w-0 flex-1 space-y-0.5">
-            <h3 className="text-[14px] font-semibold leading-[1.2] tracking-[-0.01em] text-[#1C2921]">
-              {program.title.replace(/\s+Track$/, '')}
-            </h3>
-            <p className="text-[12.5px] leading-[1.3] text-[#526056]">
-              {description ?? program.outcome}
-            </p>
-            <div className="pt-0.5">
-              <span className="inline-flex items-center rounded-full bg-[#E7EDDF] px-2.5 py-0.5 text-[12px] font-medium leading-[1.15] text-[#31543D]">
-                {program.durationWeeks} weeks
-              </span>
-            </div>
-          </div>
-
-          <ArrowRight className="h-4 w-4 shrink-0 text-[#31543D]" aria-hidden="true" />
-        </button>
+        {href ? (
+          <a
+            href={href}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              onOpen();
+            }}
+            className="si-home-rec-btn group flex min-w-0 w-full items-center gap-3 p-2.5 text-left active:scale-[0.99] cursor-pointer"
+          >
+            {compactBody}
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={onOpen}
+            className="si-home-rec-btn group flex min-w-0 w-full items-center gap-3 p-2.5 text-left active:scale-[0.99] cursor-pointer"
+          >
+            {compactBody}
+          </button>
+        )}
       </CardShell>
     );
   }

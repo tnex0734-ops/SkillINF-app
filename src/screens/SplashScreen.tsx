@@ -41,7 +41,7 @@ export const SplashScreen: React.FC = () => {
       </div>
 
       {/* Central zone: Official Skillinf logo plate + editorial tagline */}
-      <div className="relative z-10 flex flex-col items-center gap-4 text-center">
+      <div className="relative z-10 my-auto flex flex-col items-center gap-3.5 py-2 text-center">
         <motion.div
           data-guide-target="brand-mark"
           initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
@@ -95,7 +95,7 @@ export const SplashScreen: React.FC = () => {
         }}
         className="device-safe-bottom relative z-10 w-full"
       >
-        <SplashFeatureDeck reducedMotion={reducedMotion} className="mb-7" />
+        <SplashFeatureDeck reducedMotion={reducedMotion} className="mb-3 [@media(min-height:760px)]:mb-6" />
       </motion.div>
     </div>
   );

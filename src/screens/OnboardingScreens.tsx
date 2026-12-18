@@ -21,13 +21,13 @@ export const WelcomeScreen: React.FC = () => {
 
   return (
     <div className="device-screen flex flex-col bg-gradient-to-b from-[#E8EFE2]/55 via-[#F5F2E8] to-[#F5F2E8]">
-      <div className="device-screen__content device-screen__content--no-nav device-safe-top relative z-10 flex flex-col justify-between pt-3">
-        <div>
-          <header className="mt-2 flex items-center justify-center px-5">
+      <div className="device-screen__content device-screen__content--no-nav device-safe-top relative z-10 flex flex-col justify-between pt-2 pb-4">
+        <div className="my-auto py-1">
+          <header className="mt-1 flex items-center justify-center px-5">
             <BrandMark />
           </header>
 
-          <div className="px-5 pt-2.5 text-center">
+          <div className="px-5 pt-2 text-center">
             <h1 className="si-display-xl text-[#0B2B1E]">
               Learn. Build. Grow.
             </h1>
@@ -41,7 +41,7 @@ export const WelcomeScreen: React.FC = () => {
           </div>
         </div>
 
-        <div data-guide-target="welcome-primary-action" className="mt-3 flex flex-col gap-2 px-5 pb-2">
+        <div data-guide-target="welcome-primary-action" className="mt-2 flex flex-col gap-2 px-5 pb-1">
           <Button
             variant="primary"
             fullWidth
@@ -113,33 +113,36 @@ export const SignInScreen: React.FC = () => {
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-fill select-none"
       />
 
-      <div className="device-screen__content device-screen__content--no-nav relative z-10 flex flex-col px-5 pt-[max(114px,calc(var(--si-statusbar-reserve,0px)+env(safe-area-inset-top,0px)+82px))] pb-24">
-        <header className="flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={goBack}
-            aria-label="Go back"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0B2B1E]/14 bg-[#F9F7F0]/90 text-[#0B2B1E] transition-colors hover:bg-[#E2EBDD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174832] cursor-pointer"
-          >
-            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
-          <BrandMark variant="compact" />
-          <span className="h-11 w-11 shrink-0" aria-hidden="true" />
-        </header>
-
-        <div className="mt-5">
-          <h1 className="si-display-l text-[#0B2B1E]">Welcome back.</h1>
-          <p className="mt-1.5 text-[14px] leading-[1.45] text-[#435247]">
-            Continue your learning journey.
-          </p>
-        </div>
-
-        <form
-          data-guide-target="auth-form"
-          onSubmit={handleSubmit}
-          noValidate
-          className="si-auth-form mt-5 flex flex-col gap-3"
+      <header className="device-safe-top relative z-10 flex shrink-0 items-center justify-between gap-2 px-5 pt-2 pb-1">
+        <button
+          type="button"
+          onClick={goBack}
+          aria-label="Go back"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0B2B1E]/14 bg-[#F9F7F0]/90 text-[#0B2B1E] transition-colors hover:bg-[#E2EBDD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174832] cursor-pointer"
         >
+          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <span className="inline-flex min-h-[44px] items-center rounded-full border border-[#0B2B1E]/12 bg-[#F9F7F0]/94 px-3.5 shadow-[0_4px_12px_rgba(7,31,22,0.08)]">
+          <BrandMark variant="compact" />
+        </span>
+        <span className="h-11 w-11 shrink-0" aria-hidden="true" />
+      </header>
+
+      <div className="device-screen__content device-screen__content--no-nav relative z-10 flex flex-1 flex-col px-5 pt-2 pb-6">
+        <div className="my-auto py-2">
+          <div>
+            <h1 className="si-display-l text-[#0B2B1E]">Welcome back.</h1>
+            <p className="mt-1.5 text-[14px] leading-[1.45] text-[#435247]">
+              Continue your learning journey.
+            </p>
+          </div>
+
+          <form
+            data-guide-target="auth-form"
+            onSubmit={handleSubmit}
+            noValidate
+            className="si-auth-form mt-4 flex flex-col gap-3"
+          >
           <AuthField
             id="signin-identifier"
             label="Email or mobile number"
@@ -208,6 +211,7 @@ export const SignInScreen: React.FC = () => {
             </button>
           </p>
         </div>
+        </div>
       </div>
     </div>
   );
@@ -272,11 +276,13 @@ export const CreateAccountScreen: React.FC = () => {
         >
           <ArrowLeft className="h-5 w-5" aria-hidden="true" />
         </button>
-        <BrandMark variant="compact" />
+        <span className="inline-flex min-h-[44px] items-center rounded-full border border-[#0B2B1E]/12 bg-[#F9F7F0]/94 px-3.5 shadow-[0_4px_12px_rgba(7,31,22,0.08)]">
+          <BrandMark variant="compact" />
+        </span>
         <span className="h-12 w-12 shrink-0" aria-hidden="true" />
       </header>
 
-      <div className="device-screen__content device-screen__content--no-nav relative z-10 px-5 pt-2 pb-10">
+      <div className="device-screen__content device-screen__content--no-nav relative z-10 px-5 pt-2 pb-5">
         <div>
           <h1 className="si-display-l text-[#0B2B1E]">Create account</h1>
           <p className="mt-1 text-[13px] font-medium text-[#435247]">

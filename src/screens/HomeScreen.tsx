@@ -107,28 +107,33 @@ export const HomeScreen: React.FC = () => {
               {
                 label: 'Internships',
                 illustration: QUICK_ACCESS_ICON_ASSETS.internships,
+                href: '?screen=internship-results',
                 onClick: () => navigate('internship-results'),
               },
               {
                 label: 'Projects',
                 illustration: QUICK_ACCESS_ICON_ASSETS.projects,
+                href: '?screen=project-brief',
                 onClick: () => navigate('project-brief'),
               },
               {
                 label: 'Events',
                 illustration: QUICK_ACCESS_ICON_ASSETS.events,
+                href: '?screen=events',
                 onClick: () => navigate('events'),
               },
               {
                 label: 'Certificates',
                 illustration: QUICK_ACCESS_ICON_ASSETS.certificates,
+                href: '?screen=certificates',
                 onClick: () => navigate('certificates'),
               },
-            ].map(({ label, illustration, onClick }) => (
+            ].map(({ label, illustration, href, onClick }) => (
               <QuickAccessTile
                 key={label}
                 label={label}
                 illustration={illustration}
+                href={href}
                 onClick={onClick}
               />
             ))}
@@ -141,20 +146,25 @@ export const HomeScreen: React.FC = () => {
             <h2 className="text-[14px] font-semibold leading-tight text-[#15241C]">
               Recommended track
             </h2>
-            <button
-              type="button"
-              onClick={() => navigate('internship-results')}
+            <a
+              href="?screen=internship-results"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                navigate('internship-results');
+              }}
               className="-my-2 inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-1 text-[13px] font-semibold text-[#15533A] hover:underline cursor-pointer"
             >
               <span>View all</span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </button>
+            </a>
           </div>
           <div className="mt-1.5">
             <InternshipListItem
               program={recommendedTrack}
               description={recommendedOutcome}
               imageSrc={recommendedCover}
+              href={`?screen=internship-detail&id=${recommendedTrack.id}`}
               onOpen={() => navigate('internship-detail', recommendedTrack.id)}
               reducedMotion={reducedMotion}
               compactHome

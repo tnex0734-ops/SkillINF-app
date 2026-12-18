@@ -219,9 +219,9 @@ export const SplashFeatureDeck: React.FC<SplashFeatureDeckProps> = ({
                   <Icon className="h-[18px] w-[18px]" aria-hidden={true} />
                 </div>
 
-                <div className="min-w-0 flex-1">
+                <div className={cn('min-w-0 flex-1 transition-opacity duration-200', isFront ? 'opacity-100' : 'opacity-0')}>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold tracking-wide text-[#DDF69C]">
+                    <span className="text-[12px] font-semibold tracking-wide text-[#DDF69C]">
                       {card.label}
                     </span>
                   </div>
@@ -258,7 +258,7 @@ export const SplashFeatureDeck: React.FC<SplashFeatureDeckProps> = ({
             >
               <span
                 className={cn(
-                  'block h-1.5 rounded-full transition-all duration-300',
+                  'block h-1.5 rounded-full transition-[width,background-color] duration-300',
                   active ? 'w-5 bg-[#B9ED49]' : 'w-1.5 bg-[#F5F2E8]/28',
                 )}
               />

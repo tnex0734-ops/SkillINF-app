@@ -172,8 +172,14 @@ export const CertificateDetailScreen: React.FC<{ certId?: string }> = ({ certId 
           <div data-guide-target="certificate-metadata" className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0B2B1E]/12 bg-[#F5F2E8] px-4 py-2.5 text-[12px] text-[#435247]">
             <span>Issued: {cert.issuedDateLabel}</span>
             {cert.verificationUrl ? (
-              <a href={cert.verificationUrl} className="font-semibold text-[#1D6844] underline">
+              <a
+                href={cert.verificationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[32px] items-center gap-1 font-semibold text-[#1D6844] underline"
+              >
                 Verify credential
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
             ) : (
               <span className="font-medium text-[#536258]">Demo preview record</span>

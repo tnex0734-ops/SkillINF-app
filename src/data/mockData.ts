@@ -71,7 +71,7 @@ export const INITIAL_STUDENT: StudentProfile = {
   experienceLevel: 'Beginner friendly',
   skills: ['Wireframing', 'Design Systems', 'React Basics', 'Figma Components'],
   portfolioLinks: [
-    { label: 'Portfolio (Sample)', url: 'https://portfolio.example.com/arjun' },
+    { label: 'Portfolio (Sample)', url: 'https://example.com/skillinf-arjun-portfolio' },
     { label: 'GitHub (Sample)', url: 'https://github.com/sample-arjun' },
   ],
   isSampleUser: true,
