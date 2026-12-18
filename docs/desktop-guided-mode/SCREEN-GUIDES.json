@@ -1,0 +1,649 @@
+{
+  "version": "1.0",
+  "screens": [
+    {
+      "screen": "splash",
+      "title": "Splash",
+      "category": "Onboarding",
+      "purpose": "Introduces Skillinf and its Learn · Build · Grow brand promise.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "splash-primary",
+          "title": "Understand Splash",
+          "body": "Introduces Skillinf and its Learn · Build · Grow brand promise."
+        },
+        {
+          "target": "splash-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "welcome",
+      "title": "Welcome",
+      "category": "Onboarding",
+      "purpose": "Explains Skillinf's value before account creation or sign in.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "welcome-primary",
+          "title": "Understand Welcome",
+          "body": "Explains Skillinf's value before account creation or sign in."
+        },
+        {
+          "target": "welcome-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "sign-in",
+      "title": "Sign In",
+      "category": "Onboarding",
+      "purpose": "Returns an existing student to the local prototype session.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "sign-in-primary",
+          "title": "Understand Sign In",
+          "body": "Returns an existing student to the local prototype session."
+        },
+        {
+          "target": "sign-in-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "create-account",
+      "title": "Create Account",
+      "category": "Onboarding",
+      "purpose": "Collects the minimum student information needed to start a profile.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "create-account-primary",
+          "title": "Understand Create Account",
+          "body": "Collects the minimum student information needed to start a profile."
+        },
+        {
+          "target": "create-account-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "interest-setup",
+      "title": "Tailor Your Path",
+      "category": "Onboarding",
+      "purpose": "Collects preferred domains and experience level.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "interest-setup-primary",
+          "title": "Understand Tailor Your Path",
+          "body": "Collects preferred domains and experience level."
+        },
+        {
+          "target": "interest-setup-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "home",
+      "title": "Home",
+      "category": "Home & Discovery",
+      "purpose": "The starting point for events, quick destinations and recommended learning.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "home-primary",
+          "title": "Understand Home",
+          "body": "The starting point for events, quick destinations and recommended learning."
+        },
+        {
+          "target": "home-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "dashboard",
+      "title": "Journey Dashboard",
+      "category": "Home & Discovery",
+      "purpose": "Shows progress through Explore, Apply, Learn, Build, Review and Certify.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "dashboard-primary",
+          "title": "Understand Journey Dashboard",
+          "body": "Shows progress through Explore, Apply, Learn, Build, Review and Certify."
+        },
+        {
+          "target": "dashboard-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "explore",
+      "title": "Explore",
+      "category": "Home & Discovery",
+      "purpose": "Helps students discover internships, tracks and opportunities.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "explore-primary",
+          "title": "Understand Explore",
+          "body": "Helps students discover internships, tracks and opportunities."
+        },
+        {
+          "target": "explore-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "internship-results",
+      "title": "Internship Tracks",
+      "category": "Home & Discovery",
+      "purpose": "Allows students to compare available programmes and save opportunities.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "internship-results-primary",
+          "title": "Understand Internship Tracks",
+          "body": "Allows students to compare available programmes and save opportunities."
+        },
+        {
+          "target": "internship-results-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "internship-detail",
+      "title": "Internship Details",
+      "category": "Home & Discovery",
+      "purpose": "Explains programme outcomes, duration and application details.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "internship-detail-primary",
+          "title": "Understand Internship Details",
+          "body": "Explains programme outcomes, duration and application details."
+        },
+        {
+          "target": "internship-detail-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "application-state",
+      "title": "Application Status",
+      "category": "Home & Discovery",
+      "purpose": "Confirms a sample application state and explains next steps.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "application-state-primary",
+          "title": "Understand Application Status",
+          "body": "Confirms a sample application state and explains next steps."
+        },
+        {
+          "target": "application-state-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "events",
+      "title": "Events & Hackathons",
+      "category": "Events",
+      "purpose": "Helps students discover workshops, hackathons and community opportunities.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "events-primary",
+          "title": "Understand Events & Hackathons",
+          "body": "Helps students discover workshops, hackathons and community opportunities."
+        },
+        {
+          "target": "events-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "event-detail",
+      "title": "Event Details",
+      "category": "Events",
+      "purpose": "Explains event schedule, eligibility and registration.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "event-detail-primary",
+          "title": "Understand Event Details",
+          "body": "Explains event schedule, eligibility and registration."
+        },
+        {
+          "target": "event-detail-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "my-work",
+      "title": "My Work",
+      "category": "Learning & Projects",
+      "purpose": "Acts as a workspace for learning, project work and feedback.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "my-work-primary",
+          "title": "Understand My Work",
+          "body": "Acts as a workspace for learning, project work and feedback."
+        },
+        {
+          "target": "my-work-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "learning-module",
+      "title": "Learning Module",
+      "category": "Learning & Projects",
+      "purpose": "Organises tracks into modules and lessons with clear states.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "learning-module-primary",
+          "title": "Understand Learning Module",
+          "body": "Organises tracks into modules and lessons with clear states."
+        },
+        {
+          "target": "learning-module-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "lesson-detail",
+      "title": "Lesson Detail",
+      "category": "Learning & Projects",
+      "purpose": "Delivers lesson content in a focused reading environment.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "lesson-detail-primary",
+          "title": "Understand Lesson Detail",
+          "body": "Delivers lesson content in a focused reading environment."
+        },
+        {
+          "target": "lesson-detail-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "project-brief",
+      "title": "Project Brief",
+      "category": "Learning & Projects",
+      "purpose": "Explains the project objective, deliverables and review rubric.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "project-brief-primary",
+          "title": "Understand Project Brief",
+          "body": "Explains the project objective, deliverables and review rubric."
+        },
+        {
+          "target": "project-brief-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "project-submission",
+      "title": "Project Submission",
+      "category": "Learning & Projects",
+      "purpose": "Collects project files, links and submission details.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "project-submission-primary",
+          "title": "Understand Project Submission",
+          "body": "Collects project files, links and submission details."
+        },
+        {
+          "target": "project-submission-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "review-feedback",
+      "title": "Review Feedback",
+      "category": "Learning & Projects",
+      "purpose": "Shows strengths, improvements and revision actions.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "review-feedback-primary",
+          "title": "Understand Review Feedback",
+          "body": "Shows strengths, improvements and revision actions."
+        },
+        {
+          "target": "review-feedback-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "connect",
+      "title": "Connect Discovery",
+      "category": "Connect",
+      "purpose": "Helps interns discover peers for professional collaboration.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "connect-primary",
+          "title": "Understand Connect Discovery",
+          "body": "Helps interns discover peers for professional collaboration."
+        },
+        {
+          "target": "connect-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "connection-result",
+      "title": "Connection Result",
+      "category": "Connect",
+      "purpose": "Confirms mutual connection and opens a local demo chat.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "connection-result-primary",
+          "title": "Understand Connection Result",
+          "body": "Confirms mutual connection and opens a local demo chat."
+        },
+        {
+          "target": "connection-result-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "chat",
+      "title": "Chat",
+      "category": "Connect",
+      "purpose": "Provides a local demo conversation between connected peers.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "chat-primary",
+          "title": "Understand Chat",
+          "body": "Provides a local demo conversation between connected peers."
+        },
+        {
+          "target": "chat-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "infi-guide",
+      "title": "Infi Guide",
+      "category": "Infi Guide",
+      "purpose": "Shows Skillinf's assistant experience for contextual learning support.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "infi-guide-primary",
+          "title": "Understand Infi Guide",
+          "body": "Shows Skillinf's assistant experience for contextual learning support."
+        },
+        {
+          "target": "infi-guide-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "certificates",
+      "title": "Certificate Wallet",
+      "category": "Credentials & Account",
+      "purpose": "Collects earned credentials and relevant in-progress achievements.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "certificates-primary",
+          "title": "Understand Certificate Wallet",
+          "body": "Collects earned credentials and relevant in-progress achievements."
+        },
+        {
+          "target": "certificates-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "certificate-detail",
+      "title": "Certificate Detail",
+      "category": "Credentials & Account",
+      "purpose": "Presents the student's certificate and programme information.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "certificate-detail-primary",
+          "title": "Understand Certificate Detail",
+          "body": "Presents the student's certificate and programme information."
+        },
+        {
+          "target": "certificate-detail-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "profile",
+      "title": "Profile & Skill Passport",
+      "category": "Credentials & Account",
+      "purpose": "Summarises student identity, skills and compact Skill Passport.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "profile-primary",
+          "title": "Understand Profile & Skill Passport",
+          "body": "Summarises student identity, skills and compact Skill Passport."
+        },
+        {
+          "target": "profile-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "notifications",
+      "title": "Notifications",
+      "category": "Credentials & Account",
+      "purpose": "Collects updates about applications, learning, events and connections.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "notifications-primary",
+          "title": "Understand Notifications",
+          "body": "Collects updates about applications, learning, events and connections."
+        },
+        {
+          "target": "notifications-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    },
+    {
+      "screen": "support",
+      "title": "Help & Support",
+      "category": "Credentials & Account",
+      "purpose": "Helps students find answers and understand support options.",
+      "lookFor": [
+        "Primary screen heading and content",
+        "Main action and supporting information"
+      ],
+      "next": "Choose the main action shown on this screen.",
+      "steps": [
+        {
+          "target": "support-primary",
+          "title": "Understand Help & Support",
+          "body": "Helps students find answers and understand support options."
+        },
+        {
+          "target": "support-action",
+          "title": "Know what to do next",
+          "body": "The main action should be clear, accessible and connected to the student's goal."
+        }
+      ]
+    }
+  ]
+}
