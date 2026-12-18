@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" fill="none">
+<defs>
+ <linearGradient id="bg" x1="80" y1="35" x2="1120" y2="805" gradientUnits="userSpaceOnUse"><stop stop-color="#FBF9F0"/><stop offset="1" stop-color="#F0F2E6"/></linearGradient>
+ <linearGradient id="line" x1="90" y1="70" x2="1110" y2="770" gradientUnits="userSpaceOnUse"><stop stop-color="#0B3A2A"/><stop offset=".55" stop-color="#28744B"/><stop offset="1" stop-color="#A9D84A"/></linearGradient>
+</defs>
+<rect x="12" y="12" width="1176" height="816" rx="24" fill="url(#bg)"/>
+<rect x="34" y="34" width="1132" height="772" rx="12" stroke="#0A3A2A" stroke-width="8"/>
+<rect x="56" y="56" width="1088" height="728" rx="8" stroke="#91B66C" stroke-width="3"/>
+<path d="M92 108h250M858 108h250M92 732h250M858 732h250" stroke="#B8E84D" stroke-width="7" stroke-linecap="round"/>
+<path d="M92 108v88M1108 108v88M92 732v-88M1108 732v-88" stroke="#0B3A2A" stroke-width="6" stroke-linecap="round"/>
+<!-- top central infinity medallion -->
+<circle cx="600" cy="126" r="49" fill="#EDF3E4" stroke="#C8D9BD" stroke-width="3"/>
+<path d="M558 126c0-19 23-28 37-8l9 13c14 18 38 9 38-6 0-18-24-27-38-7l-9 13c-14 20-37 11-37-5Z" stroke="#1C774B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M600 176v34" stroke="#A9D84A" stroke-width="5"/>
+<!-- corner leaf-like geometry -->
+<path d="M116 220c28-33 59-42 93-27-15 34-44 50-93 27Z" fill="#DCE8D4"/>
+<path d="M1084 220c-28-33-59-42-93-27 15 34 44 50 93 27Z" fill="#DCE8D4"/>
+<path d="M116 620c28 33 59 42 93 27-15-34-44-50-93-27Z" fill="#DCE8D4"/>
+<path d="M1084 620c-28 33-59 42-93 27 15-34 44-50 93-27Z" fill="#DCE8D4"/>
+<!-- footer seal holder -->
+<circle cx="600" cy="714" r="39" fill="#F7F1D9" stroke="#A7C47E" stroke-width="4"/>
+<circle cx="600" cy="714" r="26" stroke="#D2B05C" stroke-width="5"/>
+<path d="M600 692l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2 6-13Z" fill="#DAB65B"/>
+</svg>

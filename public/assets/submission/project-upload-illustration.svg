@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460" fill="none">
+<defs>
+ <linearGradient id="folder" x1="250" y1="210" x2="510" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#1E7951"/><stop offset="1" stop-color="#083B2B"/></linearGradient>
+ <linearGradient id="lime" x1="380" y1="120" x2="485" y2="255" gradientUnits="userSpaceOnUse"><stop stop-color="#D6F86C"/><stop offset="1" stop-color="#9BD52B"/></linearGradient>
+ <linearGradient id="paper" x1="260" y1="80" x2="440" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFDF5"/><stop offset="1" stop-color="#E9EEDC"/></linearGradient>
+ <linearGradient id="cloud" x1="170" y1="145" x2="345" y2="270" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDEAD7"/></linearGradient>
+ <filter id="shadow" x="80" y="40" width="570" height="410" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<ellipse cx="375" cy="392" rx="230" ry="30" fill="#184D35" opacity=".10" filter="url(#shadow)"/>
+<circle cx="168" cy="115" r="66" fill="#DDEBD7" opacity=".65"/>
+<circle cx="562" cy="122" r="35" fill="#EAF2D9"/>
+<path d="M550 82l7-18m21 33 17-9m-42 30-19 4" stroke="#A5D93C" stroke-width="7" stroke-linecap="round"/>
+<!-- layered files -->
+<path d="M258 95c0-15 12-27 27-27h96l39 34h75c15 0 27 12 27 27v183c0 15-12 27-27 27H285c-15 0-27-12-27-27V95Z" fill="#B9CFAD" opacity=".56"/>
+<path d="M282 79c0-13 11-24 24-24h88l39 34h66c13 0 24 11 24 24v185c0 13-11 24-24 24H306c-13 0-24-11-24-24V79Z" fill="url(#paper)" stroke="#CBD7C2" stroke-width="4"/>
+<path d="M394 55v34h39" stroke="#D0DBC8" stroke-width="4" stroke-linejoin="round"/>
+<rect x="320" y="130" width="142" height="13" rx="6.5" fill="#D9E2D1"/>
+<rect x="320" y="157" width="105" height="10" rx="5" fill="#E2E9DC"/>
+<rect x="320" y="185" width="126" height="10" rx="5" fill="#E2E9DC"/>
+<rect x="320" y="221" width="72" height="30" rx="15" fill="#E8F3C7"/>
+<path d="M346 236h20m-10-10v20" stroke="#2A744B" stroke-width="4" stroke-linecap="round"/>
+<!-- upload tray -->
+<path d="M212 260h296l-22 118c-4 20-20 34-41 34H262c-21 0-38-14-42-34l-8-118Z" fill="url(#folder)" stroke="#0E4B34" stroke-width="5"/>
+<path d="M213 260h296l-11 47H222l-9-47Z" fill="#2D8A5D"/>
+<path d="M271 310h183" stroke="#7CB58B" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<path d="M362 179v105" stroke="url(#lime)" stroke-width="16" stroke-linecap="round"/>
+<path d="m326 218 36-40 36 40" stroke="url(#lime)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="362" cy="179" r="56" fill="#D9F68A" opacity=".15"/>
+<!-- infinity brand badge -->
+<circle cx="180" cy="293" r="43" fill="#E9F1E0" stroke="#CEDCC8" stroke-width="4"/>
+<path d="M148 293c0-17 21-25 33-7l12 14c11 15 32 9 32-7 0-17-21-25-33-7l-12 14c-11 15-32 9-32-7Z" stroke="#17834D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
