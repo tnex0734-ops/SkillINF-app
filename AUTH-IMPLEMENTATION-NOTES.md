@@ -7,11 +7,11 @@ This branch (`feat/auth-brand-microinteractions`) modifies **only** the two targ
    - Warm ivory (`#F5F2E8`) canvas layered with `/assets/auth/login-organic-waves.svg` across the top and bottom edges.
    - Preserves the top `44×44px` Back action and centered official `<BrandMark variant="compact" />` directly below the top wave over solid warm ivory, paired with `Instrument Serif` (`"Welcome back."`) and `Inter` (`"Continue your learning journey."`).
    - Eliminates the legacy enclosing opaque ivory card slab and `SkillinfGrainient` dark backdrop so both `AuthField` controls render directly on the warm page surface.
-   - Preserves all behavior: `identifier` / `password` initial demo prefill, `"Continue to Skillinf"` -> `signInDemo(identifier.trim())`, `"Fill sample credentials (Demo)"`, show/hide password toggle, validation messages, honest local-preview disclosure, and `"Create account"` navigation.
+   - Preserves all behavior: `identifier` / `password` initial demo prefill, `"Continue to Skillinf"` -> `signInDemo(identifier.trim() || student.email)` advancing straight to Home even when fields are blank (zero blocking validation), `"Fill sample credentials (Demo)"`, show/hide password toggle, honest local-preview disclosure, and `"Create account"` navigation.
 
 2. **`CreateAccountScreen` (`src/screens/OnboardingScreens.tsx`) — Variation 6 (Infinity Contours)**
    - Warm ivory (`#F5F2E8`) canvas layered with peripheral contour art (`/assets/auth/signup-infinity-contours.svg`) while keeping the central field column quiet and legible.
-   - Preserves Back navigation, centered `<BrandMark variant="compact" />`, `"Create account"` (`h1`), `"Step 1 of onboarding"` + 3-segment step indicator, `"Start your track."`, all four inputs (`Full name`, `Email address`, `College / Institute (optional)`, `Password`), 8-character minimum password hint/rule, local-prototype consent checkbox + error state, `"Continue to interests"` -> `createAccountDemo({ name, email, college })`, and `"Already have an account? Sign in"`.
+   - Preserves Back navigation, centered `<BrandMark variant="compact" />`, `"Create account"` (`h1`), `"Step 1 of onboarding"` + 3-segment step indicator, `"Start your track."`, all four inputs (`Full name`, `Email address`, `College / Institute (optional)`, `Password`), optional prototype password hint, local-prototype consent checkbox without blocking errors, `"Continue to interests"` -> `createAccountDemo({ name, email, college })` advancing straight to `InterestSetupScreen` even with blank fields, and `"Already have an account? Sign in"`.
    - Removes the enclosing card box cleanly while keeping natural scroll on shorter mobile viewports (`pb-10`, no shrunk touch targets).
 
 ## Supporting Auth-Scoped Files

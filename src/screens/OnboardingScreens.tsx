@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AuthField } from '@/components/auth/AuthField';
@@ -71,54 +71,15 @@ export const WelcomeScreen: React.FC = () => {
 };
 
 /* ----------------------------- 03. Sign In ------------------------------ */
-function validateSignInField(
-  field: 'identifier' | 'password',
-  value: string,
-): string | undefined {
-  if (field === 'identifier') {
-    const trimmed = value.trim();
-    if (!trimmed || (!trimmed.includes('@') && trimmed.length < 8)) {
-      return 'Enter a valid email address or 10-digit mobile number.';
-    }
-    return undefined;
-  }
-  if (value.trim().length < 6) {
-    return 'Password must be at least 6 characters.';
-  }
-  return undefined;
-}
-
 export const SignInScreen: React.FC = () => {
-  const { goBack, navigate, signInDemo, student, reducedMotion } = useAppState();
+  const { goBack, navigate, signInDemo, student } = useAppState();
   const [identifier, setIdentifier] = useState(student.email);
   const [password, setPassword] = useState('SkillinfDemo#26');
   const [showPassword, setShowPassword] = useState(false);
   const [touched, setTouched] = useState<{ identifier?: boolean; password?: boolean }>({});
-  const [errors, setErrors] = useState<{ identifier?: string; password?: string }>({});
-  const [shakeFields, setShakeFields] = useState<{ identifier?: boolean; password?: boolean }>({});
-  const shakeTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current);
-    };
-  }, []);
-
-  const triggerShake = (targets: { identifier?: boolean; password?: boolean }) => {
-    if (reducedMotion) return;
-    setShakeFields({});
-    window.requestAnimationFrame(() => {
-      setShakeFields(targets);
-      if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current);
-      shakeTimerRef.current = window.setTimeout(() => setShakeFields({}), 260);
-    });
-  };
 
   const handleIdentifierChange = (nextVal: string) => {
     setIdentifier(nextVal);
-    if (errors.identifier && !validateSignInField('identifier', nextVal)) {
-      setErrors((prev) => ({ ...prev, identifier: undefined }));
-    }
     if (touched.identifier) {
       setTouched((prev) => ({ ...prev, identifier: false }));
     }
@@ -126,43 +87,18 @@ export const SignInScreen: React.FC = () => {
 
   const handlePasswordChange = (nextVal: string) => {
     setPassword(nextVal);
-    if (errors.password && !validateSignInField('password', nextVal)) {
-      setErrors((prev) => ({ ...prev, password: undefined }));
-    }
     if (touched.password) {
       setTouched((prev) => ({ ...prev, password: false }));
     }
   };
 
   const handleBlur = (field: 'identifier' | 'password') => {
-    const val = field === 'identifier' ? identifier : password;
-    const msg = validateSignInField(field, val);
     setTouched((prev) => ({ ...prev, [field]: true }));
-    setErrors((prev) => ({ ...prev, [field]: msg }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const idErr = validateSignInField('identifier', identifier);
-    const pwErr = validateSignInField('password', password);
-    const cleanedErrors: { identifier?: string; password?: string } = {};
-    if (idErr) cleanedErrors.identifier = idErr;
-    if (pwErr) cleanedErrors.password = pwErr;
-
-    setTouched({ identifier: true, password: true });
-    setErrors(cleanedErrors);
-
-    if (Object.keys(cleanedErrors).length > 0) {
-      triggerShake({
-        identifier: Boolean(cleanedErrors.identifier),
-        password: Boolean(cleanedErrors.password),
-      });
-      const firstId = cleanedErrors.identifier ? 'signin-identifier' : 'signin-password';
-      document.getElementById(firstId)?.focus();
-      return;
-    }
-
-    signInDemo(identifier.trim());
+    signInDemo(identifier.trim() || student.email);
   };
 
   return (
@@ -218,13 +154,7 @@ export const SignInScreen: React.FC = () => {
             onChange={(e) => handleIdentifierChange(e.target.value)}
             onBlur={() => handleBlur('identifier')}
             placeholder="student@college.edu"
-            error={errors.identifier}
-            valid={Boolean(
-              touched.identifier &&
-                !errors.identifier &&
-                !validateSignInField('identifier', identifier),
-            )}
-            shake={Boolean(shakeFields.identifier)}
+            valid={Boolean(touched.identifier && identifier.trim().length > 0)}
           />
 
           <AuthField
@@ -238,14 +168,8 @@ export const SignInScreen: React.FC = () => {
             value={password}
             onChange={(e) => handlePasswordChange(e.target.value)}
             onBlur={() => handleBlur('password')}
-            placeholder="Enter your password"
-            error={errors.password}
-            valid={Boolean(
-              touched.password &&
-                !errors.password &&
-                !validateSignInField('password', password),
-            )}
-            shake={Boolean(shakeFields.password)}
+            placeholder="Enter password (optional)"
+            valid={Boolean(touched.password && password.trim().length > 0)}
           />
 
           <div data-guide-target="auth-primary-action" className="pt-1.5">
@@ -262,7 +186,6 @@ export const SignInScreen: React.FC = () => {
             onClick={() => {
               setIdentifier(student.email);
               setPassword('SkillinfDemo#26');
-              setErrors({});
               setTouched({ identifier: true, password: true });
             }}
             className="inline-flex min-h-[44px] items-center rounded-full border border-[#174832]/22 bg-[#F9F7F0]/86 px-4 text-[13px] font-medium text-[#174832] transition-colors hover:bg-[#E2EBDD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174832] cursor-pointer"
@@ -291,28 +214,8 @@ export const SignInScreen: React.FC = () => {
 };
 
 /* ------------------------- 04. Create Account --------------------------- */
-function validateSignupField(
-  field: 'name' | 'email' | 'college' | 'password',
-  value: string,
-): string | undefined {
-  if (field === 'name') {
-    return value.trim().length < 2 ? 'Please enter your full name.' : undefined;
-  }
-  if (field === 'email') {
-    return !value.includes('@') || !value.includes('.')
-      ? 'Enter a valid email address.'
-      : undefined;
-  }
-  if (field === 'password') {
-    return value.length < 8
-      ? 'Use at least 8 characters for your demo password.'
-      : undefined;
-  }
-  return undefined;
-}
-
 export const CreateAccountScreen: React.FC = () => {
-  const { goBack, navigate, createAccountDemo, reducedMotion } = useAppState();
+  const { goBack, navigate, createAccountDemo } = useAppState();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [college, setCollege] = useState('');
@@ -320,25 +223,6 @@ export const CreateAccountScreen: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [consent, setConsent] = useState(true);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [shakeFields, setShakeFields] = useState<Record<string, boolean>>({});
-  const shakeTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current);
-    };
-  }, []);
-
-  const triggerShake = (targets: Record<string, boolean>) => {
-    if (reducedMotion) return;
-    setShakeFields({});
-    window.requestAnimationFrame(() => {
-      setShakeFields(targets);
-      if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current);
-      shakeTimerRef.current = window.setTimeout(() => setShakeFields({}), 260);
-    });
-  };
 
   const handleFieldChange = (
     field: 'name' | 'email' | 'college' | 'password',
@@ -349,74 +233,22 @@ export const CreateAccountScreen: React.FC = () => {
     if (field === 'college') setCollege(value);
     if (field === 'password') setPassword(value);
 
-    if (errors[field] && !validateSignupField(field, value)) {
-      setErrors((prev) => {
-        const next = { ...prev };
-        delete next[field];
-        return next;
-      });
-    }
     if (touched[field]) {
       setTouched((prev) => ({ ...prev, [field]: false }));
     }
   };
 
   const handleFieldBlur = (field: 'name' | 'email' | 'college' | 'password') => {
-    const val =
-      field === 'name'
-        ? name
-        : field === 'email'
-          ? email
-          : field === 'college'
-            ? college
-            : password;
-    const msg = validateSignupField(field, val);
     setTouched((prev) => ({ ...prev, [field]: true }));
-    setErrors((prev) => {
-      const next = { ...prev };
-      if (msg) {
-        next[field] = msg;
-      } else {
-        delete next[field];
-      }
-      return next;
-    });
   };
 
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
-    const next: Record<string, string> = {};
-    const nameErr = validateSignupField('name', name);
-    const emailErr = validateSignupField('email', email);
-    const passErr = validateSignupField('password', password);
-    if (nameErr) next.name = nameErr;
-    if (emailErr) next.email = emailErr;
-    if (passErr) next.password = passErr;
-    if (!consent) {
-      next.consent = 'Please acknowledge that this prototype uses local sample data.';
-    }
-
-    setTouched({ name: true, email: true, college: Boolean(college.trim()), password: true });
-    setErrors(next);
-
-    if (Object.keys(next).length > 0) {
-      triggerShake({
-        name: Boolean(next.name),
-        email: Boolean(next.email),
-        password: Boolean(next.password),
-      });
-      const firstId = next.name
-        ? 'reg-name'
-        : next.email
-          ? 'reg-email'
-          : next.password
-            ? 'reg-password'
-            : 'reg-consent';
-      document.getElementById(firstId)?.focus();
-      return;
-    }
-
-    createAccountDemo({ name, email, college });
+    createAccountDemo({
+      name: name.trim(),
+      email: email.trim(),
+      college: college.trim(),
+    });
   };
 
   return (
@@ -479,11 +311,7 @@ export const CreateAccountScreen: React.FC = () => {
             onChange={(e) => handleFieldChange('name', e.target.value)}
             onBlur={() => handleFieldBlur('name')}
             placeholder="e.g. Arjun Sharma"
-            error={errors.name}
-            valid={Boolean(
-              touched.name && !errors.name && !validateSignupField('name', name),
-            )}
-            shake={Boolean(shakeFields.name)}
+            valid={Boolean(touched.name && name.trim().length > 0)}
           />
 
           <AuthField
@@ -500,11 +328,7 @@ export const CreateAccountScreen: React.FC = () => {
             onChange={(e) => handleFieldChange('email', e.target.value)}
             onBlur={() => handleFieldBlur('email')}
             placeholder="name@college.edu"
-            error={errors.email}
-            valid={Boolean(
-              touched.email && !errors.email && !validateSignupField('email', email),
-            )}
-            shake={Boolean(shakeFields.email)}
+            valid={Boolean(touched.email && email.trim().length > 0)}
           />
 
           <AuthField
@@ -531,19 +355,9 @@ export const CreateAccountScreen: React.FC = () => {
             value={password}
             onChange={(e) => handleFieldChange('password', e.target.value)}
             onBlur={() => handleFieldBlur('password')}
-            placeholder="Minimum 8 characters"
-            error={errors.password}
-            hint={
-              password.length >= 8
-                ? 'Length check passed (8+ chars).'
-                : 'Minimum 8 characters.'
-            }
-            valid={Boolean(
-              touched.password &&
-                !errors.password &&
-                !validateSignupField('password', password),
-            )}
-            shake={Boolean(shakeFields.password)}
+            placeholder="Optional demo password"
+            hint="Optional in this prototype · Tap Continue to proceed."
+            valid={Boolean(touched.password && password.length > 0)}
           />
 
           <div>
@@ -552,18 +366,7 @@ export const CreateAccountScreen: React.FC = () => {
                 id="reg-consent"
                 type="checkbox"
                 checked={consent}
-                aria-invalid={errors.consent ? 'true' : undefined}
-                onChange={(e) => {
-                  const checked = e.target.checked;
-                  setConsent(checked);
-                  if (checked && errors.consent) {
-                    setErrors((prev) => {
-                      const next = { ...prev };
-                      delete next.consent;
-                      return next;
-                    });
-                  }
-                }}
+                onChange={(e) => setConsent(e.target.checked)}
                 className="mt-0.5 h-5 w-5 shrink-0 accent-[#174832]"
               />
               <span>
@@ -571,11 +374,6 @@ export const CreateAccountScreen: React.FC = () => {
                 locally only.
               </span>
             </label>
-            {errors.consent && (
-              <p role="alert" className="si-auth-error mt-1.5">
-                {errors.consent}
-              </p>
-            )}
           </div>
 
           <div data-guide-target="account-primary-action" className="pt-1">
