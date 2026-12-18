@@ -15,7 +15,6 @@ import { cn } from '@/utils/cn';
 const DARK_TOP_SCREENS = new Set([
   'splash',
   'sign-in',
-  'create-account',
   'connection-result',
   'infi-guide',
 ]);

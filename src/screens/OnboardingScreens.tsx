@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { AuthField } from '@/components/auth/AuthField';
 import { BrandMark } from '@/components/BrandMark';
 import { FeatureDeck } from '@/components/FeatureDeck';
 import { InfiCharacter } from '@/components/InfiCharacter';
 import { ExperienceLevelCard } from '@/components/onboarding/ExperienceLevelCard';
 import { SkillSelectionCard } from '@/components/onboarding/SkillSelectionCard';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { SkillinfGrainient } from '@/components/backgrounds/SkillinfGrainient';
-import { Button, FormField } from '@/components/ui/Primitives';
+import { Button } from '@/components/ui/Primitives';
 import { EXPERIENCE_LEVEL_OPTIONS } from '@/data/assets';
 import { DOMAIN_OPTIONS } from '@/data/mockData';
 import { siDuration, siEase } from '@/motion/presets';
@@ -71,92 +71,184 @@ export const WelcomeScreen: React.FC = () => {
 };
 
 /* ----------------------------- 03. Sign In ------------------------------ */
+function validateSignInField(
+  field: 'identifier' | 'password',
+  value: string,
+): string | undefined {
+  if (field === 'identifier') {
+    const trimmed = value.trim();
+    if (!trimmed || (!trimmed.includes('@') && trimmed.length < 8)) {
+      return 'Enter a valid email address or 10-digit mobile number.';
+    }
+    return undefined;
+  }
+  if (value.trim().length < 6) {
+    return 'Password must be at least 6 characters.';
+  }
+  return undefined;
+}
+
 export const SignInScreen: React.FC = () => {
   const { goBack, navigate, signInDemo, student, reducedMotion } = useAppState();
   const [identifier, setIdentifier] = useState(student.email);
   const [password, setPassword] = useState('SkillinfDemo#26');
   const [showPassword, setShowPassword] = useState(false);
+  const [touched, setTouched] = useState<{ identifier?: boolean; password?: boolean }>({});
   const [errors, setErrors] = useState<{ identifier?: string; password?: string }>({});
+  const [shakeFields, setShakeFields] = useState<{ identifier?: boolean; password?: boolean }>({});
+  const shakeTimerRef = useRef<number | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const nextErrors: { identifier?: string; password?: string } = {};
-    if (!identifier.trim() || (!identifier.includes('@') && identifier.trim().length < 8)) {
-      nextErrors.identifier = 'Enter a valid email address or 10-digit mobile number.';
+  useEffect(() => {
+    return () => {
+      if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current);
+    };
+  }, []);
+
+  const triggerShake = (targets: { identifier?: boolean; password?: boolean }) => {
+    if (reducedMotion) return;
+    setShakeFields({});
+    window.requestAnimationFrame(() => {
+      setShakeFields(targets);
+      if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current);
+      shakeTimerRef.current = window.setTimeout(() => setShakeFields({}), 260);
+    });
+  };
+
+  const handleIdentifierChange = (nextVal: string) => {
+    setIdentifier(nextVal);
+    if (errors.identifier && !validateSignInField('identifier', nextVal)) {
+      setErrors((prev) => ({ ...prev, identifier: undefined }));
     }
-    if (password.trim().length < 6) {
-      nextErrors.password = 'Password must be at least 6 characters.';
-    }
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
-      signInDemo(identifier.trim());
+    if (touched.identifier) {
+      setTouched((prev) => ({ ...prev, identifier: false }));
     }
   };
 
+  const handlePasswordChange = (nextVal: string) => {
+    setPassword(nextVal);
+    if (errors.password && !validateSignInField('password', nextVal)) {
+      setErrors((prev) => ({ ...prev, password: undefined }));
+    }
+    if (touched.password) {
+      setTouched((prev) => ({ ...prev, password: false }));
+    }
+  };
+
+  const handleBlur = (field: 'identifier' | 'password') => {
+    const val = field === 'identifier' ? identifier : password;
+    const msg = validateSignInField(field, val);
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    setErrors((prev) => ({ ...prev, [field]: msg }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const idErr = validateSignInField('identifier', identifier);
+    const pwErr = validateSignInField('password', password);
+    const cleanedErrors: { identifier?: string; password?: string } = {};
+    if (idErr) cleanedErrors.identifier = idErr;
+    if (pwErr) cleanedErrors.password = pwErr;
+
+    setTouched({ identifier: true, password: true });
+    setErrors(cleanedErrors);
+
+    if (Object.keys(cleanedErrors).length > 0) {
+      triggerShake({
+        identifier: Boolean(cleanedErrors.identifier),
+        password: Boolean(cleanedErrors.password),
+      });
+      const firstId = cleanedErrors.identifier ? 'signin-identifier' : 'signin-password';
+      document.getElementById(firstId)?.focus();
+      return;
+    }
+
+    signInDemo(identifier.trim());
+  };
+
   return (
-    <div className="device-screen si-dark-surface flex flex-col bg-[#071F16]">
-      <SkillinfGrainient reducedMotion={reducedMotion} />
-      <ScreenHeader
-        showBack
-        dark
-        onBack={goBack}
-        title="Sign in"
-        className="relative z-10"
+    <div className="device-screen si-auth-screen flex flex-col bg-[#F5F2E8]">
+      <img
+        src="/assets/auth/login-organic-waves.svg"
+        alt=""
+        aria-hidden="true"
+        width={390}
+        height={844}
+        decoding="async"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-fill select-none"
       />
-      <div className="device-screen__content device-screen__content--no-nav relative z-10 px-5 pt-4">
-        <div className="mb-4">
-          <h2 className="si-display-l text-[#F5F2E8]">Welcome back.</h2>
-          <p className="mt-1 text-[14px] text-[#C7D8C0]">
-            Pick up your active internship modules and mentor review notes.
+
+      <div className="device-screen__content device-screen__content--no-nav relative z-10 flex flex-col px-5 pt-[max(114px,calc(var(--si-statusbar-reserve,0px)+env(safe-area-inset-top,0px)+82px))] pb-24">
+        <header className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={goBack}
+            aria-label="Go back"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0B2B1E]/14 bg-[#F9F7F0]/90 text-[#0B2B1E] transition-colors hover:bg-[#E2EBDD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174832] cursor-pointer"
+          >
+            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <BrandMark variant="compact" />
+          <span className="h-11 w-11 shrink-0" aria-hidden="true" />
+        </header>
+
+        <div className="mt-5">
+          <h1 className="si-display-l text-[#0B2B1E]">Welcome back.</h1>
+          <p className="mt-1.5 text-[14px] leading-[1.45] text-[#435247]">
+            Continue your learning journey.
           </p>
         </div>
 
-        <form data-guide-target="auth-form" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 rounded-[24px] border border-[#DDF69C]/25 bg-[#F9F7F0]/96 p-4 shadow-[0_24px_56px_rgba(3,18,12,0.45)]">
-          <FormField
+        <form
+          data-guide-target="auth-form"
+          onSubmit={handleSubmit}
+          noValidate
+          className="si-auth-form mt-5 flex flex-col gap-3"
+        >
+          <AuthField
             id="signin-identifier"
             label="Email or mobile number"
+            leadingIcon="mail"
+            type="email"
+            inputMode="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            autoComplete="email"
+            spellCheck={false}
+            value={identifier}
+            onChange={(e) => handleIdentifierChange(e.target.value)}
+            onBlur={() => handleBlur('identifier')}
+            placeholder="student@college.edu"
             error={errors.identifier}
-          >
-            <input
-              id="signin-identifier"
-              type="email"
-              inputMode="email"
-              autoCapitalize="none"
-              autoCorrect="off"
-              autoComplete="email"
-              value={identifier}
-              onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="student@college.edu"
-              className="min-h-[48px] w-full rounded-[14px] border border-[#0B2B1E]/18 bg-[#F5F2E8] px-3.5 text-[16px] text-[#1C241E] placeholder:text-[#536258]"
-            />
-          </FormField>
+            valid={Boolean(
+              touched.identifier &&
+                !errors.identifier &&
+                !validateSignInField('identifier', identifier),
+            )}
+            shake={Boolean(shakeFields.identifier)}
+          />
 
-          <FormField id="signin-password" label="Password" error={errors.password}>
-            <div className="relative">
-              <input
-                id="signin-password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="min-h-[48px] w-full rounded-[14px] border border-[#0B2B1E]/18 bg-[#F5F2E8] pr-12 pl-3.5 text-[16px] text-[#1C241E]"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute top-0 right-0 flex h-12 w-12 items-center justify-center rounded-r-[14px] text-[#435247] hover:text-[#0B2B1E] cursor-pointer"
-              >
-                {showPassword ? (
-                  <EyeOff className="h-5 w-5" aria-hidden="true" />
-                ) : (
-                  <Eye className="h-5 w-5" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          </FormField>
+          <AuthField
+            id="signin-password"
+            label="Password"
+            leadingIcon="lock"
+            isPassword
+            showPassword={showPassword}
+            onTogglePassword={() => setShowPassword((v) => !v)}
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => handlePasswordChange(e.target.value)}
+            onBlur={() => handleBlur('password')}
+            placeholder="Enter your password"
+            error={errors.password}
+            valid={Boolean(
+              touched.password &&
+                !errors.password &&
+                !validateSignInField('password', password),
+            )}
+            shake={Boolean(shakeFields.password)}
+          />
 
-          <div data-guide-target="auth-primary-action">
+          <div data-guide-target="auth-primary-action" className="pt-1.5">
             <Button type="submit" variant="primary" fullWidth>
               Continue to Skillinf
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -164,24 +256,30 @@ export const SignInScreen: React.FC = () => {
           </div>
         </form>
 
-        <div className="mt-5 flex flex-col items-center gap-3 border-t border-[#DDF69C]/15 pt-4 text-center">
+        <div className="mt-5 flex flex-col items-center gap-2 text-center">
           <button
             type="button"
             onClick={() => {
               setIdentifier(student.email);
               setPassword('SkillinfDemo#26');
               setErrors({});
+              setTouched({ identifier: true, password: true });
             }}
-            className="inline-flex min-h-[38px] items-center rounded-full border border-[#DDF69C]/28 bg-[#0B2B1E]/85 px-4 text-[12.5px] font-medium text-[#DDF69C] hover:bg-[#123D2C] cursor-pointer"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-[#174832]/22 bg-[#F9F7F0]/86 px-4 text-[13px] font-medium text-[#174832] transition-colors hover:bg-[#E2EBDD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174832] cursor-pointer"
           >
             Fill sample credentials (Demo)
           </button>
-          <p className="text-[14px] text-[#C7D8C0]">
+
+          <p className="text-[12px] text-[#536258]">
+            Local demo preview only · No server authentication.
+          </p>
+
+          <p className="text-[14px] text-[#435247]">
             New to Skillinf?{' '}
             <button
               type="button"
               onClick={() => navigate('create-account')}
-              className="font-semibold text-[#DDF69C] underline underline-offset-4 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center rounded px-1 font-semibold text-[#174832] underline underline-offset-4 hover:text-[#0B2B1E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174832] cursor-pointer"
             >
               Create account
             </button>
@@ -193,6 +291,26 @@ export const SignInScreen: React.FC = () => {
 };
 
 /* ------------------------- 04. Create Account --------------------------- */
+function validateSignupField(
+  field: 'name' | 'email' | 'college' | 'password',
+  value: string,
+): string | undefined {
+  if (field === 'name') {
+    return value.trim().length < 2 ? 'Please enter your full name.' : undefined;
+  }
+  if (field === 'email') {
+    return !value.includes('@') || !value.includes('.')
+      ? 'Enter a valid email address.'
+      : undefined;
+  }
+  if (field === 'password') {
+    return value.length < 8
+      ? 'Use at least 8 characters for your demo password.'
+      : undefined;
+  }
+  return undefined;
+}
+
 export const CreateAccountScreen: React.FC = () => {
   const { goBack, navigate, createAccountDemo, reducedMotion } = useAppState();
   const [name, setName] = useState('');
@@ -201,126 +319,252 @@ export const CreateAccountScreen: React.FC = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [consent, setConsent] = useState(true);
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [shakeFields, setShakeFields] = useState<Record<string, boolean>>({});
+  const shakeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current);
+    };
+  }, []);
+
+  const triggerShake = (targets: Record<string, boolean>) => {
+    if (reducedMotion) return;
+    setShakeFields({});
+    window.requestAnimationFrame(() => {
+      setShakeFields(targets);
+      if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current);
+      shakeTimerRef.current = window.setTimeout(() => setShakeFields({}), 260);
+    });
+  };
+
+  const handleFieldChange = (
+    field: 'name' | 'email' | 'college' | 'password',
+    value: string,
+  ) => {
+    if (field === 'name') setName(value);
+    if (field === 'email') setEmail(value);
+    if (field === 'college') setCollege(value);
+    if (field === 'password') setPassword(value);
+
+    if (errors[field] && !validateSignupField(field, value)) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+    if (touched[field]) {
+      setTouched((prev) => ({ ...prev, [field]: false }));
+    }
+  };
+
+  const handleFieldBlur = (field: 'name' | 'email' | 'college' | 'password') => {
+    const val =
+      field === 'name'
+        ? name
+        : field === 'email'
+          ? email
+          : field === 'college'
+            ? college
+            : password;
+    const msg = validateSignupField(field, val);
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    setErrors((prev) => {
+      const next = { ...prev };
+      if (msg) {
+        next[field] = msg;
+      } else {
+        delete next[field];
+      }
+      return next;
+    });
+  };
 
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
     const next: Record<string, string> = {};
-    if (name.trim().length < 2) next.name = 'Please enter your full name.';
-    if (!email.includes('@') || !email.includes('.')) {
-      next.email = 'Enter a valid email address.';
-    }
-    if (password.length < 8) {
-      next.password = 'Use at least 8 characters for your demo password.';
-    }
+    const nameErr = validateSignupField('name', name);
+    const emailErr = validateSignupField('email', email);
+    const passErr = validateSignupField('password', password);
+    if (nameErr) next.name = nameErr;
+    if (emailErr) next.email = emailErr;
+    if (passErr) next.password = passErr;
     if (!consent) {
       next.consent = 'Please acknowledge that this prototype uses local sample data.';
     }
+
+    setTouched({ name: true, email: true, college: Boolean(college.trim()), password: true });
     setErrors(next);
-    if (Object.keys(next).length === 0) {
-      createAccountDemo({ name, email, college });
+
+    if (Object.keys(next).length > 0) {
+      triggerShake({
+        name: Boolean(next.name),
+        email: Boolean(next.email),
+        password: Boolean(next.password),
+      });
+      const firstId = next.name
+        ? 'reg-name'
+        : next.email
+          ? 'reg-email'
+          : next.password
+            ? 'reg-password'
+            : 'reg-consent';
+      document.getElementById(firstId)?.focus();
+      return;
     }
+
+    createAccountDemo({ name, email, college });
   };
 
   return (
-    <div className="device-screen si-dark-surface flex flex-col bg-[#071F16]">
-      <SkillinfGrainient reducedMotion={reducedMotion} />
-      <ScreenHeader
-        showBack
-        dark
-        onBack={goBack}
-        title="Create account"
-        subtitle="Step 1 of onboarding"
-        className="relative z-10"
+    <div className="device-screen si-auth-screen flex flex-col bg-[#F5F2E8]">
+      <img
+        src="/assets/auth/signup-infinity-contours.svg"
+        alt=""
+        aria-hidden="true"
+        width={390}
+        height={844}
+        decoding="async"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover select-none"
       />
-      <div className="device-screen__content device-screen__content--no-nav relative z-10 px-5 pt-4">
-        <div className="mb-3.5">
-          <h2 className="si-display-l text-[#F5F2E8]">Start your track.</h2>
-          <p className="mt-1 text-[13.5px] text-[#C7D8C0]">
+
+      <header className="device-safe-top relative z-10 flex shrink-0 items-center justify-between gap-2 px-4 pt-2 pb-2">
+        <button
+          type="button"
+          onClick={goBack}
+          aria-label="Go back"
+          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#0B2B1E]/14 bg-[#F9F7F0]/92 text-[#0B2B1E] transition-colors hover:bg-[#E2EBDD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174832] cursor-pointer"
+        >
+          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <BrandMark variant="compact" />
+        <span className="h-12 w-12 shrink-0" aria-hidden="true" />
+      </header>
+
+      <div className="device-screen__content device-screen__content--no-nav relative z-10 px-5 pt-2 pb-10">
+        <div>
+          <h1 className="si-display-l text-[#0B2B1E]">Create account</h1>
+          <p className="mt-1 text-[13px] font-medium text-[#435247]">
+            Step 1 of onboarding
+          </p>
+          <div className="mt-2 grid grid-cols-3 gap-2" aria-hidden="true">
+            <span className="h-1.5 rounded-full bg-[#7DB331]" />
+            <span className="h-1.5 rounded-full bg-[#D8DED0]" />
+            <span className="h-1.5 rounded-full bg-[#D8DED0]" />
+          </div>
+          <h2 className="font-editorial mt-3.5 text-[24px] leading-[1.15] text-[#174832]">
+            Start your track.
+          </h2>
+          <p className="mt-1 text-[13.5px] leading-[1.45] text-[#435247]">
             Set up your student Skill Passport for this local preview.
           </p>
         </div>
 
-        <form data-guide-target="account-form" onSubmit={handleCreate} noValidate className="flex flex-col gap-3 rounded-[24px] border border-[#DDF69C]/25 bg-[#F9F7F0]/96 p-4 shadow-[0_24px_56px_rgba(3,18,12,0.45)]">
-          <FormField id="reg-name" label="Full name" error={errors.name}>
-            <input
-              id="reg-name"
-              type="text"
-              autoComplete="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Arjun Sharma"
-              className="min-h-[48px] w-full rounded-[14px] border border-[#143A2B]/18 bg-[#F8F7F0] px-3.5 text-[16px] text-[#18251E]"
-            />
-          </FormField>
+        <form
+          data-guide-target="account-form"
+          onSubmit={handleCreate}
+          noValidate
+          className="si-auth-form mt-4 flex flex-col gap-3"
+        >
+          <AuthField
+            id="reg-name"
+            label="Full name"
+            leadingIcon="user"
+            type="text"
+            autoComplete="name"
+            value={name}
+            onChange={(e) => handleFieldChange('name', e.target.value)}
+            onBlur={() => handleFieldBlur('name')}
+            placeholder="e.g. Arjun Sharma"
+            error={errors.name}
+            valid={Boolean(
+              touched.name && !errors.name && !validateSignupField('name', name),
+            )}
+            shake={Boolean(shakeFields.name)}
+          />
 
-          <FormField id="reg-email" label="Email address" error={errors.email}>
-            <input
-              id="reg-email"
-              type="email"
-              inputMode="email"
-              autoCapitalize="none"
-              autoCorrect="off"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@college.edu"
-              className="min-h-[48px] w-full rounded-[14px] border border-[#143A2B]/18 bg-[#F8F7F0] px-3.5 text-[16px] text-[#18251E]"
-            />
-          </FormField>
+          <AuthField
+            id="reg-email"
+            label="Email address"
+            leadingIcon="mail"
+            type="email"
+            inputMode="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            autoComplete="email"
+            spellCheck={false}
+            value={email}
+            onChange={(e) => handleFieldChange('email', e.target.value)}
+            onBlur={() => handleFieldBlur('email')}
+            placeholder="name@college.edu"
+            error={errors.email}
+            valid={Boolean(
+              touched.email && !errors.email && !validateSignupField('email', email),
+            )}
+            shake={Boolean(shakeFields.email)}
+          />
 
-          <FormField
+          <AuthField
             id="reg-college"
             label="College / Institute (optional)"
+            leadingIcon="building"
+            type="text"
+            value={college}
+            onChange={(e) => handleFieldChange('college', e.target.value)}
+            onBlur={() => handleFieldBlur('college')}
+            placeholder="e.g. Sreenidhi Institute"
             hint="Shown on your Skill Passport & Connect preview."
-          >
-            <input
-              id="reg-college"
-              type="text"
-              value={college}
-              onChange={(e) => setCollege(e.target.value)}
-              placeholder="e.g. Sreenidhi Institute"
-              className="min-h-[48px] w-full rounded-[14px] border border-[#143A2B]/18 bg-[#F8F7F0] px-3.5 text-[16px] text-[#18251E]"
-            />
-          </FormField>
+            valid={Boolean(touched.college && college.trim().length > 0)}
+          />
 
-          <FormField
+          <AuthField
             id="reg-password"
             label="Password"
+            leadingIcon="lock"
+            isPassword
+            showPassword={showPassword}
+            onTogglePassword={() => setShowPassword((v) => !v)}
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => handleFieldChange('password', e.target.value)}
+            onBlur={() => handleFieldBlur('password')}
+            placeholder="Minimum 8 characters"
             error={errors.password}
-            hint={password.length >= 8 ? 'Length check passed (8+ chars).' : 'Minimum 8 characters.'}
-          >
-            <div className="relative">
-              <input
-                id="reg-password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="new-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="min-h-[48px] w-full rounded-[14px] border border-[#143A2B]/18 bg-[#F8F7F0] pr-12 pl-3.5 text-[16px] text-[#18251E]"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute top-0 right-0 flex h-12 w-12 items-center justify-center text-[#43564A] cursor-pointer"
-              >
-                {showPassword ? (
-                  <EyeOff className="h-5 w-5" aria-hidden="true" />
-                ) : (
-                  <Eye className="h-5 w-5" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          </FormField>
+            hint={
+              password.length >= 8
+                ? 'Length check passed (8+ chars).'
+                : 'Minimum 8 characters.'
+            }
+            valid={Boolean(
+              touched.password &&
+                !errors.password &&
+                !validateSignupField('password', password),
+            )}
+            shake={Boolean(shakeFields.password)}
+          />
 
           <div>
-            <label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-[14px] bg-[#E3EBDD]/65 p-3 text-[13px] text-[#18251E]">
+            <label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-[16px] border border-[#143A2B]/14 bg-[#E2EBDD]/60 p-3 text-[13px] leading-[1.4] text-[#1C241E]">
               <input
+                id="reg-consent"
                 type="checkbox"
                 checked={consent}
-                onChange={(e) => setConsent(e.target.checked)}
-                className="mt-0.5 h-5 w-5 shrink-0 accent-[#143A2B]"
+                aria-invalid={errors.consent ? 'true' : undefined}
+                onChange={(e) => {
+                  const checked = e.target.checked;
+                  setConsent(checked);
+                  if (checked && errors.consent) {
+                    setErrors((prev) => {
+                      const next = { ...prev };
+                      delete next.consent;
+                      return next;
+                    });
+                  }
+                }}
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[#174832]"
               />
               <span>
                 I understand this is an interactive frontend prototype storing session data
@@ -328,7 +572,7 @@ export const CreateAccountScreen: React.FC = () => {
               </span>
             </label>
             {errors.consent && (
-              <p role="alert" className="mt-1 text-[12.5px] font-medium text-[#7F2F23]">
+              <p role="alert" className="si-auth-error mt-1.5">
                 {errors.consent}
               </p>
             )}
@@ -343,13 +587,16 @@ export const CreateAccountScreen: React.FC = () => {
         </form>
 
         <div className="mt-4 pb-2 text-center">
-          <button
-            type="button"
-            onClick={() => navigate('sign-in')}
-            className="min-h-[44px] px-3 text-[13.5px] font-semibold text-[#DDF69C] hover:underline cursor-pointer"
-          >
-            Already have an account? Sign in
-          </button>
+          <p className="text-[14px] text-[#435247]">
+            Already have an account?{' '}
+            <button
+              type="button"
+              onClick={() => navigate('sign-in')}
+              className="inline-flex min-h-[44px] items-center rounded px-1 font-semibold text-[#174832] underline underline-offset-4 hover:text-[#0B2B1E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174832] cursor-pointer"
+            >
+              Sign in
+            </button>
+          </p>
         </div>
       </div>
     </div>
