@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { animate, motion, useMotionValue, useTransform } from 'motion/react';
 import {
   Check,
@@ -41,9 +41,23 @@ const LayeredConnectStage: React.FC<{
   const backPool = peers.length > 1 ? peers.slice(1) : [];
 
   const x = useMotionValue(0);
-  const rotate = useTransform(x, [-160, 0, 160], [-5, 0, 5]);
-  const connectOpacity = useTransform(x, [24, 90], [0, 1]);
-  const passOpacity = useTransform(x, [-90, -24], [1, 0]);
+  const rotate = useTransform(x, [-80, 0, 80], [-5.5, 0, 5.5]);
+  const connectOpacity = useTransform(x, [6, 24], [0, 1]);
+  const passOpacity = useTransform(x, [-24, -6], [1, 0]);
+
+  // Composited moving green-screen gradients inside the active viewable card
+  // Mapped to real dragElastic={0.42} travel (~±33px at 78px drag) for immediate 1:1 visual sweep
+  const connectGradientOpacity = useTransform(x, [4, 38], [0, 1]);
+  const connectGradientX = useTransform(x, [0, 54], ['34%', '-26%']);
+  const connectSheenX = useTransform(x, [0, 54], ['46%', '-42%']);
+
+  const passGradientOpacity = useTransform(x, [-38, -4], [1, 0]);
+  const passGradientX = useTransform(x, [-54, 0], ['26%', '-34%']);
+  const passSheenX = useTransform(x, [-54, 0], ['42%', '-46%']);
+
+  useEffect(() => {
+    x.set(0);
+  }, [activePeer?.id, x]);
 
   const stageCards: { key: string; slot: -2 | -1 | 0 | 1 | 2; peer: ConnectPeer }[] = [];
   if (backPool.length > 0) {
@@ -160,18 +174,66 @@ const LayeredConnectStage: React.FC<{
                       : 'bg-[#E7F0E3]'),
             )}
           >
-            {/* Swipe visual badges (active card only) */}
+            {/* Directional moving green-screen gradients & swipe badges (active viewable card only) */}
             {isActive && !reducedMotion && (
               <>
+                <motion.div
+                  aria-hidden="true"
+                  data-swipe-wash="right"
+                  style={{ opacity: connectGradientOpacity }}
+                  className="pointer-events-none absolute inset-0 z-[5] overflow-hidden rounded-[22px] border-2 border-[#7EC332]"
+                >
+                  <motion.div
+                    style={{
+                      x: connectGradientX,
+                      background:
+                        'linear-gradient(115deg, rgba(185, 237, 73, 0.72) 0%, rgba(29, 104, 68, 0.56) 46%, rgba(154, 224, 88, 0.48) 78%, rgba(29, 104, 68, 0.16) 100%)',
+                    }}
+                    className="absolute inset-y-0 -left-[38%] w-[176%]"
+                  />
+                  <motion.div
+                    style={{
+                      x: connectSheenX,
+                      background:
+                        'linear-gradient(104deg, transparent 22%, rgba(221, 246, 156, 0.55) 50%, transparent 78%)',
+                    }}
+                    className="absolute inset-y-0 -left-[28%] w-[156%]"
+                  />
+                </motion.div>
+
+                <motion.div
+                  aria-hidden="true"
+                  data-swipe-wash="left"
+                  style={{ opacity: passGradientOpacity }}
+                  className="pointer-events-none absolute inset-0 z-[5] overflow-hidden rounded-[22px] border-2 border-[#1D6844]"
+                >
+                  <motion.div
+                    style={{
+                      x: passGradientX,
+                      background:
+                        'linear-gradient(245deg, rgba(23, 72, 50, 0.64) 0%, rgba(29, 104, 68, 0.52) 48%, rgba(110, 174, 118, 0.42) 78%, rgba(23, 72, 50, 0.14) 100%)',
+                    }}
+                    className="absolute inset-y-0 -left-[38%] w-[176%]"
+                  />
+                  <motion.div
+                    style={{
+                      x: passSheenX,
+                      background:
+                        'linear-gradient(256deg, transparent 22%, rgba(169, 214, 164, 0.48) 50%, transparent 78%)',
+                    }}
+                    className="absolute inset-y-0 -left-[28%] w-[156%]"
+                  />
+                </motion.div>
+
                 <motion.span
                   style={{ opacity: connectOpacity }}
-                  className="pointer-events-none absolute top-3.5 right-3.5 z-20 rounded-full border border-[#0B2B1E] bg-[#B9ED49] px-3 py-1 text-[12px] font-semibold text-[#071F16]"
+                  className="pointer-events-none absolute top-3.5 right-3.5 z-20 rounded-full border border-[#0B2B1E] bg-[#B9ED49] px-3 py-1 text-[12px] font-semibold text-[#071F16] shadow-sm"
                 >
                   Connect
                 </motion.span>
                 <motion.span
                   style={{ opacity: passOpacity }}
-                  className="pointer-events-none absolute top-3.5 left-3.5 z-20 rounded-full border border-[#7F2F23]/30 bg-[#F4E4DF] px-3 py-1 text-[12px] font-semibold text-[#7F2F23]"
+                  className="pointer-events-none absolute top-3.5 right-3.5 z-20 rounded-full border border-[#B9ED49]/40 bg-[#174832] px-3 py-1 text-[12px] font-semibold text-[#F5F2E8] shadow-sm"
                 >
                   Pass
                 </motion.span>
@@ -179,7 +241,7 @@ const LayeredConnectStage: React.FC<{
             )}
 
             {isActive ? (
-              <>
+              <div className="relative z-10 flex h-full flex-col justify-between">
                 {/* Profile Header */}
                 <div className="flex items-start justify-between gap-1.5">
                   <div className="flex min-w-0 items-center gap-2.5">
@@ -273,7 +335,7 @@ const LayeredConnectStage: React.FC<{
                 <p className="si-caption mt-2.5 line-clamp-2 border-t border-[#0B2B1E]/10 pt-2 font-normal leading-snug text-[#435247]">
                   Learning next: {peer.wantsToLearn.join(' · ')}
                 </p>
-              </>
+              </div>
             ) : (
               /* Exposed Rear Card Silhouette (clearly layered profile stack depth) */
               <div className="flex h-full flex-col justify-between">
