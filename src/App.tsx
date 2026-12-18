@@ -18,6 +18,9 @@ const CreateAccountScreen = lazy(() =>
 const InterestSetupScreen = lazy(() =>
   import('@/screens/OnboardingScreens').then((m) => ({ default: m.InterestSetupScreen })),
 );
+const JourneyRevealScreen = lazy(() =>
+  import('@/screens/JourneyRevealScreen').then((m) => ({ default: m.JourneyRevealScreen })),
+);
 const HomeScreen = lazy(() =>
   import('@/screens/HomeScreen').then((m) => ({ default: m.HomeScreen })),
 );
@@ -115,6 +118,8 @@ const ScreenRouter: React.FC = () => {
         return <CreateAccountScreen />;
       case 'interest-setup':
         return <InterestSetupScreen />;
+      case 'journey-reveal':
+        return <JourneyRevealScreen />;
       case 'home':
         return <HomeScreen />;
       case 'dashboard':

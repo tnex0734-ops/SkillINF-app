@@ -194,6 +194,7 @@ const HIDE_NAV_SCREENS = new Set<ScreenId>([
   'sign-in',
   'create-account',
   'interest-setup',
+  'journey-reveal',
   'chat',
   'infi-guide',
   'connection-result',
@@ -205,6 +206,7 @@ const VALID_SCREENS = new Set<ScreenId>([
   'sign-in',
   'create-account',
   'interest-setup',
+  'journey-reveal',
   'home',
   'dashboard',
   'explore',
@@ -352,7 +354,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setStudent((prev) => ({ ...prev, email }));
       setIsAuthenticated(true);
       setActiveTab('home');
-      setHistory([{ screen: 'home' }]);
+      setHistory([{ screen: 'journey-reveal' }]);
       showToast('Signed into local prototype session', 'success');
     },
     [showToast],
@@ -381,7 +383,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         experienceLevel: level,
       }));
       setActiveTab('home');
-      setHistory([{ screen: 'home' }]);
+      setHistory([{ screen: 'journey-reveal' }]);
       showToast('Preferences saved to your demo profile', 'success');
     },
     [showToast],
