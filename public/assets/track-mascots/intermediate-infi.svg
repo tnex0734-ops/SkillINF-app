@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="240" viewBox="0 0 360 240" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="28" y1="18" x2="324" y2="224" gradientUnits="userSpaceOnUse"><stop stop-color="#EDF1E6"/><stop offset="1" stop-color="#D9E4D6"/></linearGradient>
+    <linearGradient id="panel" x1="255" y1="45" x2="328" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#1D6844"/><stop offset="1" stop-color="#0B2B1E"/></linearGradient>
+  </defs>
+  <ellipse cx="181" cy="214" rx="137" ry="15" fill="#174832" fill-opacity=".08"/>
+  <rect x="61" y="26" width="240" height="184" rx="88" fill="url(#bg)"/>
+  <path d="M85 62h190M75 82h210M83 102h194M96 122h168" stroke="#A9BEA1" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="3 7"/>
+  <image xlink:href="/assets/mascot/poses/infi-working.png" x="27" y="35" width="262" height="176" preserveAspectRatio="xMidYMid meet"/>
+  <g transform="translate(265 48)">
+    <rect x="0" y="0" width="67" height="54" rx="13" fill="url(#panel)" stroke="#B9ED49" stroke-opacity=".8" stroke-width="2"/>
+    <path d="m21 19-8 8 8 8M45 19l8 8-8 8M38 16l-8 22" stroke="#DDF69C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="12" cy="10" r="2" fill="#B9ED49"/><circle cx="21" cy="10" r="2" fill="#DDF69C"/><circle cx="30" cy="10" r="2" fill="#6EAF58"/>
+  </g>
+  <path d="M294 133h34" stroke="#7EAA61" stroke-width="2" stroke-linecap="round"/><path d="M301 143h26" stroke="#7EAA61" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="314" cy="177" r="5" fill="#B9ED49"/><circle cx="298" cy="190" r="3" fill="#174832" fill-opacity=".4"/>
+</svg>

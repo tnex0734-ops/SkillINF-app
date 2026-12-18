@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="240" viewBox="0 0 360 240" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="22" y1="20" x2="328" y2="224" gradientUnits="userSpaceOnUse"><stop stop-color="#EEF2E6"/><stop offset="1" stop-color="#DDE9D4"/></linearGradient>
+    <linearGradient id="book" x1="248" y1="131" x2="320" y2="184" gradientUnits="userSpaceOnUse"><stop stop-color="#B9ED49"/><stop offset="1" stop-color="#78A83D"/></linearGradient>
+  </defs>
+  <ellipse cx="181" cy="213" rx="136" ry="15" fill="#174832" fill-opacity=".08"/>
+  <circle cx="180" cy="119" r="103" fill="url(#bg)"/>
+  <circle cx="180" cy="119" r="89" stroke="#A9BEA1" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 7"/>
+  <path d="M49 167c20-33 42-41 66-23" stroke="#8EAE72" stroke-width="3" stroke-linecap="round"/>
+  <path d="M51 147c-2-15 7-25 22-27-1 15-8 24-22 27Z" fill="#A9CA7A"/>
+  <path d="M63 162c2-14 12-21 27-20-4 14-13 21-27 20Z" fill="#6B9E49"/>
+  <image xlink:href="/assets/mascot/poses/infi-encourage.png" x="37" y="29" width="244" height="176" preserveAspectRatio="xMidYMid meet"/>
+  <g transform="translate(259 145)">
+    <path d="M0 10 29 0l29 10v35L29 56 0 45V10Z" fill="#174832" fill-opacity=".12"/>
+    <path d="M2 7 29 0l27 8-27 9L2 7Z" fill="#DDF69C" stroke="#174832" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M2 7v34l27 10V17L2 7Z" fill="#F5F2E8" stroke="#174832" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M29 17v34l27-10V8L29 17Z" fill="url(#book)" stroke="#174832" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M29 18v30" stroke="#174832" stroke-opacity=".6" stroke-width="1.5"/>
+    <path d="M9 16l13 5M9 23l13 5" stroke="#8AAA69" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <path d="M282 70c5-8 13-11 22-8-3 10-11 13-22 8Z" fill="#B9ED49"/>
+  <path d="M294 55c3-7 9-10 17-8-2 8-8 11-17 8Z" fill="#6D9D45"/>
+  <circle cx="303" cy="191" r="4" fill="#B9ED49"/><circle cx="318" cy="178" r="2.5" fill="#174832" fill-opacity=".45"/>
+</svg>

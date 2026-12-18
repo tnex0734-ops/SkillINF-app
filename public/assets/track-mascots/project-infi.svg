@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="240" viewBox="0 0 360 240" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="17" x2="336" y2="224" gradientUnits="userSpaceOnUse"><stop stop-color="#F1F0E4"/><stop offset="1" stop-color="#DCE8D4"/></linearGradient>
+    <linearGradient id="board" x1="255" y1="64" x2="325" y2="151" gradientUnits="userSpaceOnUse"><stop stop-color="#B9ED49"/><stop offset="1" stop-color="#6D9D45"/></linearGradient>
+  </defs>
+  <ellipse cx="181" cy="214" rx="137" ry="15" fill="#174832" fill-opacity=".08"/>
+  <path d="M65 165c-15-65 31-132 103-143 69-11 133 31 140 99 7 65-38 101-111 101-61 0-117-7-132-57Z" fill="url(#bg)"/>
+  <path d="M73 174c33-21 57-26 84-17 38 14 68 12 111-10" stroke="#A9BEA1" stroke-width="2" stroke-dasharray="4 7"/>
+  <image xlink:href="/assets/mascot/poses/infi-idea.png" x="24" y="27" width="252" height="181" preserveAspectRatio="xMidYMid meet"/>
+  <g transform="translate(263 116)">
+    <path d="M0 12 28 0l28 12v58L28 82 0 70V12Z" fill="#174832" fill-opacity=".12"/>
+    <path d="M3 10 28 0l25 10-25 10L3 10Z" fill="#DDF69C" stroke="#174832" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M3 10v52l25 10V20L3 10Z" fill="#F5F2E8" stroke="#174832" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M28 20v52l25-10V10L28 20Z" fill="url(#board)" stroke="#174832" stroke-width="2" stroke-linejoin="round"/>
+    <path d="m13 35 6 6 11-13" stroke="#174832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 34h10M36 43h10M36 52h7" stroke="#174832" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <path d="M302 47 308 35l6 12 12 6-12 6-6 12-6-12-12-6 12-6Z" fill="#B9ED49" fill-opacity=".9"/>
+  <circle cx="307" cy="190" r="4" fill="#174832" fill-opacity=".35"/><circle cx="324" cy="177" r="2.5" fill="#B9ED49"/>
+</svg>

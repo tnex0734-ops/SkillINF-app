@@ -181,17 +181,17 @@ export const EXPERIENCE_LEVEL_OPTIONS: ExperienceLevelOption[] = [
   {
     id: 'Beginner friendly',
     description: 'Start with the fundamentals and guided practice.',
-    illustration: '/assets/experience-levels/beginner-card.webp',
+    illustration: '/assets/track-mascots/beginner-infi.svg',
   },
   {
     id: 'Intermediate',
     description: 'Build on what you know and solve deeper challenges.',
-    illustration: '/assets/experience-levels/intermediate-card.webp',
+    illustration: '/assets/track-mascots/intermediate-infi.svg',
   },
   {
     id: 'Project track',
     description: 'Learn by building practical, portfolio-ready work.',
-    illustration: '/assets/experience-levels/project-track-card.webp',
+    illustration: '/assets/track-mascots/project-infi.svg',
   },
 ];
 
