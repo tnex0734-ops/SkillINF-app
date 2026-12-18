@@ -6,6 +6,7 @@ export type ScreenId =
   | 'sign-in'
   | 'create-account'
   | 'interest-setup'
+  | 'journey-reveal'
   | 'home'
   | 'dashboard'
   | 'explore'

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" fill="none">
+<defs>
+<radialGradient id="ocean" cx="0" cy="0" r="1" gradientTransform="matrix(250 245 -245 250 170 115)" gradientUnits="userSpaceOnUse"><stop stop-color="#DDF69C"/><stop offset=".28" stop-color="#A7E94D"/><stop offset=".66" stop-color="#3C9C51"/><stop offset="1" stop-color="#0B3927"/></radialGradient>
+<linearGradient id="rim" x1="85" x2="385" y1="80" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#E5F7B6" stop-opacity=".95"/><stop offset=".48" stop-color="#B9ED49" stop-opacity=".3"/><stop offset="1" stop-color="#5B9D45" stop-opacity=".85"/></linearGradient>
+<linearGradient id="land" x1="116" x2="355" y1="120" y2="355" gradientUnits="userSpaceOnUse"><stop stop-color="#E5F5B4"/><stop offset="1" stop-color="#6EBE50"/></linearGradient>
+<clipPath id="globeClip"><circle cx="240" cy="240" r="176"/></clipPath>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<circle cx="240" cy="240" r="202" fill="#B9ED49" opacity=".12" filter="url(#glow)"/>
+<circle cx="240" cy="240" r="190" fill="#0B2B1E" stroke="url(#rim)" stroke-width="2"/>
+<circle cx="240" cy="240" r="176" fill="url(#ocean)"/>
+<g clip-path="url(#globeClip)">
+<path d="M74 194 100 162l30-14 19-31 35-11 24 12 8 24-18 17-11 27-32 7-8 21-31 8-18 30-27-5-16-25 9-28-10-20Z" fill="url(#land)" opacity=".93"/>
+<path d="m181 221 30-15 30 10 24 28-3 34-20 20-9 37-24 32-17-19-6-41-20-30 7-25-15-31 23 0Z" fill="url(#land)" opacity=".9"/>
+<path d="m266 112 30-18 39 8 17 25 34 7 17 27-18 19-35-4-22 18-28-12-24 15-28-22 5-28-16-16 29-19Z" fill="url(#land)" opacity=".96"/>
+<path d="m286 218 34-17 35 7 27 23-10 28-34 9-15 29-28 3-14-29-27-16 2-24 30-13Z" fill="url(#land)" opacity=".92"/>
+<path d="m352 338 26-10 24 16-7 29-30 13-19-20 6-28Z" fill="url(#land)" opacity=".72"/>
+<ellipse cx="240" cy="240" rx="111" ry="176" stroke="#E8F8C5" stroke-opacity=".46" stroke-width="1.4"/>
+<ellipse cx="240" cy="240" rx="55" ry="176" stroke="#E8F8C5" stroke-opacity=".34" stroke-width="1.2"/>
+<ellipse cx="240" cy="240" rx="176" ry="62" stroke="#E8F8C5" stroke-opacity=".38" stroke-width="1.2"/>
+<ellipse cx="240" cy="240" rx="176" ry="122" stroke="#E8F8C5" stroke-opacity=".28" stroke-width="1.1"/>
+<path d="M63 240h354M76 176h328M76 304h328" stroke="#E8F8C5" stroke-opacity=".19"/>
+<path d="M95 105c58-53 144-77 223-45 68 28 112 90 123 160" stroke="#F4FFDE" stroke-opacity=".45" stroke-width="22"/>
+<path d="M166 246c16-28 40-43 65-43 31 0 45 19 62 37 14 15 27 25 45 25 22 0 38-14 52-36M166 246c16 28 40 43 65 43 31 0 45-19 62-37 14-15 27-25 45-25 22 0 38 14 52 36" stroke="#F5FBE4" stroke-opacity=".9" stroke-width="11" stroke-linecap="round"/>
+<path d="M166 246c16-28 40-43 65-43 31 0 45 19 62 37 14 15 27 25 45 25 22 0 38-14 52-36M166 246c16 28 40 43 65 43 31 0 45-19 62-37 14-15 27-25 45-25 22 0 38 14 52 36" stroke="#7BBE42" stroke-width="3" stroke-linecap="round"/>
+</g>
+<circle cx="240" cy="240" r="176" stroke="url(#rim)" stroke-width="3"/><circle cx="240" cy="240" r="184" stroke="#DDF69C" stroke-opacity=".22"/>
+<path d="M126 107c31-24 68-40 108-44" stroke="#F5FFE1" stroke-opacity=".78" stroke-width="4" stroke-linecap="round"/>
+</svg>
