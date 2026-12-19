@@ -250,7 +250,7 @@ export const DesktopGuidePanel: React.FC<DesktopGuidePanelProps> = ({
 
       {/* Scrollable Body */}
       <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-4">
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="popLayout" initial={false}>
           {panelMode === 'overview' && (
             <motion.div
               key={`overview-${guide.screen}`}

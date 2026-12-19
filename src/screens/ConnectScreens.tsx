@@ -23,10 +23,12 @@ import {
 } from '@/components/ui/Primitives';
 import { MOTIF_ASSETS } from '@/data/assets';
 import { CONNECT_PEERS } from '@/data/mockData';
-import { siDuration, siEase, siSpring } from '@/motion/presets';
+import { siSpring } from '@/motion/presets';
 import { useAppState } from '@/state/AppStateContext';
 import type { ConnectPeer } from '@/types/skillinf';
 import { cn } from '@/utils/cn';
+import { prefetchImages } from '@/utils/routeLoaders';
+import { INFI_POSE_ASSETS } from '@/data/assets';
 
 /* -------------------- Layered Connect Profile Card Stage ---------------- */
 const LayeredConnectStage: React.FC<{
@@ -47,13 +49,13 @@ const LayeredConnectStage: React.FC<{
 
   // Composited moving green-screen gradients inside the active viewable card
   // Mapped to real dragElastic={0.42} travel (~±33px at 78px drag) for immediate 1:1 visual sweep
-  const connectGradientOpacity = useTransform(x, [4, 38], [0, 1]);
-  const connectGradientX = useTransform(x, [0, 54], ['34%', '-26%']);
-  const connectSheenX = useTransform(x, [0, 54], ['46%', '-42%']);
+  const connectGradientOpacity = useTransform(x, [4, 34], [0, 1]);
+  const connectGradientX = useTransform(x, [0, 52], ['34%', '-26%']);
+  const connectSheenX = useTransform(x, [0, 52], ['46%', '-42%']);
 
-  const passGradientOpacity = useTransform(x, [-38, -4], [1, 0]);
-  const passGradientX = useTransform(x, [-54, 0], ['26%', '-34%']);
-  const passSheenX = useTransform(x, [-54, 0], ['42%', '-46%']);
+  const passGradientOpacity = useTransform(x, [-34, -4], [1, 0]);
+  const passGradientX = useTransform(x, [-52, 0], ['26%', '-34%']);
+  const passSheenX = useTransform(x, [-52, 0], ['42%', '-46%']);
 
   useEffect(() => {
     x.set(0);
@@ -124,13 +126,13 @@ const LayeredConnectStage: React.FC<{
             }
             drag={isActive && !reducedMotion ? 'x' : false}
             dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.42}
+            dragElastic={0.62}
             dragMomentum={false}
             onDragEnd={
               isActive
                 ? (_, info) => {
-                    const hitConnect = info.offset.x > 84 || info.velocity.x > 380;
-                    const hitPass = info.offset.x < -84 || info.velocity.x < -380;
+                    const hitConnect = info.offset.x > 64 || info.velocity.x > 260;
+                    const hitPass = info.offset.x < -64 || info.velocity.x < -260;
                     if (hitConnect) {
                       onConnect(peer);
                     } else if (hitPass) {
@@ -143,7 +145,7 @@ const LayeredConnectStage: React.FC<{
             }
             initial={
               isActive && !reducedMotion
-                ? { opacity: 0.72, scale: 0.94, y: 8 }
+                ? { scale: 0.96, y: 6, opacity: 1 }
                 : false
             }
             animate={
@@ -278,9 +280,13 @@ const LayeredConnectStage: React.FC<{
 
                   <button
                     type="button"
-                    onClick={() => onOpenSafety(peer)}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenSafety(peer);
+                    }}
                     aria-label={`Safety and report options for ${peer.name}`}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F2E8] text-[#435247] hover:bg-[#E2EBDD] cursor-pointer"
+                    className="inline-flex h-10 w-10 -mr-1 -mt-1 shrink-0 items-center justify-center rounded-full bg-[#F5F2E8] text-[#435247] hover:bg-[#E2EBDD] active:scale-[0.95] cursor-pointer"
                   >
                     <Shield className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -297,12 +303,13 @@ const LayeredConnectStage: React.FC<{
                     </p>
                     <button
                       type="button"
+                      onPointerDown={(e) => e.stopPropagation()}
                       onClick={(e) => {
                         e.stopPropagation();
                         onOpenDetail(peer);
                       }}
                       aria-label={`View full profile for ${peer.name}`}
-                      className="inline-flex min-h-[26px] shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full px-1 text-[12px] font-semibold text-[#1D6844] hover:bg-[#1D6844]/10 cursor-pointer"
+                      className="inline-flex min-h-[34px] shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full px-2 -my-1 text-[12px] font-semibold text-[#1D6844] hover:bg-[#1D6844]/10 active:scale-[0.96] cursor-pointer"
                     >
                       <span>Full profile</span>
                       <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -390,6 +397,14 @@ export const ConnectScreen: React.FC = () => {
   const [safetyPeer, setSafetyPeer] = useState<ConnectPeer | null>(null);
   const [detailPeer, setDetailPeer] = useState<ConnectPeer | null>(null);
 
+  useEffect(() => {
+    prefetchImages([
+      INFI_POSE_ASSETS.celebrate,
+      INFI_POSE_ASSETS.connect,
+      MOTIF_ASSETS.petalFrame,
+    ]);
+  }, []);
+
   const visiblePeers = useMemo(
     () => CONNECT_PEERS.filter((p) => !blockedPeerIds.includes(p.id)),
     [blockedPeerIds],
@@ -429,7 +444,7 @@ export const ConnectScreen: React.FC = () => {
             role="tab"
             aria-selected={viewMode === 'discover'}
             onClick={() => setViewMode('discover')}
-            className={`min-h-[34px] rounded-full px-3 text-[13px] font-semibold transition-colors cursor-pointer ${
+            className={`min-h-[36px] rounded-full px-3 text-[13px] font-semibold transition-colors duration-150 active:scale-[0.97] cursor-pointer ${
               viewMode === 'discover'
                 ? 'bg-[#0B2B1E] text-[#B9ED49]'
                 : 'text-[#435247] hover:text-[#0B2B1E]'
@@ -442,7 +457,7 @@ export const ConnectScreen: React.FC = () => {
             role="tab"
             aria-selected={viewMode === 'inbox'}
             onClick={() => setViewMode('inbox')}
-            className={`min-h-[34px] rounded-full px-3 text-[13px] font-semibold transition-colors cursor-pointer ${
+            className={`min-h-[36px] rounded-full px-3 text-[13px] font-semibold transition-colors duration-150 active:scale-[0.97] cursor-pointer ${
               viewMode === 'inbox'
                 ? 'bg-[#0B2B1E] text-[#B9ED49]'
                 : 'text-[#435247] hover:text-[#0B2B1E]'
@@ -705,29 +720,34 @@ export const ConnectionResultScreen: React.FC<{ peerId?: string }> = ({ peerId }
           type="button"
           onClick={() => navigate('connect')}
           aria-label="Close match celebration"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#F5F2E8]/12 text-[#F5F2E8] cursor-pointer"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#F5F2E8]/12 text-[#F5F2E8] transition-colors duration-150 hover:bg-[#F5F2E8]/20 active:scale-[0.95] cursor-pointer"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
-      <motion.div
-        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: 12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{
-          duration: reducedMotion ? 0.01 : siDuration.celebration,
-          ease: siEase.smoothOut,
-        }}
-        className="flex flex-col items-center text-center"
+      <div
+        className="my-auto flex flex-col items-center text-center"
         data-guide-target="match-profile"
       >
-        <InfiCharacter
-          pose="celebrate"
-          size="xl"
-          ambient="happy"
-          reducedMotion={reducedMotion}
-          decorative
-        />
+        <motion.div
+          initial={reducedMotion ? false : { scale: 0.86 }}
+          animate={{ scale: 1 }}
+          transition={reducedMotion ? { duration: 0.01 } : siSpring.playful}
+          className="relative flex items-center justify-center"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(185,237,73,0.28)_0%,rgba(29,104,68,0.12)_52%,transparent_75%)]"
+          />
+          <InfiCharacter
+            pose="celebrate"
+            size="xl"
+            ambient="happy"
+            reducedMotion={reducedMotion}
+            decorative
+          />
+        </motion.div>
         <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#B9ED49] px-3 py-1 text-[12px] font-bold text-[#071F16]">
           <Check className="h-3.5 w-3.5" aria-hidden="true" />
           Mutual Connection (Demo)
@@ -751,7 +771,7 @@ export const ConnectionResultScreen: React.FC<{ peerId?: string }> = ({ peerId }
             {peer.initials}
           </div>
         </div>
-      </motion.div>
+      </div>
 
       <div data-guide-target="start-chat" className="device-safe-bottom flex flex-col gap-2.5 pb-2">
         <Button

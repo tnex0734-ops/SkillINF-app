@@ -44,7 +44,7 @@ export const SupportScreen: React.FC = () => {
       setSending(false);
       setSubmittedTicket(true);
       showToast('Support note logged in demo session', 'success');
-    }, 350);
+    }, 150);
   };
 
   return (

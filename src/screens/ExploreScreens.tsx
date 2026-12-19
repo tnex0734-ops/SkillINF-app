@@ -192,7 +192,7 @@ export const ExploreHubScreen: React.FC = () => {
                 onToggleSave={() => toggleSaveProgram(program.id)}
                 onOpen={() => navigate('internship-detail', program.id)}
                 reducedMotion={reducedMotion}
-                lazy={idx > 1}
+                lazy={idx > 2}
               />
             ))}
             {quickList.length === 0 && (
@@ -323,7 +323,7 @@ export const InternshipResultsScreen: React.FC = () => {
                 program={program}
                 onOpen={() => navigate('internship-detail', program.id)}
                 reducedMotion={reducedMotion}
-                lazy={idx > 1}
+                lazy={idx > 2}
               />
             ))
           ) : (

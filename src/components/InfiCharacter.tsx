@@ -49,16 +49,22 @@ export const InfiCharacter: React.FC<InfiCharacterProps> = ({
           ? mascotMotion.thinking
           : mascotMotion.happy;
 
+  const syncDecode = size === 'lg' || size === 'xl' || pose === 'celebrate' || ambient === 'happy';
+
   return (
     <motion.div
       key={pose}
-      initial={reducedMotion ? { opacity: 1 } : { opacity: 0.6, scale: 0.94 }}
+      initial={
+        reducedMotion || ambient !== 'none'
+          ? false
+          : { opacity: 1, scale: 0.96 }
+      }
       animate={{
         ...ambientTarget,
         opacity: 1,
         scale: 1,
       }}
-      transition={{ duration: reducedMotion ? 0.01 : 0.22, ease: siEase.smoothOut }}
+      transition={{ duration: reducedMotion ? 0.01 : 0.14, ease: siEase.out }}
       className={cn(
         'relative inline-flex shrink-0 select-none items-center justify-center',
         SIZE_CLASSES[size],
@@ -71,6 +77,7 @@ export const InfiCharacter: React.FC<InfiCharacterProps> = ({
         aria-hidden={decorative ? true : undefined}
         width={SIZE_PX[size]}
         height={SIZE_PX[size]}
+        decoding={syncDecode ? 'sync' : 'async'}
         className="h-full w-full object-contain drop-shadow-[0_6px_12px_rgba(11,36,26,0.16)]"
         draggable={false}
       />

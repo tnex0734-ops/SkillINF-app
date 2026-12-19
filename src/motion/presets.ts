@@ -6,14 +6,15 @@ import type { TargetAndTransition } from 'motion/react';
  * except sheets/toasts/celebrations; keep close faster than open.
  */
 export const siDuration = {
-  press: 0.12,
-  quick: 0.15,
-  micro: 0.16,
-  state: 0.22,
-  route: 0.24,
-  sheetOpen: 0.34,
-  sheetClose: 0.18,
-  celebration: 0.54,
+  press: 0.1,
+  quick: 0.14,
+  micro: 0.14,
+  state: 0.18,
+  route: 0.16,
+  routeExit: 0.1,
+  sheetOpen: 0.24,
+  sheetClose: 0.14,
+  celebration: 0.26,
 } as const;
 
 export const siEase = {
@@ -25,11 +26,11 @@ export const siEase = {
 };
 
 export const siSpring = {
-  tactile: { type: 'spring' as const, stiffness: 450, damping: 35, mass: 0.8 },
-  navigation: { type: 'spring' as const, stiffness: 380, damping: 32, mass: 0.85 },
-  playful: { type: 'spring' as const, stiffness: 300, damping: 21, mass: 0.78 },
-  sheet: { type: 'spring' as const, duration: 0.42, bounce: 0.12 },
-  dragSettle: { type: 'spring' as const, duration: 0.38, bounce: 0.16 },
+  tactile: { type: 'spring' as const, stiffness: 500, damping: 36, mass: 0.75 },
+  navigation: { type: 'spring' as const, stiffness: 440, damping: 34, mass: 0.8 },
+  playful: { type: 'spring' as const, stiffness: 360, damping: 22, mass: 0.74 },
+  sheet: { type: 'spring' as const, duration: 0.32, bounce: 0.1 },
+  dragSettle: { type: 'spring' as const, duration: 0.28, bounce: 0.14 },
 };
 
 export const siStagger = {
@@ -48,9 +49,9 @@ export const mascotMotion: Record<
     transition: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' },
   },
   happy: {
-    y: [0, -6, 0],
-    rotate: [0, -3, 3, 0],
-    transition: { duration: 0.52, ease: siEase.smoothOut },
+    y: [0, -5, 0],
+    rotate: [0, -2.5, 2.5, 0],
+    transition: { duration: 0.34, ease: siEase.smoothOut },
   },
   thinking: {
     rotate: [0, -2.5, 0, 2.5, 0],

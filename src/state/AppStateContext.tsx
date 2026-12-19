@@ -617,7 +617,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         ...prev,
         [peerId]: [...(prev[peerId] ?? []), reply],
       }));
-    }, 650);
+    }, 340);
   }, []);
 
   // Infi Guide
@@ -708,7 +708,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setGuideMessages((prev) => [...prev, replyMsg]);
         setIsGuideThinking(false);
         guideTimerRef.current = null;
-      }, 450);
+      }, 240);
     },
     [guideOrigin],
   );

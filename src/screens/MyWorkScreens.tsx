@@ -910,11 +910,11 @@ export const ProjectSubmissionScreen: React.FC = () => {
     }
     setUploadState('uploading');
     setUploadProgress(24);
-    const t1 = window.setTimeout(() => setUploadProgress(72), 140);
+    const t1 = window.setTimeout(() => setUploadProgress(72), 80);
     const t2 = window.setTimeout(() => {
       setUploadProgress(100);
       setUploadState('uploaded');
-    }, 320);
+    }, 170);
     uploadTimersRef.current = [t1, t2];
   };
 

@@ -20,6 +20,29 @@ export interface RenderedPassportFaces {
 const CARD_W = 1024;
 const CARD_H = 640;
 
+const assetImageCache = new Map<string, Promise<HTMLImageElement | null>>();
+const renderedFacesCache = new Map<string, RenderedPassportFaces>();
+
+function buildFaceCacheKey(data: MiniPassportFaceData): string {
+  return JSON.stringify([
+    data.name,
+    data.initials,
+    data.domain,
+    data.skills,
+    data.college,
+    data.completedProjectsText,
+    data.earnedCertificatesText,
+    data.portfolioDestination,
+    data.statusLabel,
+  ]);
+}
+
+export function getCachedMiniPassportFaces(
+  data: MiniPassportFaceData,
+): RenderedPassportFaces | null {
+  return renderedFacesCache.get(buildFaceCacheKey(data)) ?? null;
+}
+
 function drawRotateFlipHint(
   ctx: CanvasRenderingContext2D,
   rightX: number,
@@ -67,7 +90,9 @@ function drawRotateFlipHint(
 }
 
 function loadAssetImage(src: string): Promise<HTMLImageElement | null> {
-  return new Promise((resolve) => {
+  const existing = assetImageCache.get(src);
+  if (existing) return existing;
+  const promise = new Promise<HTMLImageElement | null>((resolve) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.decoding = 'async';
@@ -75,6 +100,8 @@ function loadAssetImage(src: string): Promise<HTMLImageElement | null> {
     img.onerror = () => resolve(null);
     img.src = src;
   });
+  assetImageCache.set(src, promise);
+  return promise;
 }
 
 function roundRectPath(
@@ -199,6 +226,10 @@ export async function renderMiniPassportFaces(
       backUrl: PASSPORT_ASSETS.backBg,
     };
   }
+
+  const cacheKey = buildFaceCacheKey(data);
+  const cached = renderedFacesCache.get(cacheKey);
+  if (cached) return cached;
 
   if ('fonts' in document) {
     await document.fonts.ready.catch(() => undefined);
@@ -426,8 +457,10 @@ export async function renderMiniPassportFaces(
     );
   }
 
-  return {
+  const result = {
     frontUrl: frontCanvas.toDataURL('image/png'),
     backUrl: backCanvas.toDataURL('image/png'),
   };
+  renderedFacesCache.set(cacheKey, result);
+  return result;
 }

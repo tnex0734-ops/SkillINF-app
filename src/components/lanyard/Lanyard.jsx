@@ -789,10 +789,17 @@ const Lanyard = ({
     canvas.setAttribute('aria-hidden', 'true');
     container.appendChild(canvas);
 
+    const isFastMatte = settingsRef.current?.finish === 'matte';
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
-    const environment = buildEnvironment(renderer);
-    scene.environment = environment.texture;
+    const environment = isFastMatte ? null : buildEnvironment(renderer);
+    if (environment) {
+      scene.environment = environment.texture;
+    } else {
+      const hemi = new THREE.HemisphereLight(0xfcfaf4, 0x354d3e, 0.95);
+      const ambient = new THREE.AmbientLight(0xffffff, 0.25);
+      scene.add(hemi, ambient);
+    }
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
     keyLight.position.set(-2.5, 4, 6);
@@ -829,30 +836,53 @@ const Lanyard = ({
         .replace('#include <opaque_fragment>', `${FOIL_FRAGMENT_BODY}\n#include <opaque_fragment>`);
     };
 
-    const frontMaterial = new THREE.MeshPhysicalMaterial({
-      map: frontTexture,
-      normalMap: grain,
-      normalScale: new THREE.Vector2(0.018, 0.018)
-    });
-    const backMaterial = new THREE.MeshPhysicalMaterial({
-      map: backTexture,
-      normalMap: grain,
-      normalScale: new THREE.Vector2(0.018, 0.018)
-    });
-    frontMaterial.onBeforeCompile = injectFoil;
-    backMaterial.onBeforeCompile = injectFoil;
-    const edgeMaterial = new THREE.MeshPhysicalMaterial();
-    const metalMaterial = new THREE.MeshStandardMaterial({ metalness: 1 });
-    const bandMaterial = new THREE.MeshPhysicalMaterial({
-      map: strapTexture,
-      normalMap: weave,
-      normalScale: new THREE.Vector2(0.7, 0.7),
-      roughness: 0.68,
-      sheen: 1,
-      sheenRoughness: 0.42,
-      sheenColor: new THREE.Color(0.32, 0.32, 0.34),
-      side: THREE.DoubleSide
-    });
+    const frontMaterial = isFastMatte
+      ? new THREE.MeshStandardMaterial({
+          map: frontTexture,
+          roughness: 0.94,
+          metalness: 0,
+        })
+      : new THREE.MeshPhysicalMaterial({
+          map: frontTexture,
+          normalMap: grain,
+          normalScale: new THREE.Vector2(0.018, 0.018),
+        });
+    const backMaterial = isFastMatte
+      ? new THREE.MeshStandardMaterial({
+          map: backTexture,
+          roughness: 0.94,
+          metalness: 0,
+        })
+      : new THREE.MeshPhysicalMaterial({
+          map: backTexture,
+          normalMap: grain,
+          normalScale: new THREE.Vector2(0.018, 0.018),
+        });
+    if (!isFastMatte) {
+      frontMaterial.onBeforeCompile = injectFoil;
+      backMaterial.onBeforeCompile = injectFoil;
+    }
+    const edgeMaterial = isFastMatte
+      ? new THREE.MeshStandardMaterial({ roughness: 0.72, metalness: 0 })
+      : new THREE.MeshPhysicalMaterial();
+    const metalMaterial = new THREE.MeshStandardMaterial({ metalness: isFastMatte ? 0.45 : 1 });
+    const bandMaterial = isFastMatte
+      ? new THREE.MeshStandardMaterial({
+          map: strapTexture,
+          roughness: 0.78,
+          metalness: 0,
+          side: THREE.DoubleSide,
+        })
+      : new THREE.MeshPhysicalMaterial({
+          map: strapTexture,
+          normalMap: weave,
+          normalScale: new THREE.Vector2(0.7, 0.7),
+          roughness: 0.68,
+          sheen: 1,
+          sheenRoughness: 0.42,
+          sheenColor: new THREE.Color(0.32, 0.32, 0.34),
+          side: THREE.DoubleSide,
+        });
 
     const cardGroup = new THREE.Group();
     const bodyMesh = new THREE.Mesh(undefined, edgeMaterial);
@@ -1005,19 +1035,23 @@ const Lanyard = ({
       [frontMaterial, backMaterial].forEach(material => {
         material.roughness = finish.roughness;
         material.metalness = finish.metalness;
-        material.clearcoat = finish.clearcoat;
-        material.clearcoatRoughness = finish.clearcoatRoughness;
-        material.anisotropy = finish.anisotropy;
         material.envMapIntensity = finish.envMapIntensity ?? 1;
+        if (!isFastMatte) {
+          material.clearcoat = finish.clearcoat;
+          material.clearcoatRoughness = finish.clearcoatRoughness;
+          material.anisotropy = finish.anisotropy;
+        }
       });
       foilUniforms.foilStrength.value = finish.foil;
       foilUniforms.foilAspect.value = layout.height / layout.width;
       edgeMaterial.color.setRGB(card[0] * 0.92, card[1] * 0.92, card[2] * 0.92, THREE.SRGBColorSpace);
       edgeMaterial.roughness = Math.max(finish.roughness * 0.9, 0.35);
       edgeMaterial.metalness = finish.metalness;
-      edgeMaterial.clearcoat = finish.clearcoat;
-      edgeMaterial.clearcoatRoughness = finish.clearcoatRoughness;
       edgeMaterial.envMapIntensity = finish.envMapIntensity ?? 1;
+      if (!isFastMatte) {
+        edgeMaterial.clearcoat = finish.clearcoat;
+        edgeMaterial.clearcoatRoughness = finish.clearcoatRoughness;
+      }
       const metalLook = METALS[s.metal] || METALS.silver;
       metalMaterial.color.set(metalLook.color);
       metalMaterial.roughness = metalLook.roughness;
@@ -1289,11 +1323,11 @@ const Lanyard = ({
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      const maxDpr = view.width <= 360 || window.innerWidth <= 600 ? 1.5 : 2;
+      const maxDpr = view.width <= 360 || window.innerWidth <= 600 ? 1.25 : 1.75;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
       renderer.setSize(view.width, view.height, false);
       apply();
-      render();
+      start();
     };
 
     const resizeObserver = new ResizeObserver(resize);
@@ -1337,7 +1371,7 @@ const Lanyard = ({
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
-      environment.dispose();
+      environment?.dispose?.();
       renderer.dispose();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };

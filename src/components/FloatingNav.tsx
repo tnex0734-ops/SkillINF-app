@@ -4,6 +4,7 @@ import { Compass, House, Layers, UserRound, Users } from 'lucide-react';
 import { siSpring } from '@/motion/presets';
 import type { RootTab } from '@/types/skillinf';
 import { cn } from '@/utils/cn';
+import { warmTabBundles } from '@/utils/routeLoaders';
 
 interface FloatingNavProps {
   activeTab: RootTab;
@@ -41,11 +42,14 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
           <button
             key={id}
             type="button"
+            onPointerEnter={() => warmTabBundles(id)}
+            onPointerDown={() => warmTabBundles(id)}
+            onFocus={() => warmTabBundles(id)}
             onClick={() => onSelectTab(id)}
             aria-current={isActive ? 'page' : undefined}
             aria-label={label}
             className={cn(
-              'relative flex min-h-[48px] items-center justify-center rounded-full transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#B9ED49]',
+              'relative flex min-h-[48px] items-center justify-center rounded-full transition-colors duration-150 active:scale-[0.96] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#B9ED49]',
               isActive
                 ? 'shrink-0 px-3 text-[#071F16]'
                 : 'min-w-[38px] flex-1 px-1 text-[#B9C8B2] hover:text-[#F5F2E8]',

@@ -2,13 +2,15 @@ import React, { Component, Suspense, lazy, useEffect, useState } from 'react';
 import { RotateCw } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import {
+  getCachedMiniPassportFaces,
   renderMiniPassportFaces,
   type MiniPassportFaceData,
   type RenderedPassportFaces,
 } from '@/utils/miniPassportFaces';
 import { cn } from '@/utils/cn';
+import { screenLoaders } from '@/utils/routeLoaders';
 
-const LazyLanyard = lazy(() => import('@/components/lanyard/Lanyard'));
+const LazyLanyard = lazy(screenLoaders.lanyard);
 
 interface MiniSkillPassportCardProps {
   data: MiniPassportFaceData;
@@ -159,7 +161,10 @@ export const MiniSkillPassportCard: React.FC<MiniSkillPassportCardProps> = ({
     onFlipChange?.(next);
   };
 
-  const [faces, setFaces] = useState<RenderedPassportFaces | null>(null);
+  const [faces, setFaces] = useState<RenderedPassportFaces | null>(() =>
+    getCachedMiniPassportFaces(data),
+  );
+  const [deferredReady, setDeferredReady] = useState(false);
   const [webglFailed, setWebglFailed] = useState(() => {
     if (typeof document === 'undefined') return true;
     try {
@@ -188,7 +193,29 @@ export const MiniSkillPassportCard: React.FC<MiniSkillPassportCardProps> = ({
   const skillsKey = skills.join('|');
 
   useEffect(() => {
+    const timer = window.setTimeout(() => setDeferredReady(true), 220);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
     let active = true;
+    const cached = getCachedMiniPassportFaces({
+      name,
+      initials,
+      domain,
+      college,
+      completedProjectsText,
+      earnedCertificatesText,
+      portfolioDestination,
+      statusLabel,
+      skills: skillsKey ? skillsKey.split('|') : [],
+    });
+    if (cached) {
+      setFaces(cached);
+      return () => {
+        active = false;
+      };
+    }
     renderMiniPassportFaces({
       name,
       initials,
@@ -217,8 +244,8 @@ export const MiniSkillPassportCard: React.FC<MiniSkillPassportCardProps> = ({
     skillsKey,
   ]);
 
-  // Respect reduced motion directly with the static matte/satin interactive card
-  const showThreeLanyard = !reducedMotion && !webglFailed && faces !== null;
+  // Respect reduced motion directly with the static matte/satin interactive card; defer 3D init briefly so screen entry never stalls
+  const showThreeLanyard = !reducedMotion && !webglFailed && deferredReady && faces !== null;
 
   return (
     <div className="mx-auto w-full max-w-[344px]">

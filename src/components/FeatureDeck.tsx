@@ -117,12 +117,12 @@ export const FeatureDeck: React.FC<FeatureDeckProps> = ({
               onClick={!isFocused && isAdjacent ? () => setActive(index) : undefined}
               drag={isFocused && !reducedMotion ? 'x' : false}
               dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.16}
+              dragElastic={0.42}
               dragMomentum={false}
               onDragEnd={(_, info) => {
-                if (info.offset.x < -48 || info.velocity.x < -360) {
+                if (info.offset.x < -42 || info.velocity.x < -260) {
                   move(1);
-                } else if (info.offset.x > 48 || info.velocity.x > 360) {
+                } else if (info.offset.x > 42 || info.velocity.x > 260) {
                   move(-1);
                 }
               }}
@@ -205,7 +205,7 @@ export const FeatureDeck: React.FC<FeatureDeckProps> = ({
                   aria-label={`Show ${card.title}`}
                   aria-current={isCurrent ? 'true' : undefined}
                   className={cn(
-                    'h-2 rounded-full transition-all duration-200 cursor-pointer',
+                    'h-2 rounded-full transition-[width,background-color] duration-150 ease-out cursor-pointer',
                     isCurrent
                       ? 'w-5 bg-[#0B2B1E]'
                       : 'w-2 bg-[#B9C8B2] hover:bg-[#435247]',

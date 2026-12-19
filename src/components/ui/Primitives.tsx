@@ -325,13 +325,22 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
             <Dialog.Overlay forceMount asChild>
               <motion.div
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                style={reducedMotion ? undefined : { opacity: backdropOpacity }}
-                transition={{
-                  duration: reducedMotion ? 0.01 : siDuration.sheetClose,
-                  ease: siEase.out,
+                animate={{
+                  opacity: 1,
+                  transition: {
+                    duration: reducedMotion ? 0.01 : siDuration.quick,
+                    ease: siEase.out,
+                  },
                 }}
+                exit={{
+                  opacity: 0,
+                  pointerEvents: 'none',
+                  transition: {
+                    duration: reducedMotion ? 0.01 : siDuration.sheetClose,
+                    ease: siEase.out,
+                  },
+                }}
+                style={reducedMotion ? undefined : { opacity: backdropOpacity }}
                 className="pointer-events-auto absolute inset-0 z-50 bg-[#071F16]/58"
               />
             </Dialog.Overlay>
@@ -341,23 +350,33 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
                 dragControls={dragControls}
                 dragListener={false}
                 dragConstraints={{ top: 0 }}
-                dragElastic={0.16}
+                dragElastic={0.2}
                 dragMomentum={false}
                 style={reducedMotion ? undefined : { y: dragY }}
                 onDragEnd={(_, info) => {
-                  if (info.offset.y > 90 || info.velocity.y > 420) {
+                  if (info.offset.y > 76 || info.velocity.y > 320) {
                     onOpenChange(false);
                   } else {
                     animate(dragY, 0, { ...siSpring.dragSettle, velocity: info.velocity.y });
                   }
                 }}
                 initial={reducedMotion ? { opacity: 0 } : { y: '100%', opacity: 0.96 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={reducedMotion ? { opacity: 0 } : { y: '100%', opacity: 0.96 }}
-                transition={
-                  reducedMotion
+                animate={{
+                  y: 0,
+                  opacity: 1,
+                  transition: reducedMotion
                     ? { duration: 0.01 }
-                    : { duration: siDuration.sheetOpen, ease: siEase.drawer }
+                    : { duration: siDuration.sheetOpen, ease: siEase.drawer },
+                }}
+                exit={
+                  reducedMotion
+                    ? { opacity: 0, pointerEvents: 'none', transition: { duration: 0.01 } }
+                    : {
+                        y: '100%',
+                        opacity: 0.96,
+                        pointerEvents: 'none',
+                        transition: { duration: siDuration.sheetClose, ease: siEase.out },
+                      }
                 }
                 className={cn(
                   'pointer-events-auto absolute right-0 bottom-0 left-0 z-50 flex flex-col overflow-hidden rounded-t-[26px] shadow-[0_-16px_42px_rgba(7,31,22,0.34)] focus:outline-none',

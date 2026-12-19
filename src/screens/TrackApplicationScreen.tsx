@@ -189,11 +189,11 @@ export const TrackApplicationScreen: React.FC<{ programId?: string }> = ({ progr
     setResumeSizeLabel(sizeLabel);
     setResumeState('uploading');
     setResumeProgress(28);
-    const t1 = window.setTimeout(() => setResumeProgress(76), 130);
+    const t1 = window.setTimeout(() => setResumeProgress(76), 80);
     const t2 = window.setTimeout(() => {
       setResumeProgress(100);
       setResumeState('uploaded');
-    }, 300);
+    }, 170);
     uploadTimersRef.current = [t1, t2];
   };
 

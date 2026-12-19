@@ -97,16 +97,17 @@ export const DeviceShell: React.FC<DeviceShellProps> = ({ children }) => {
                     opacity: 1,
                     y: 0,
                     scale: 1,
-                    transition: { duration: reducedMotion ? 0.01 : 0.35, ease: siEase.smoothOut },
+                    transition: { duration: reducedMotion ? 0.01 : 0.18, ease: siEase.out },
                   }}
                   exit={
                     reducedMotion
-                      ? { opacity: 0 }
+                      ? { opacity: 0, pointerEvents: 'none', transition: { duration: 0.01 } }
                       : {
                           opacity: 0,
                           y: 8,
                           scale: 0.96,
-                          transition: { duration: 0.25, ease: siEase.smoothOut },
+                          pointerEvents: 'none',
+                          transition: { duration: 0.12, ease: siEase.out },
                         }
                   }
                   className={cn(

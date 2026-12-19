@@ -13,6 +13,7 @@ import {
 import { EXPLORER_CATEGORIES, type ExplorerEntry } from '@/data/explorerScreens';
 import { useAppState } from '@/state/AppStateContext';
 import { cn } from '@/utils/cn';
+import { warmRouteBundle } from '@/utils/routeLoaders';
 
 export const ScreenExplorer: React.FC = () => {
   const { currentRoute, guidePreviewState, hasActiveLearning, previewFromExplorer } = useAppState();
@@ -185,6 +186,9 @@ export const ScreenExplorer: React.FC = () => {
                           <button
                             type="button"
                             aria-current={active ? 'page' : undefined}
+                            onPointerEnter={() => warmRouteBundle(item.screen)}
+                            onPointerDown={() => warmRouteBundle(item.screen)}
+                            onFocus={() => warmRouteBundle(item.screen)}
                             onClick={() =>
                               previewFromExplorer(item.screen, {
                                 paramId: item.paramId,

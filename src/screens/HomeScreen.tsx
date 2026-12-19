@@ -13,6 +13,7 @@ import { ACTIVE_MODULES, INTERNSHIP_PROGRAMS, SAMPLE_EVENTS } from '@/data/mockD
 import { useAppState } from '@/state/AppStateContext';
 import { cn } from '@/utils/cn';
 import { resolveHomeState } from '@/utils/homeState';
+import { warmRouteBundle } from '@/utils/routeLoaders';
 
 /**
  * 06. Home Screen — Single Data-Driven Architecture (v16)
@@ -108,33 +109,38 @@ export const HomeScreen: React.FC = () => {
                 label: 'Internships',
                 illustration: QUICK_ACCESS_ICON_ASSETS.internships,
                 href: '?screen=internship-results',
+                onIntent: () => warmRouteBundle('internship-results'),
                 onClick: () => navigate('internship-results'),
               },
               {
                 label: 'Projects',
                 illustration: QUICK_ACCESS_ICON_ASSETS.projects,
                 href: '?screen=project-brief',
+                onIntent: () => warmRouteBundle('project-brief'),
                 onClick: () => navigate('project-brief'),
               },
               {
                 label: 'Events',
                 illustration: QUICK_ACCESS_ICON_ASSETS.events,
                 href: '?screen=events',
+                onIntent: () => warmRouteBundle('events'),
                 onClick: () => navigate('events'),
               },
               {
                 label: 'Certificates',
                 illustration: QUICK_ACCESS_ICON_ASSETS.certificates,
                 href: '?screen=certificates',
+                onIntent: () => warmRouteBundle('certificates'),
                 onClick: () => navigate('certificates'),
               },
-            ].map(({ label, illustration, href, onClick }) => (
+            ].map(({ label, illustration, href, onIntent, onClick }) => (
               <QuickAccessTile
                 key={label}
                 label={label}
                 illustration={illustration}
                 href={href}
                 onClick={onClick}
+                onIntent={onIntent}
               />
             ))}
           </div>

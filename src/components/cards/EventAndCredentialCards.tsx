@@ -410,6 +410,7 @@ interface QuickAccessTileProps {
   icon?: React.ReactNode;
   href?: string;
   onClick: () => void;
+  onIntent?: () => void;
   className?: string;
 }
 
@@ -419,6 +420,7 @@ export const QuickAccessTile: React.FC<QuickAccessTileProps> = ({
   icon,
   href,
   onClick,
+  onIntent,
   className,
 }) => {
   const sharedClassName = cn(
@@ -457,6 +459,9 @@ export const QuickAccessTile: React.FC<QuickAccessTileProps> = ({
     return (
       <a
         href={href}
+        onPointerEnter={onIntent}
+        onPointerDown={onIntent}
+        onFocus={onIntent}
         onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
@@ -470,7 +475,14 @@ export const QuickAccessTile: React.FC<QuickAccessTileProps> = ({
   }
 
   return (
-    <button type="button" onClick={onClick} className={sharedClassName}>
+    <button
+      type="button"
+      onPointerEnter={onIntent}
+      onPointerDown={onIntent}
+      onFocus={onIntent}
+      onClick={onClick}
+      className={sharedClassName}
+    >
       {innerContent}
     </button>
   );
